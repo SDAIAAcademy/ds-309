@@ -123,7 +123,7 @@ Lab 4.1 · 25 min
 
 Write the datasheet for the de-identified release.
 
-[D4_1_write_datasheet_de.ipynb](https://sdaiaacademy.github.io/ds-309/labs/D4_1_write_datasheet_de.ipynb)
+[D4_1_write_datasheet_de.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D4_1_write_datasheet_de.ipynb)
 
 - [ ] Read the release log (4 min)
 - [ ] Fill the composition and collection sections (7 min)
@@ -211,7 +211,7 @@ Lab 4.2 · 25 min
 
 Write a model card with disaggregated results and intended use.
 
-[D4_2_write_model_card.ipynb](https://sdaiaacademy.github.io/ds-309/labs/D4_2_write_model_card.ipynb)
+[D4_2_write_model_card.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D4_2_write_model_card.ipynb)
 
 - [ ] Model details and intended use (5 min)
 - [ ] The disaggregated results table (8 min)
@@ -299,7 +299,7 @@ Lab 4.3 · 25 min
 
 Score four risks on the national framework's likelihood and impact matrix and propose treatments.
 
-[D4_3_score_four_risks.ipynb](https://sdaiaacademy.github.io/ds-309/labs/D4_3_score_four_risks.ipynb)
+[D4_3_score_four_risks.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D4_3_score_four_risks.ipynb)
 
 - [ ] Read the four risks and their evidence (4 min)
 - [ ] Score likelihood and impact (7 min)
@@ -387,7 +387,7 @@ Lab 4.4 · 25 min
 
 Rerun one result from a peer's day 2 or day 3 notebook and record the documentation gaps.
 
-[D4_4_rerun_one_result.ipynb](https://sdaiaacademy.github.io/ds-309/labs/D4_4_rerun_one_result.ipynb)
+[D4_4_rerun_one_result.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D4_4_rerun_one_result.ipynb)
 
 - [ ] Run the peer's code as given (5 min)
 - [ ] Compare with the claimed number (4 min)

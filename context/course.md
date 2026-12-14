@@ -205,7 +205,7 @@ Lab 1.1 · 25 min
 
 Tag each applicant field by identifiability and decide what to drop (AI-off).
 
-[D1_1_tag_each_applicant.ipynb](https://sdaiaacademy.github.io/ds-309/labs/D1_1_tag_each_applicant.ipynb)
+[D1_1_tag_each_applicant.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D1_1_tag_each_applicant.ipynb)
 
 - [ ] Load the table and list its fields (3 min)
 - [ ] Tag each field by identifiability (8 min)
@@ -295,7 +295,7 @@ Lab 1.2 · 25 min
 
 Assign classification levels to three extracts and decide which may leave the fund.
 
-[D1_2_assign_classification_levels.ipynb](https://sdaiaacademy.github.io/ds-309/labs/D1_2_assign_classification_levels.ipynb)
+[D1_2_assign_classification_levels.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D1_2_assign_classification_levels.ipynb)
 
 - [ ] Read the three extracts (3 min)
 - [ ] Score the impact and the level of each (7 min)
@@ -382,7 +382,7 @@ Lab 1.3 · 25 min
 
 Re-identify applicants by linking a release to a synthetic public register.
 
-[D1_3_re_identify_applicants.ipynb](https://sdaiaacademy.github.io/ds-309/labs/D1_3_re_identify_applicants.ipynb)
+[D1_3_re_identify_applicants.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D1_3_re_identify_applicants.ipynb)
 
 - [ ] Load the release and the register (3 min)
 - [ ] Join on birth date, gender and postcode (7 min)
@@ -478,7 +478,7 @@ Lab 1.4 · 25 min
 
 Compute unique quasi-identifier combinations and k for three candidate releases.
 
-[D1_4_compute_unique_quasi.ipynb](https://sdaiaacademy.github.io/ds-309/labs/D1_4_compute_unique_quasi.ipynb)
+[D1_4_compute_unique_quasi.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D1_4_compute_unique_quasi.ipynb)
 
 - [ ] Build the three candidate releases (5 min)
 - [ ] Equivalence class sizes (6 min)
@@ -632,7 +632,7 @@ Lab 2.1 · 25 min
 
 Reach k of at least five and measure the change in three key statistics.
 
-[D2_1_reach_k_least.ipynb](https://sdaiaacademy.github.io/ds-309/labs/D2_1_reach_k_least.ipynb)
+[D2_1_reach_k_least.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D2_1_reach_k_least.ipynb)
 
 - [ ] Three key statistics before treatment (5 min)
 - [ ] Generalise birth date and postcode step by step (8 min)
@@ -740,7 +740,7 @@ Lab 2.2 · 25 min
 
 Release district counts at three budgets and plot the error.
 
-[D2_2_release_district_counts.ipynb](https://sdaiaacademy.github.io/ds-309/labs/D2_2_release_district_counts.ipynb)
+[D2_2_release_district_counts.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D2_2_release_district_counts.ipynb)
 
 - [ ] True counts of approved applicants by district (4 min)
 - [ ] One noisy release with the library (6 min)
@@ -866,7 +866,7 @@ Lab 2.3 · 25 min
 
 Split one budget across four queries and justify the allocation.
 
-[D2_3_split_one_budget.ipynb](https://sdaiaacademy.github.io/ds-309/labs/D2_3_split_one_budget.ipynb)
+[D2_3_split_one_budget.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D2_3_split_one_budget.ipynb)
 
 - [ ] The four queries and their sensitivities (5 min)
 - [ ] An equal split and its errors (6 min)
@@ -961,7 +961,7 @@ Lab 2.4 · 25 min
 
 Generate a synthetic extract and test it with distance-to-closest-record and membership-inference checks.
 
-[D2_4_generate_synthetic_extract.ipynb](https://sdaiaacademy.github.io/ds-309/labs/D2_4_generate_synthetic_extract.ipynb)
+[D2_4_generate_synthetic_extract.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D2_4_generate_synthetic_extract.ipynb)
 
 - [ ] Fit the generator at two settings (6 min)
 - [ ] Utility: marginals and a model trained on synthetic rows (6 min)
@@ -1124,7 +1124,7 @@ Lab 3.1 · 25 min
 
 Compute error rates by gender, region and nationality with intervals.
 
-[D3_1_compute_error_rates.ipynb](https://sdaiaacademy.github.io/ds-309/labs/D3_1_compute_error_rates.ipynb)
+[D3_1_compute_error_rates.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D3_1_compute_error_rates.ipynb)
 
 - [ ] Confusion counts by group (6 min)
 - [ ] Rates with Wilson intervals (7 min)
@@ -1218,7 +1218,7 @@ Lab 3.2 · 25 min
 
 Show two fairness criteria conflicting on the test set and choose one.
 
-[D3_2_show_two_fairness.ipynb](https://sdaiaacademy.github.io/ds-309/labs/D3_2_show_two_fairness.ipynb)
+[D3_2_show_two_fairness.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D3_2_show_two_fairness.ipynb)
 
 - [ ] Three gaps at the current threshold (6 min)
 - [ ] Equalise selection rates and watch the other gaps (8 min)
@@ -1323,7 +1323,7 @@ Lab 3.3 · 25 min
 
 Map five findings to bias types in the national guide.
 
-[D3_3_map_five_findings.ipynb](https://sdaiaacademy.github.io/ds-309/labs/D3_3_map_five_findings.ipynb)
+[D3_3_map_five_findings.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D3_3_map_five_findings.ipynb)
 
 - [ ] Read the five findings (3 min)
 - [ ] Run the evidence check for each (12 min)
@@ -1415,7 +1415,7 @@ Lab 3.4 · 25 min
 
 Apply reweighting and a threshold change and compare accuracy and disparity.
 
-[D3_4_apply_reweighting_threshold.ipynb](https://sdaiaacademy.github.io/ds-309/labs/D3_4_apply_reweighting_threshold.ipynb)
+[D3_4_apply_reweighting_threshold.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D3_4_apply_reweighting_threshold.ipynb)
 
 - [ ] The baseline: accuracy and gaps (4 min)
 - [ ] Reweight the training data and retrain (8 min)
@@ -1552,7 +1552,7 @@ Lab 4.1 · 25 min
 
 Write the datasheet for the de-identified release.
 
-[D4_1_write_datasheet_de.ipynb](https://sdaiaacademy.github.io/ds-309/labs/D4_1_write_datasheet_de.ipynb)
+[D4_1_write_datasheet_de.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D4_1_write_datasheet_de.ipynb)
 
 - [ ] Read the release log (4 min)
 - [ ] Fill the composition and collection sections (7 min)
@@ -1640,7 +1640,7 @@ Lab 4.2 · 25 min
 
 Write a model card with disaggregated results and intended use.
 
-[D4_2_write_model_card.ipynb](https://sdaiaacademy.github.io/ds-309/labs/D4_2_write_model_card.ipynb)
+[D4_2_write_model_card.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D4_2_write_model_card.ipynb)
 
 - [ ] Model details and intended use (5 min)
 - [ ] The disaggregated results table (8 min)
@@ -1728,7 +1728,7 @@ Lab 4.3 · 25 min
 
 Score four risks on the national framework's likelihood and impact matrix and propose treatments.
 
-[D4_3_score_four_risks.ipynb](https://sdaiaacademy.github.io/ds-309/labs/D4_3_score_four_risks.ipynb)
+[D4_3_score_four_risks.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D4_3_score_four_risks.ipynb)
 
 - [ ] Read the four risks and their evidence (4 min)
 - [ ] Score likelihood and impact (7 min)
@@ -1816,7 +1816,7 @@ Lab 4.4 · 25 min
 
 Rerun one result from a peer's day 2 or day 3 notebook and record the documentation gaps.
 
-[D4_4_rerun_one_result.ipynb](https://sdaiaacademy.github.io/ds-309/labs/D4_4_rerun_one_result.ipynb)
+[D4_4_rerun_one_result.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D4_4_rerun_one_result.ipynb)
 
 - [ ] Run the peer's code as given (5 min)
 - [ ] Compare with the claimed number (4 min)

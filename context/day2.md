@@ -139,7 +139,7 @@ Lab 2.1 · 25 min
 
 Reach k of at least five and measure the change in three key statistics.
 
-[D2_1_reach_k_least.ipynb](https://sdaiaacademy.github.io/ds-309/labs/D2_1_reach_k_least.ipynb)
+[D2_1_reach_k_least.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D2_1_reach_k_least.ipynb)
 
 - [ ] Three key statistics before treatment (5 min)
 - [ ] Generalise birth date and postcode step by step (8 min)
@@ -247,7 +247,7 @@ Lab 2.2 · 25 min
 
 Release district counts at three budgets and plot the error.
 
-[D2_2_release_district_counts.ipynb](https://sdaiaacademy.github.io/ds-309/labs/D2_2_release_district_counts.ipynb)
+[D2_2_release_district_counts.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D2_2_release_district_counts.ipynb)
 
 - [ ] True counts of approved applicants by district (4 min)
 - [ ] One noisy release with the library (6 min)
@@ -373,7 +373,7 @@ Lab 2.3 · 25 min
 
 Split one budget across four queries and justify the allocation.
 
-[D2_3_split_one_budget.ipynb](https://sdaiaacademy.github.io/ds-309/labs/D2_3_split_one_budget.ipynb)
+[D2_3_split_one_budget.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D2_3_split_one_budget.ipynb)
 
 - [ ] The four queries and their sensitivities (5 min)
 - [ ] An equal split and its errors (6 min)
@@ -468,7 +468,7 @@ Lab 2.4 · 25 min
 
 Generate a synthetic extract and test it with distance-to-closest-record and membership-inference checks.
 
-[D2_4_generate_synthetic_extract.ipynb](https://sdaiaacademy.github.io/ds-309/labs/D2_4_generate_synthetic_extract.ipynb)
+[D2_4_generate_synthetic_extract.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D2_4_generate_synthetic_extract.ipynb)
 
 - [ ] Fit the generator at two settings (6 min)
 - [ ] Utility: marginals and a model trained on synthetic rows (6 min)

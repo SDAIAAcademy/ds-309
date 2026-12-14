@@ -189,7 +189,7 @@ Lab 1.1 · 25 min
 
 Tag each applicant field by identifiability and decide what to drop (AI-off).
 
-[D1_1_tag_each_applicant.ipynb](https://sdaiaacademy.github.io/ds-309/labs/D1_1_tag_each_applicant.ipynb)
+[D1_1_tag_each_applicant.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D1_1_tag_each_applicant.ipynb)
 
 - [ ] Load the table and list its fields (3 min)
 - [ ] Tag each field by identifiability (8 min)
@@ -279,7 +279,7 @@ Lab 1.2 · 25 min
 
 Assign classification levels to three extracts and decide which may leave the fund.
 
-[D1_2_assign_classification_levels.ipynb](https://sdaiaacademy.github.io/ds-309/labs/D1_2_assign_classification_levels.ipynb)
+[D1_2_assign_classification_levels.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D1_2_assign_classification_levels.ipynb)
 
 - [ ] Read the three extracts (3 min)
 - [ ] Score the impact and the level of each (7 min)
@@ -366,7 +366,7 @@ Lab 1.3 · 25 min
 
 Re-identify applicants by linking a release to a synthetic public register.
 
-[D1_3_re_identify_applicants.ipynb](https://sdaiaacademy.github.io/ds-309/labs/D1_3_re_identify_applicants.ipynb)
+[D1_3_re_identify_applicants.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D1_3_re_identify_applicants.ipynb)
 
 - [ ] Load the release and the register (3 min)
 - [ ] Join on birth date, gender and postcode (7 min)
@@ -462,7 +462,7 @@ Lab 1.4 · 25 min
 
 Compute unique quasi-identifier combinations and k for three candidate releases.
 
-[D1_4_compute_unique_quasi.ipynb](https://sdaiaacademy.github.io/ds-309/labs/D1_4_compute_unique_quasi.ipynb)
+[D1_4_compute_unique_quasi.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D1_4_compute_unique_quasi.ipynb)
 
 - [ ] Build the three candidate releases (5 min)
 - [ ] Equivalence class sizes (6 min)

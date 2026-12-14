@@ -148,7 +148,7 @@ Lab 3.1 · 25 min
 
 Compute error rates by gender, region and nationality with intervals.
 
-[D3_1_compute_error_rates.ipynb](https://sdaiaacademy.github.io/ds-309/labs/D3_1_compute_error_rates.ipynb)
+[D3_1_compute_error_rates.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D3_1_compute_error_rates.ipynb)
 
 - [ ] Confusion counts by group (6 min)
 - [ ] Rates with Wilson intervals (7 min)
@@ -242,7 +242,7 @@ Lab 3.2 · 25 min
 
 Show two fairness criteria conflicting on the test set and choose one.
 
-[D3_2_show_two_fairness.ipynb](https://sdaiaacademy.github.io/ds-309/labs/D3_2_show_two_fairness.ipynb)
+[D3_2_show_two_fairness.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D3_2_show_two_fairness.ipynb)
 
 - [ ] Three gaps at the current threshold (6 min)
 - [ ] Equalise selection rates and watch the other gaps (8 min)
@@ -347,7 +347,7 @@ Lab 3.3 · 25 min
 
 Map five findings to bias types in the national guide.
 
-[D3_3_map_five_findings.ipynb](https://sdaiaacademy.github.io/ds-309/labs/D3_3_map_five_findings.ipynb)
+[D3_3_map_five_findings.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D3_3_map_five_findings.ipynb)
 
 - [ ] Read the five findings (3 min)
 - [ ] Run the evidence check for each (12 min)
@@ -439,7 +439,7 @@ Lab 3.4 · 25 min
 
 Apply reweighting and a threshold change and compare accuracy and disparity.
 
-[D3_4_apply_reweighting_threshold.ipynb](https://sdaiaacademy.github.io/ds-309/labs/D3_4_apply_reweighting_threshold.ipynb)
+[D3_4_apply_reweighting_threshold.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D3_4_apply_reweighting_threshold.ipynb)
 
 - [ ] The baseline: accuracy and gaps (4 min)
 - [ ] Reweight the training data and retrain (8 min)
