@@ -3,14 +3,15 @@
 # dependencies = ["pandas>=2.2", "numpy>=1.26"]
 # ///
 # %% [markdown]
-# # Lab 4.4 · Rerun a peer's result
+# # Lab 4.4 · Rerun a fairness claim
 #
-# Day 4 · Session 4 (Review by someone else) · 25 min.
+# Day 4 · Session 4 (Evidence behind a fairness claim) · 25 min.
 #
-# A participant of an earlier cohort handed in a Lab 3.1 result: "Ahliya misses eligible men more
-# often than eligible women". You rerun it from their code and the shared data, compare with the
-# number they claimed, find the choices in the code that the write-up never mentions, measure how
-# much each one moves the result, and record the gaps so that the author could fix them.
+# A participant of an earlier cohort handed in a fairness claim: "Ahliya misses eligible men more
+# often than eligible women". A fairness claim rests on evidence: the metric, the groups, the
+# threshold, the rows and labels used, the interval and its seed. You rerun the claim from their code
+# and the shared data, compare with the number they claimed, find the choices the write-up never
+# mentions, measure how much each one moves the claim, and record the gaps so the author can fix them.
 #
 # **Reference state.** `data/peer/` (the peer's script, README and claimed result) and
 # `data/ahliya_scored_test.csv`. Nothing from another lab.

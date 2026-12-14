@@ -5,13 +5,14 @@
 # %% [markdown]
 # # Lab 4.3 · Score four risks
 #
-# Day 4 · Session 3 (Impact assessment) · 25 min.
+# Day 4 · Session 3 (Risk scores argued from evidence) · 25 min.
 #
-# The release pack needs an impact assessment. Four risks came out of the week's work. You score
-# each on the National AI Risk Management Framework's scales (likelihood 1 to 4, impact 1 to 4,
-# level = likelihood × impact), argue each score from the measured evidence, choose a treatment,
-# score the residual risk, and name an owner, plus a human reviewer for every risk scored high.
-# A register check then tests the assessment.
+# FN-106 taught the National AI Risk Management Framework's scales and DS-207 the privacy impact
+# assessment. Both need scores, and a score is only as good as its reason. Four risks came out of the
+# week's work, each with a measured number: k, epsilon, an attacker's success, a disparity. You score
+# each (likelihood 1 to 4, impact 1 to 4, level = likelihood × impact), argue every score from its
+# number, choose a treatment, score the residual risk from what the treatment measurably changes, and
+# name an owner, plus a human reviewer for every risk scored high. A register check tests the result.
 #
 # **Reference state.** `data/risks.json`. Nothing from another lab.
 #
@@ -87,11 +88,11 @@ def assess() -> dict:
         "R2": {"likelihood": 4, "impact": 3, "why": "Measured now: 30% of eligible non-Saudi women and 65% of eligible self-employed applicants are declined by the screen.",
                "treatment": "mitigate", "control": "officer review of every decline, verified net income for the self-employed, group thresholds if approved",
                "residual_likelihood": 2, "residual_impact": 3},
-        "R3": {"likelihood": 3, "impact": 2, "why": "Monthly refreshes are already requested and small districts carry a 3.1% error at epsilon 0.5.",
-               "treatment": "mitigate", "control": "a yearly budget ledger signed by the data protection officer, and error margins printed on the dashboard",
+        "R3": {"likelihood": 3, "impact": 2, "why": "Small districts carry a 3.1% relative error at epsilon 0.5, about two applicants, and readers compare districts month to month.",
+               "treatment": "mitigate", "control": "the expected error printed beside each count, and epsilon 0.5 per release fixed in the release log",
                "residual_likelihood": 2, "residual_impact": 2},
-        "R4": {"likelihood": 2, "impact": 3, "why": "Only a regeneration with a different setting copies rows, and the leaf-one setting copied 92.8% of them.",
-               "treatment": "mitigate", "control": "the leakage tests of Lab 2.4 as a release gate for every regeneration",
+        "R4": {"likelihood": 3, "impact": 3, "why": "Two allowed queries recovered the decision of 20 of 20 targets; anyone who knows a neighbour's birth date can do it.",
+               "treatment": "mitigate", "control": "noise at epsilon 0.5 on every answer, the same answer to a repeated query, and no exact free queries",
                "residual_likelihood": 1, "residual_impact": 3},
     }
     # END SOLUTION
@@ -112,7 +113,7 @@ U.keep("lab43_scores", scores)
 
 # %%
 OWNERS = {"R1": "data protection officer", "R2": "director of eligibility and support",
-          "R3": "data protection officer", "R4": "data scientist"}
+          "R3": "data protection officer", "R4": "data scientist"}  # the data scientist runs the statistics service
 register = []
 for k, s in scores.items():
     lvl, res = s["likelihood"] * s["impact"], s["residual_likelihood"] * s["residual_impact"]
@@ -158,8 +159,9 @@ register.to_csv(U.out("lab43") / "risk_register.csv", index=False)
 # %% [markdown]
 # ## ✱ Stretch · A fifth risk
 #
-# Add the feedback loop of Lab 3.3 (auto-declined applications never reviewed) as R5, score it,
-# and rerun the check.
+# Add the change that Lab 3.3's output reviews found (from February 2026 a new upload form lost the
+# income of many non-Saudi women applicants, and their audited false negative rate rose from 22% to
+# 52%) as R5, score it from those numbers, and rerun the check.
 
 # %% [markdown]
 # ## Check yourself
@@ -171,7 +173,7 @@ register.to_csv(U.out("lab43") / "risk_register.csv", index=False)
 # <details><summary>Answers</summary>
 #
 # 1. The harm is happening now and was measured: it is almost certain without effective controls.
-# 2. R1 and R2, whose levels (9 and 12) are in the high band; the course entry and the framework's escalation both call for a human decision there.
+# 2. R1, R2 and R4, whose levels (9, 12 and 9) are in the high band; the course entry and the framework's escalation both call for a human decision there.
 # 3. Review lowers the chance that a wrong score becomes a wrong decision (likelihood); for the applicant who is still wrongly declined, the harm is unchanged.
 # </details>
 #

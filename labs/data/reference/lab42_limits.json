@@ -4,5 +4,5 @@
   "scoring applications for any other support programme",
   "ranking applicants against each other for a fixed budget"
  ],
- "Caveats": "Trained on officers' historical decisions, not reviewed outcomes. Known biases: measurement bias in self-employed income, historical bias against family-home applicants, labelling bias in one office, evaluation bias in the original validation, and a feedback loop through auto-declines. Rates for groups with fewer than 30 eligible applicants are not estimated."
+ "Caveats": "Trained on officers' historical decisions, not reviewed outcomes. When income is missing, Ahliya scores 61% of eligible applicants below the threshold, against 21% when it is recorded; income is missing most often for non-Saudi women. Self-employed income is recorded above its verified value, and 65% of eligible self-employed applicants score below the threshold. The original validation used officers' decisions in two regions. Rates for groups with fewer than 30 eligible applicants are not estimated."
 }

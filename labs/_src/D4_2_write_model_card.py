@@ -3,14 +3,14 @@
 # dependencies = ["pandas>=2.2"]
 # ///
 # %% [markdown]
-# # Lab 4.2 · The model card of Ahliya
+# # Lab 4.2 · Ahliya's intended use and per-group results
 #
-# Day 4 · Session 2 (Model cards) · 25 min.
+# Day 4 · Session 2 (Intended use and per-group performance) · 25 min.
 #
-# Ahliya has no model card: only a validation report that the audit could not reproduce. You
-# write the card a reviewer needs: what the model is and is for, what it must not be used for,
-# its results broken down by group with intervals, the fairness criterion it is held to, the
-# mitigation and its cost, and its limits. A check tests the card before it is filed.
+# AE-201 wrote a model card. Ahliya's card is missing the two sections an audit leans on: the intended
+# use, stated as a decision, a population and a threshold, and the performance by group and
+# intersection, with counts and intervals, against the reviewed outcome. You write both, with the
+# fairness criterion and its cost and the limits a user must know, and a check tests the card.
 #
 # **Reference state.** `data/ahliya_scored_test.csv`, `data/ahliya_validation_report.json` and
 # the Day 3 reference results in `data/reference/`. Nothing from another lab.
@@ -58,8 +58,10 @@ MIN_POS = 30
 card = {
     "Model details": (f"Ahliya {validation['version']}, a logistic regression on 12 application features, owned by the "
                       "eligibility and support directorate; built by the modelling lead. Threshold 0.5."),
-    "Intended use": ("Ranks housing support applications for an officer's review. Every decision is an officer's; "
-                     "a score below the threshold must not decline an application without review."),
+    "Intended use": ("Decision supported: the order in which officers review applications to the housing support "
+                     "programme; every decision is an officer's. Population: applicants to this programme in all "
+                     "regions, applications of 2023 to 2026. Threshold: 0.5 marks an application as likely eligible; "
+                     "a score below it must not decline an application without review."),
 }
 
 # %% [markdown]
@@ -117,7 +119,7 @@ card["Fairness"] = (
 # ## 4 · Limits and out-of-scope uses (4')
 #
 # ✏️ **Exercise** · Write `limits()`: a dict with `Out-of-scope uses` (a list of at least two) and
-# `Caveats` (a paragraph naming the bias types found on Day 3).
+# `Caveats` (a paragraph stating each known limit with its measured size, in words a user can act on).
 
 # %%
 def limits() -> dict:
@@ -126,10 +128,12 @@ def limits() -> dict:
         "Out-of-scope uses": ["declining an application without an officer's review",
                               "scoring applications for any other support programme",
                               "ranking applicants against each other for a fixed budget"],
-        "Caveats": ("Trained on officers' historical decisions, not reviewed outcomes. Known biases: measurement bias in "
-                    "self-employed income, historical bias against family-home applicants, labelling bias in one office, "
-                    "evaluation bias in the original validation, and a feedback loop through auto-declines. Rates for "
-                    "groups with fewer than 30 eligible applicants are not estimated."),
+        "Caveats": ("Trained on officers' historical decisions, not reviewed outcomes. When income is missing, Ahliya "
+                    "scores 61% of eligible applicants below the threshold, against 21% when it is recorded; income is "
+                    "missing most often for non-Saudi women. Self-employed income is recorded above its verified value, "
+                    "and 65% of eligible self-employed applicants score below the threshold. The original validation used "
+                    "officers' decisions in two regions. Rates for groups with fewer than 30 eligible applicants are not "
+                    "estimated."),
     }
     # END SOLUTION
 
@@ -179,13 +183,13 @@ print(text[:1200])
 #
 # 1. Why does the card report accuracy against the reviewed outcome and not the validation report's figure?
 # 2. Why does the table include gender by nationality when gender alone shows no gap?
-# 3. Which out-of-scope use matters most given the feedback-loop finding?
+# 3. Which out-of-scope use matters most, given that applications scored below 0.2 are already declined without review?
 #
 # <details><summary>Answers</summary>
 #
 # 1. The report measured agreement with officers in two regions; the reviewed outcome measures being right.
 # 2. The largest gap is in that intersection and would be hidden by the margins.
-# 3. Declining without review: it creates the auto-declines that never get a label.
+# 3. Declining without review: it turns every miss of the score into a wrong decision that no officer sees.
 # </details>
 #
 # **Carry forward.** `artifacts/lab42/MODEL_CARD.md` is the second document of the LO6 pack.
