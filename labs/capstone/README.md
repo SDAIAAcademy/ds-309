@@ -31,21 +31,23 @@ A link to a **public GitHub repository** that holds:
 - **The treated extract** for the research group, with its **release log**: risk before and after
   (unique records, k, a linkage test against the public list), the treatment, what was suppressed,
   and the change in at least three key statistics.
-- **The public statistics**: award counts by region and field released under a stated privacy
-  budget, with their expected error.
-- **The fairness audit** of Tarjih: error rates by group and at least one intersection, with
-  intervals and counts, the criterion you chose and why, the findings mapped to the bias types of
-  the national AI Bias Reference Guide, one mitigation measured on held-out rows, and a
-  recommendation.
-- **The datasheet** of the extract and **the model card** of Tarjih.
-- **The impact assessment**: each risk scored on the National AI Risk Management Framework's
-  likelihood and impact scales, with treatment, residual risk, owner, and a human reviewer for
-  every high risk.
+- **The public statistics**: award counts by region and field released with differential privacy at
+  a stated epsilon, with their expected error, and a check that no two published tables differ by a
+  small group.
+- **The fairness audit** of Tarjih: the fairness metrics (selection rate, false negative and false
+  positive rates, precision) by group and at least one intersection, with intervals and counts, the
+  criterion you chose and why, one mitigation measured on held-out rows, a recommendation, and the
+  schedule of output reviews that would keep the audit running: what is read, how often, the trigger
+  rule and its owner.
+- **The datasheet** of the extract and **the model card** of Tarjih, with its intended use (the
+  decision, the population, the threshold) and its performance by group.
+- **The risk scores**: each risk scored on the National AI Risk Management Framework's likelihood
+  and impact scales and argued from a measured number, with treatment, residual risk, owner, and a
+  human reviewer for every high risk.
 - **A README** that reports the measured risk, utility and disparities and says how to rerun every
   number: the environment (a lock file), the seeds, and the order of the notebooks.
 
-Commit as you go: the history is part of the evidence. A synthetic file for a hackathon is optional;
-if you release one, include its leakage tests.
+Commit as you go: the history is part of the evidence.
 
 ## The review
 
