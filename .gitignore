@@ -15,6 +15,9 @@ reviews/*-feedback.*
 # Where this computer keeps the engine (written by "academy new"; see academy.mjs)
 .academy-engine
 
+# What the labs write when they run (each participant's own outputs)
+labs/artifacts/
+
 # Python environments and caches of the labs
 .venv/
 venv/
