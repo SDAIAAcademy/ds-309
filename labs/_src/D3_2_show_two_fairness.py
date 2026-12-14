@@ -16,7 +16,7 @@
 # **Reference state.** `data/ahliya_scored_test.csv`. Nothing from another lab.
 #
 # **Tasks**
-# - [ ] 1 · Three gaps at the current threshold (6')
+# - [ ] 1 · Base rates and the three gaps at one threshold (6')
 # - [ ] 2 · Equalise selection rates and watch the other gaps (8')
 # - [ ] 3 · Equalise false negative rates instead (6')
 # - [ ] 4 · Choose and justify (5')
@@ -47,7 +47,7 @@ test["y"] = test["reviewed_eligible"]
 print((test.groupby("gender")["y"].mean()).round(3).rename("base rate (eligible share)"))
 
 # %% [markdown]
-# ## 1 · Three gaps at the current threshold (6')
+# ## 1 · Base rates and the three gaps at one threshold (6')
 #
 # | Criterion | Equal across groups | Gap reported |
 # |---|---|---|
@@ -55,12 +55,11 @@ print((test.groupby("gender")["y"].mean()).round(3).rename("base rate (eligible 
 # | Equal opportunity | false negative rate among the eligible | women minus men |
 # | Predictive parity | precision: share of the passed who are eligible | women minus men |
 #
-# ✏️ **Exercise** · Write `metrics(df, thresholds)`: per gender, the selection rate, the FNR and
-# the precision when group `g` is passed at `score >= thresholds[g]`; and the three gaps.
+# `metrics(df, thresholds)` computes three of Lab 3.1's metrics per gender when group `g` is passed at
+# `score >= thresholds[g]`, and the three gaps. Read the base rates above first: they decide what follows.
 
 # %%
 def metrics(df: pd.DataFrame, thresholds: dict) -> dict:
-    # BEGIN SOLUTION
     rows = {}
     for g, d in df.groupby("gender"):
         p = d["score"] >= thresholds[g]
@@ -69,14 +68,10 @@ def metrics(df: pd.DataFrame, thresholds: dict) -> dict:
     t = pd.DataFrame(rows).T.round(4)
     gaps = (t.loc["F"] - t.loc["M"]).round(4).to_dict()
     return {"table": t, "gaps": gaps}
-    # END SOLUTION
 
 # %%
 SAME = {"F": 0.5, "M": 0.5}
-try:
-    base = metrics(test, SAME)
-except NotImplementedError:
-    base = U.reference("lab32_base")
+base = metrics(test, SAME)
 U.keep("lab32_base", base)
 print(base["table"])
 print("gaps (women minus men):", base["gaps"])

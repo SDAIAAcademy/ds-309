@@ -158,7 +158,7 @@ U.keep("lab34_comparison", comparison)
 # Write the recommendation for the director in three sentences: which mitigation, what it costs in
 # accuracy and in other groups' rates, and what must be fixed at the source. A threshold that
 # depends on gender and nationality uses protected attributes at decision time: say who must
-# approve that, and why the root cause (Lab 3.3) is the lasting fix.
+# approve that, and why fixing the income data at its source is the lasting fix.
 
 # %%
 recommendation = (

@@ -1,0 +1,30 @@
+{
+ "A: one month, 5 points": {
+  "fired": 10,
+  "false_alarms": 5,
+  "first_true": "2026-02",
+  "alarms": [
+   "men, non-Saudi 2025-07",
+   "men, non-Saudi 2025-12",
+   "men, non-Saudi 2026-05",
+   "women, non-Saudi 2025-08",
+   "women, non-Saudi 2025-10",
+   "women, non-Saudi 2026-02",
+   "women, non-Saudi 2026-03",
+   "women, non-Saudi 2026-04",
+   "women, non-Saudi 2026-05",
+   "women, non-Saudi 2026-06"
+  ]
+ },
+ "B: two months, intervals": {
+  "fired": 4,
+  "false_alarms": 0,
+  "first_true": "2026-03",
+  "alarms": [
+   "women, non-Saudi 2026-03",
+   "women, non-Saudi 2026-04",
+   "women, non-Saudi 2026-05",
+   "women, non-Saudi 2026-06"
+  ]
+ }
+}

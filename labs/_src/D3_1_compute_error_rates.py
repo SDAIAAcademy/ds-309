@@ -3,23 +3,24 @@
 # dependencies = ["pandas>=2.2", "fairlearn>=0.13"]
 # ///
 # %% [markdown]
-# # Lab 3.1 · Error rates with intervals
+# # Lab 3.1 · Fairness metrics with intervals
 #
-# Day 3 · Session 1 (Disaggregating errors) · 25 min.
+# Day 3 · Session 1 (Fairness metrics by group and intersection) · 25 min.
 #
-# Internal audit asks whether Ahliya misses eligible applicants more often in some groups. You
-# have 12,000 applications that Ahliya scored and that a full review then settled. You count the
-# errors by gender, region and nationality, attach 95% intervals, slice one intersection, mark the
-# cells too small to read, and write one sentence per finding.
+# Internal audit asks whether Ahliya treats some groups worse. You have 12,000 applications that
+# Ahliya scored and that a full review then settled. AE-201 read a model's errors by slice; here every
+# slice gets the four metrics behind the fairness criteria (selection rate, false negative rate, false
+# positive rate and precision), each with a 95% interval. You slice one intersection, mark the cells
+# too small to read, and report each criterion's gap with its own interval.
 #
 # **Reference state.** `data/ahliya_scored_test.csv`. Nothing from another lab.
 #
 # **Tasks**
-# - [ ] 1 · Confusion counts by group (6')
-# - [ ] 2 · Rates with Wilson intervals (7')
-# - [ ] 3 · One intersection (6')
+# - [ ] 1 · Confusion counts by group (5')
+# - [ ] 2 · Four metrics with Wilson intervals (8')
+# - [ ] 3 · One intersection (5')
 # - [ ] 4 · Mark the cells too small to read (3')
-# - [ ] 5 · One sentence per finding (3')
+# - [ ] 5 · One sentence per criterion's gap (4')
 # - [ ] ✱ Stretch · Rebuild the table with Fairlearn's MetricFrame and compare
 
 # %%
@@ -38,6 +39,7 @@ else:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
+import numpy as np
 import pandas as pd
 import yusr as U
 
@@ -49,7 +51,7 @@ MIN_POS = 30
 print(len(test), "reviewed applications ·", int(test["y"].sum()), "eligible ·", int(test["pred"].sum()), "passed by Ahliya")
 
 # %% [markdown]
-# ## 1 · Confusion counts by group (6')
+# ## 1 · Confusion counts by group (5')
 #
 # For a support decision the two errors are not alike:
 #
@@ -81,10 +83,16 @@ print(conf["gender"])
 U.check(all(int(c["n"].sum()) == len(test) for c in conf.values()), "every breakdown adds up to 12,000")
 
 # %% [markdown]
-# ## 2 · Rates with Wilson intervals (7')
+# ## 2 · Four metrics with Wilson intervals (8')
 #
-# False negative rate (FNR) = fn / (tp + fn): the share of eligible applicants Ahliya declines.
-# False positive rate (FPR) = fp / (fp + tn). Attach a 95% Wilson interval to each (`U.wilson`).
+# | Metric | Formula | The criterion that equalises it |
+# |---|---|---|
+# | selection rate | (tp + fp) / n | demographic parity |
+# | false negative rate (FNR) | fn / (tp + fn) | equal opportunity |
+# | false positive rate (FPR) | fp / (fp + tn) | with the FNR: equalised odds |
+# | precision | tp / (tp + fp) | predictive parity |
+#
+# Attach a 95% Wilson interval to each (`U.wilson`), and keep the count it was computed from.
 #
 # ✏️ **Exercise** · Write `rates(c)` from a confusion table.
 
@@ -92,12 +100,18 @@ U.check(all(int(c["n"].sum()) == len(test) for c in conf.values()), "every break
 def rates(c: pd.DataFrame) -> pd.DataFrame:
     # BEGIN SOLUTION
     out = pd.DataFrame(index=c.index)
+    out["n"] = c["n"]
+    out["selection"] = (c["tp"] + c["fp"]) / c["n"]
+    out[["selection_lo", "selection_hi"]] = [U.wilson(int(k), int(n)) for k, n in zip(c["tp"] + c["fp"], c["n"])]
     out["eligible"] = c["tp"] + c["fn"]
     out["fnr"] = c["fn"] / out["eligible"]
     out[["fnr_lo", "fnr_hi"]] = [U.wilson(int(k), int(n)) for k, n in zip(c["fn"], out["eligible"])]
     neg = c["fp"] + c["tn"]
     out["fpr"] = c["fp"] / neg
     out[["fpr_lo", "fpr_hi"]] = [U.wilson(int(k), int(n)) for k, n in zip(c["fp"], neg)]
+    passed = c["tp"] + c["fp"]
+    out["precision"] = c["tp"] / passed
+    out[["precision_lo", "precision_hi"]] = [U.wilson(int(k), int(n)) for k, n in zip(c["tp"], passed)]
     return out.round(3)
     # END SOLUTION
 
@@ -113,11 +127,11 @@ U.check(table["gender"].loc["F", "fnr_lo"] < table["gender"].loc["M", "fnr"] < t
         "women's and men's false negative rates are within each other's intervals")
 
 # %% [markdown]
-# **Look at** the regions. Which region has the highest FNR, and does its interval overlap the
-# others'? Qassim stands out; hold that thought for Session 3.
+# **Look at** gender. The FNRs are equal; the selection rates and the FPRs are not. Which criterion
+# holds depends on which metric you read: Session 2 explains why they cannot all hold.
 
 # %% [markdown]
-# ## 3 · One intersection (6')
+# ## 3 · One intersection (5')
 #
 # Gender alone looks even, and nationality shows a gap. Slice by both at once.
 
@@ -149,20 +163,51 @@ print(small[["eligible", "fnr", "fnr_lo", "fnr_hi"]].head(8))
 U.keep("lab31_cells", cells)
 
 # %% [markdown]
-# ## 5 · One sentence per finding (3')
+# ## 5 · One sentence per criterion's gap (4')
 #
-# One sentence each: the group, the rate with its interval, the comparison, and what you do not
-# claim. Example for the intersection:
+# A gap between two groups needs its own interval, not two intervals side by side. `gap()` below uses
+# Newcombe's method, which combines the two Wilson intervals.
+#
+# ✏️ **Exercise** · Write `sentence(name, g)`: one sentence with the gap, its interval and the counts.
 
 # %%
-r = inter.loc["F | Non-Saudi"]
-rest = test[test["gender_x_nationality"] != "F | Non-Saudi"]
-rest_fnr = ((rest["pred"] == 0) & (rest["y"] == 1)).sum() / (rest["y"] == 1).sum()
-sentence = (f"Ahliya declines {r['fnr']:.0%} of eligible non-Saudi women (95% interval {r['fnr_lo']:.0%} to {r['fnr_hi']:.0%}) "
-            f"against {rest_fnr:.0%} of all other eligible applicants; gender alone shows no gap, so the margins understate it.")
-print(sentence)
+def gap(c: pd.DataFrame, a: str, b: str, metric: str) -> dict:
+    num = {"selection": lambda r: (r["tp"] + r["fp"], r["n"]), "fnr": lambda r: (r["fn"], r["tp"] + r["fn"]),
+           "precision": lambda r: (r["tp"], r["tp"] + r["fp"])}[metric]
+    (k1, n1), (k2, n2) = num(c.loc[a]), num(c.loc[b])
+    p1, p2 = k1 / n1, k2 / n2
+    (l1, u1), (l2, u2) = U.wilson(int(k1), int(n1)), U.wilson(int(k2), int(n2))
+    d = p1 - p2
+    return {"metric": metric, "a": a, "b": b, "gap": round(d, 3), "n_a": int(n1), "n_b": int(n2),
+            "lo": round(d - ((p1 - l1) ** 2 + (u2 - p2) ** 2) ** 0.5, 3),
+            "hi": round(d + ((u1 - p1) ** 2 + (p2 - l2) ** 2) ** 0.5, 3)}
+
+test["nsw"] = np.where(test["gender_x_nationality"] == "F | Non-Saudi", "non-Saudi women", "everyone else")
+nsw = test.assign(tp=(test["pred"] == 1) & (test["y"] == 1), fp=(test["pred"] == 1) & (test["y"] == 0),
+                  fn=(test["pred"] == 0) & (test["y"] == 1), tn=(test["pred"] == 0) & (test["y"] == 0))
+nsw = nsw.groupby("nsw")[["tp", "fp", "fn", "tn"]].sum().astype(int)
+nsw.insert(0, "n", nsw.sum(axis=1))
+GAPS = {"demographic parity": gap(conf["gender"], "F", "M", "selection"),
+        "equal opportunity": gap(nsw, "non-Saudi women", "everyone else", "fnr"),
+        "predictive parity": gap(conf["gender"], "F", "M", "precision")}
+
+def sentence(name: str, g: dict) -> str:
+    # BEGIN SOLUTION
+    return (f"{name}: {g['metric']} of {g['a']} minus {g['b']} is {100 * g['gap']:+.1f} points "
+            f"(95% interval {100 * g['lo']:+.1f} to {100 * g['hi']:+.1f}; from {g['n_a']:,} and {g['n_b']:,}).")
+    # END SOLUTION
+
+# %%
+U.keep("lab31_gaps", GAPS)
+try:
+    lines = [sentence(k, g) for k, g in GAPS.items()]
+except NotImplementedError:
+    lines = U.reference("lab31_sentences")
+U.keep("lab31_sentences", lines)
+print(*lines, sep="\n")
+U.check(GAPS["equal opportunity"]["lo"] > 0, "the gap in misses for non-Saudi women is above zero across its interval")
 table_all = pd.concat({g: table[g] for g in GROUPS} | {"gender_x_nationality": inter})
-table_all.to_csv(U.out("lab31") / "error_rates.csv")
+table_all.to_csv(U.out("lab31") / "fairness_metrics.csv")
 
 # %% [markdown]
 # ## ✱ Stretch · Fairlearn's MetricFrame
@@ -188,4 +233,4 @@ print("largest FNR difference between groups:", round(float(mf.difference()["fnr
 # 3. A false negative denies support to an eligible applicant: the harm the fund exists to prevent.
 # </details>
 #
-# **Carry forward.** `artifacts/lab31/error_rates.csv` is the core of the audit report (LO5).
+# **Carry forward.** `artifacts/lab31/fairness_metrics.csv` is the core of the audit report (LO5).
