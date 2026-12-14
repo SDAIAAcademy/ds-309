@@ -247,10 +247,10 @@ def draft_outputs(apps: pd.DataFrame, rng) -> pd.DataFrame:
     for j in range(300):
         kind = kinds[j % 4]
         r = apps.iloc[rng.integers(len(apps))]
-        district, region = r["district"], r["region"]
+        district = r["district"]
         n = int(rng.integers(12, 400))
         plain = {
-            "report": f"Approvals in {region} rose to {n} this quarter.",
+            "report": f"Approvals in {district} rose to {n} this quarter.",
             "export": f"{district},{r['household_size']},{r['employment']},{r['officer_decision']}",
             "label": f"{district}: {n} applications",
             "reply": "Thank you for your message. Your application is under review.",
@@ -306,7 +306,7 @@ def monthly_log(model, dist, rng) -> pd.DataFrame:
     log["passed"] = (log["score"] >= 0.5).astype(int)
     log["income_missing"] = log["monthly_income_sar"].isna().astype(int)
     log["reviewed_eligible"] = np.where(log["audit_sample"] == 1, log["reviewed_eligible"].astype(float), np.nan)
-    return log[["month", "applicant_id", "gender", "nationality", "group", "employment", "region", "income_missing",
+    return log[["month", "applicant_id", "gender", "nationality", "group", "employment", "income_missing",
                 "score", "passed", "audit_sample", "reviewed_eligible"]]
 
 

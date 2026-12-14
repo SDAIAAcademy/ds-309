@@ -368,103 +368,114 @@ ask(district == "MDN-05", women, non-Saudi, born before 1966)
 <!-- ======================= SESSION 4 ======================= -->
 <section class="slide section" id="s4" data-auto="section" data-session="4"></section>
 
-<section class="slide" id="synthetic-idea" data-lo="LO4" data-label="Synthetic data">
-  <div class="kicker">A different kind of release</div>
-  <h2>A synthetic extract keeps the patterns and replaces the people</h2>
-  <div class="cols cols-2">
-    <ul class="bullets">
-      <li>Fit a model of the table, then <b>sample new rows</b> from it</li>
-      <li>Useful where the analyst needs rows: a hackathon, teaching, testing a pipeline</li>
-      <li>No row is a real person, <b>if</b> the model did not memorise them</li>
-      <li>That "if" is tested, every time, before release</li>
-    </ul>
-    <div class="card c-coral"><h4>No guarantee by default</h4><p class="small mb0">An ordinary generator gives no formal privacy guarantee. A generator trained with differential privacy does, at a cost in utility.</p></div>
-  </div>
-  <aside class="notes"><p>The capability slot is "synthetic tabular data", with the Synthetic Data Vault and synthpop as examples. The lab writes the sequential method in scikit-learn so that participants see why it can copy records. SDV 2.2 and synthpop 1.9 were the current releases when the course was built. Sources: Synthetic Data Vault documentation; synthpop on CRAN.</p></aside>
-</section>
-
-<section class="slide" id="sequential-cart" data-lo="LO4" data-label="Column by column">
-  <div class="kicker">How the lab's generator works</div>
-  <h2>Each column is drawn from a tree fitted on the columns before it</h2>
-  <div class="flow">
-    <div class="step c-navy"><b>1 · age</b>drawn from observed ages</div>
-    <div class="arrow">→</div>
-    <div class="step c-teal"><b>2 · gender</b>tree on age</div>
-    <div class="arrow">→</div>
-    <div class="step c-cyan"><b>3 · ...</b>tree on all earlier columns</div>
-    <div class="arrow">→</div>
-    <div class="step c-coral"><b>4 · decision</b>value taken from a training row in the same leaf</div>
-  </div>
-  <div class="callout warn mt"><b>What goes wrong.</b> If a leaf may hold a single training row, the "donor" is always that row: the synthetic row becomes a copy of a real person.</div>
-  <aside class="notes"><p>This is the classification-and-regression-tree method that synthpop uses by default, written in about fifteen lines. The minimum leaf size is the knob that trades fidelity for privacy. Sources: Nowok, Raab and Dibben, synthpop: Bespoke Creation of Synthetic Data in R (2016).</p></aside>
-</section>
-
-<section class="slide" id="utility-measures" data-lo="LO4" data-label="Utility">
-  <div class="kicker">Is the file useful?</div>
-  <h2>Measure utility on the shares and on a model trained on synthetic rows</h2>
-  <div class="cols cols-2">
-    <div class="card c-teal"><h4>Marginal distance</h4><p class="small mb0">Total variation distance between real and synthetic shares of each categorical column, averaged. 0 is identical.</p></div>
-    <div class="card c-cyan"><h4>Train synthetic, test real</h4><p class="small mb0">A model predicting the officer's decision, trained on synthetic rows and scored on real rows it never saw. Compare with the same model trained on real rows: AUC 0.936.</p></div>
-  </div>
-  <aside class="notes"><p>The real-trained AUC 0.936 is from the reference run of Lab 2.4 on 8,000 training rows. Marginals check that the shares survive; the model checks that relationships survive, which is what an analyst uses.</p></aside>
-</section>
-
-<section class="slide" id="leakage-measures" data-lo="LO4" data-label="Leakage">
-  <div class="kicker">Does the file leak?</div>
-  <h2>Compare distances to the training rows with distances to unseen rows</h2>
+<section class="slide" id="test-copy-request" data-lo="LO4" data-label="The request">
+  <div class="kicker">The developers' request</div>
+  <h2>A test copy must pass the validators and keep the joins, with no real identifier</h2>
   <div class="cols cols-3 gap-s">
-    <div class="card c-coral flat"><h4>Exact copies</h4><p class="small mb0">Synthetic rows identical to a training row, against the same share for holdout rows.</p></div>
-    <div class="card c-amber flat"><h4>Distance to closest record</h4><p class="small mb0">Share of synthetic rows closer to the training set than to the holdout. 50% means no preference.</p></div>
-    <div class="card c-purple flat"><h4>Membership inference</h4><p class="small mb0">Score each real record by its nearest synthetic row. AUC 0.5 means the attacker cannot tell members.</p></div>
+    <div class="card c-coral flat"><h4>Random strings</h4><p class="small mb0">Fail the validators and break every join to payments.</p></div>
+    <div class="card c-amber flat"><h4>A keyed hash</h4><p class="small mb0">Keeps joins, loses the format, and two values can collide.</p></div>
+    <div class="card c-teal flat"><h4>Format-preserving masking</h4><p class="small mb0">Keeps format, check digit and joins; reversible only with the key.</p></div>
   </div>
-  <aside class="notes"><p>The holdout is the control group: coarse data repeats naturally, so the question is never "are there copies?" but "are there more copies of training rows than of rows the generator never saw?". The membership attack used here is the simplest one; stronger attacks exist, so a pass is evidence, not proof.</p></aside>
+  <aside class="notes"><p>Test and development copies are one of the commonest ways personal data leaks: they sit in less protected systems, with more people and vendors given access. The developers' system validates every identifier, so the masking must keep the shape and the check digit, and it joins applicants to payments, so it must be deterministic. Synthetic data, the other way to build test data, is taught in DS-405.</p></aside>
 </section>
 
-<section class="slide" id="synthetic-results" data-lo="LO4" data-label="Results">
-  <div class="kicker">Lab 2.4, the reference run</div>
-  <h2>The most useful file is the one that copies people</h2>
+<section class="slide" id="fpe-how" data-lo="LO4" data-label="Masking">
+  <div class="kicker">Format-preserving masking</div>
+  <h2>A keyed permutation of the digits: same input, same output, never two alike</h2>
   <table class="t small">
-    <tr><th>Setting</th><th class="num">Marginal distance</th><th class="num">AUC, synthetic-trained</th><th class="num">Copies of training rows</th><th class="num">Copies of holdout rows</th><th class="num">Membership AUC</th></tr>
-    <tr><td>leaf = 1</td><td class="num">0.006</td><td class="num">0.935</td><td class="num">92.8%</td><td class="num">0.08%</td><td class="num">0.819</td></tr>
-    <tr class="hl"><td>leaf = 200</td><td class="num">0.006</td><td class="num">0.933</td><td class="num">0.10%</td><td class="num">0.05%</td><td class="num">0.511</td></tr>
+    <tr><th>Identifier</th><th>Real</th><th>Masked</th></tr>
+    <tr><td>Applicant number</td><td><code>YH-016392</code></td><td><code>YH-910767</code></td></tr>
+    <tr><td>Case reference</td><td><code>YC-2024-016392-1</code></td><td><code>YC-2024-910767-1</code>, check digit recomputed</td></tr>
+    <tr><td>National identifier</td><td><code>SYN2362178</code></td><td><code>SYN2060389</code></td></tr>
   </table>
-  <div class="callout warn mt"><b>Utility alone would pick the wrong file.</b> Both look equally useful; one of them is 93% real people.</div>
-  <aside class="notes"><p>From Lab 2.4 on 8,000 training rows. In an exploration run for the course, leaves of 50 still produced 0.66% copies against 0.03% for the holdout, so a leaf size that "sounds safe" is not evidence: test it. Release rule used in the lab: copies at most twice the holdout baseline with a floor of 0.1%, membership AUC below 0.55, synthetic-trained AUC within 0.05 of the real one.</p></aside>
+  <ul class="bullets mt-s">
+    <li>The case serial is the applicant's, so it is masked the same way: the relation survives</li>
+    <li>The key stays with the data protection officer, never in the test system</li>
+  </ul>
+  <aside class="notes"><p>Lab 2.4 uses a ten-round Feistel network with a keyed hash in each round: the construction behind FF1 in NIST SP 800-38G. It is written out for teaching; production masking uses a vetted library and a key from a key store. The Luhn check digit of the case reference is recomputed after masking, so the validator passes. Source: NIST SP 800-38G Rev. 1 (draft), Methods for Format-Preserving Encryption.</p></aside>
 </section>
 
-<section class="slide" id="release-recommendation" data-lo="LO4" data-label="Recommend">
-  <div class="kicker">The recommendation</div>
-  <h2>Release the leaf = 200 file for the hackathon, under stated limits</h2>
-  <div class="cols cols-2">
-    <ul class="bullets">
-      <li><b>Passes</b>: copies near baseline, membership AUC 0.511, utility within 0.003 AUC</li>
-      <li><b>Limits</b>: for prototypes, not for statistics about small groups</li>
-      <li><b>Not a guarantee</b>: one attack was tested; the report says so</li>
-      <li><b>Rejected</b>: leaf = 1, which copies 92.8% of rows</li>
-    </ul>
-    <div class="card c-teal"><h4>LO4 evidence</h4><p class="small mb0">The utility and leakage report that Lab 2.4 saves, with this recommendation and its limits.</p></div>
+<section class="slide" id="reserved-range" data-lo="LO4" data-label="Test range">
+  <div class="kicker">Avoid look-alikes of real records</div>
+  <h2>Move masked values into a range no real record uses</h2>
+  <div class="cols cols-2 gap-s">
+    <div class="stat center"><div class="big">0</div><div class="lbl">masked applicant numbers equal a real one: real numbers start with 0, masked ones with 9</div></div>
+    <div class="stat center"><div class="big">324</div><div class="lbl">masked national identifiers equal another applicant's real one: the range is shared</div></div>
   </div>
-  <aside class="notes"><p>A recommendation names what passed, what it is for, and what it is not for. Small groups are poorly reproduced by any generator with large leaves: the stretch plants a rare combination to show it.</p></aside>
+  <div class="callout tip mt">Reserve a test range wherever the format allows, and check for look-alikes where it does not.</div>
+  <aside class="notes"><p>A permutation over the whole seven-digit range must land some masked values on real ones: 60,000 values in nine million gives about 0.5%, and Lab 2.4 counts 324. Inside the test system that is harmless, since the key maps them to different people, but a tester who looks one up in production finds a real applicant. For the fund's own numbers the fund sets the format, so it can reserve a range.</p></aside>
 </section>
 
-<section class="slide" id="check-synthetic" data-lo="LO4">
+<section class="slide" id="verify-masked-copy" data-lo="LO4" data-label="Verify">
+  <div class="kicker">Verify before handing over</div>
+  <h2>Three tests a masked copy must pass, and one fact it cannot change</h2>
+  <table class="t small">
+    <tr><th>Test</th><th>Result in Lab 2.4</th></tr>
+    <tr><td>The case system's validators pass</td><td>100% of three identifiers</td></tr>
+    <tr><td>Joins hold</td><td>8,000 of 8,000 payments join their applicant</td></tr>
+    <tr><td>No original value remains</td><td>0 real applicant numbers; notes dropped</td></tr>
+  </table>
+  <div class="callout warn mt"><b>Still personal data.</b> The key reverses it, and 59,458 of 60,000 records stay unique on birth date, gender and postcode.</div>
+  <aside class="notes"><p>The stretch of Lab 2.4 counts the unique records. Masking identifiers does nothing to quasi-identifiers: the test copy needs the same access controls as production, or a further treatment of birth dates and postcodes if testers do not need them. Free text is not masked: it is dropped, because no rule finds every identifier in it.</p></aside>
+</section>
+
+<section class="slide" id="output-filter" data-lo="LO4" data-label="Output filter">
+  <div class="kicker">The last check before anything leaves</div>
+  <h2>An output filter scans every report, export, label and drafted reply</h2>
+  <div class="flow">
+    <div class="step c-teal"><b>Draft</b>a report, an export, a label, a reply</div>
+    <div class="arrow">→</div>
+    <div class="step c-cyan"><b>Filter</b>Lab 1.1's rules, a name list, small cells</div>
+    <div class="arrow">→</div>
+    <div class="step c-purple"><b>Decide</b>pass, redact or block</div>
+  </div>
+  <div class="callout note mt">The filter catches what the release controls did not: an analyst's slip, a free-text field, a draft written with an assistant.</div>
+  <aside class="notes"><p>The output check is the "safe outputs" of the Five Safes from Session 1.2. It runs on everything that leaves, whoever or whatever wrote it: drafts written with a chat assistant are a growing source of slips, because the assistant was given the record to summarise. The filter reuses the detection rules of Lab 1.1, so its recall depends on how well those rules know the fund's own formats.</p></aside>
+</section>
+
+<section class="slide" id="filter-measured" data-lo="LO4" data-label="Measure">
+  <div class="kicker">Measure the filter like a detector</div>
+  <h2>Seeded outputs show what the filter misses before real ones do</h2>
+  <table class="t small">
+    <tr><th>Filter</th><th>Recall</th><th>Precision</th><th>Missed</th></tr>
+    <tr><td>Official formats only</td><td>92%</td><td>100%</td><td>8 mobiles with spaces, 3 numbers without a hyphen</td></tr>
+    <tr class="hl"><td>Tolerant of typed variants</td><td>100%</td><td>100%</td><td>none</td></tr>
+  </table>
+  <p class="small mt-s">300 drafts: 138 seeded with personal data, 49 with look-alikes such as payment batches and office codes.</p>
+  <aside class="notes"><p>Lab 2.4, task 4. A seeded test set is cheap to build and should include the variants people really type and the look-alikes that should pass. Recall of 100% on a seeded set is not a guarantee on new kinds of output; rerun the set whenever the filter or the outputs change, and add every real miss to it.</p></aside>
+</section>
+
+<section class="slide" id="block-or-redact" data-lo="LO4" data-label="Block or redact">
+  <div class="kicker">Block or redact</div>
+  <h2>Redact only when the identifier is the only personal part</h2>
+  <table class="t small">
+    <tr><th>Output</th><th>Action</th><th>Because</th></tr>
+    <tr class="hl"><td>Export row</td><td><b>block</b></td><td>the rest of the row still describes the person</td></tr>
+    <tr><td>Report</td><td><b>block</b></td><td>a person in a report means the analysis went wrong</td></tr>
+    <tr><td>Label</td><td>redact</td><td>the count stays useful without the identifier</td></tr>
+    <tr><td>Reply</td><td>redact</td><td>the reference is the only personal part</td></tr>
+  </table>
+  <aside class="notes"><p>Blocking costs time and fixes the cause; redacting keeps the flow and treats the symptom. An export row redacted of its mobile still carries district, household size, employment and the decision, which Day 1 showed are enough to single people out. Every block should reach the person who wrote the output, so the same slip does not recur.</p></aside>
+</section>
+
+<section class="slide" id="check-masking" data-lo="LO4">
   <div class="kicker">Checkpoint</div>
-  <h2>Which result should block the release?</h2>
+  <h2>Is the masked test copy anonymised?</h2>
   <div class="quiz" data-type="single" data-lo="LO4">
-    <p class="lead">A vendor's synthetic file matches the real one on utility. No row is an exact copy, and 31% of its rows are closer to the training data than to a holdout. What do you conclude?</p>
+    <p class="lead">The masked copy passes every validator, keeps all 8,000 payment joins and holds no real applicant number. The project manager wants to call it anonymised and give a contractor access. What do you answer?</p>
     <div class="opts">
-      <div class="opt" data-ok>Nothing blocks it on these tests: no copies, and no preference for training rows</div>
-      <div class="opt" data-why="Reads any share below 100% as leakage: the warning sign is a share well above 50%, not below it">It leaks: 31% of rows sit next to training records</div>
-      <div class="opt" data-why="Treats high utility as a leak in itself: utility is a warning only when copies or membership show memorising">It is too accurate to be private, so it must be copying</div>
-      <div class="opt" data-why="Thinks no copies means a formal guarantee: these tests are evidence against one attack, not a proof">It is differentially private, since no row is copied</div>
+      <div class="opt" data-why="Equates replacing identifiers with anonymisation, though the key and the quasi-identifiers remain">Yes: no real identifier remains in it</div>
+      <div class="opt" data-why="Removes one way back but leaves 59,458 records unique on three ordinary fields">Yes, once the masking key is deleted</div>
+      <div class="opt" data-why="Confuses breaking the format with protecting people: the copy then fails the developers and still identifies">No: the check digits must fail validation first</div>
+      <div class="opt" data-ok>No: the key reverses it, and other fields still single people out</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> Leakage shows as more closeness to training rows than to unseen rows. 31% is below the 50% of no preference, and no row is copied.</div>
+    <div class="callout tip why"><b>Why.</b> Masking is pseudonymisation: reversible with the key, and 59,458 of 60,000 records stay unique on birth date, gender and postcode.</div>
   </div>
-  <aside class="notes"><p>Answer A. The unusual 31% might itself deserve a question (a holdout drawn from a different population?), which is a good discussion for strong groups. D is the misconception to correct firmly.</p></aside>
+  <aside class="notes"><p>Answer D. B is the interesting one: deleting the key does remove the way back through the identifiers, but the quasi-identifiers are untouched, so linkage still works. The contractor gets the copy under the same agreement and controls as any personal data.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-2-4" data-auto="lab" data-lab="2.4">
-  <aside class="notes"><p>Expected: leaf = 1 copies about 93% of training rows and has membership AUC near 0.82; leaf = 200 copies about 0.1% (baseline 0.05%) with membership AUC near 0.51; only leaf = 200 passes. The full run takes about 30 seconds; quick mode uses 3,000 rows. If a laptop is slow, set YUSR_QUICK=1.</p></aside>
+  <aside class="notes"><p>Expected: all validators pass, 8,000 of 8,000 payments join, no real applicant number is left, 324 masked national identifiers equal another applicant's real one; the strict filter reaches recall 92% (8 mobiles and 3 applicant numbers missed), the tolerant one 100%, both with precision 100%; exports and reports blocked, labels and replies redacted. Stretch: 59,458 records still unique. The lab runs in under a minute once the libraries are loaded.</p></aside>
 </section>
 
 <!-- ======================= CLOSE ======================= -->
@@ -473,20 +484,20 @@ ask(district == "MDN-05", women, non-Saudi, born before 1966)
   <h2>Every control has a guarantee, a cost and a test</h2>
   <div class="cols cols-3 gap-s">
     <div class="card c-teal"><h4>k-anonymity</h4><p class="small mb0">k of five on the chosen fields; 293 records suppressed, mostly from small groups; no guarantee beyond those fields.</p></div>
-    <div class="card c-cyan"><h4>Differential privacy</h4><p class="small mb0">A guarantee whatever the attacker knows; error near one over epsilon; a budget that adds up.</p></div>
-    <div class="card c-coral"><h4>Synthetic data</h4><p class="small mb0">Rows without people only if tested: copies, distance and membership against a holdout.</p></div>
+    <div class="card c-cyan"><h4>Differential privacy</h4><p class="small mb0">A guarantee whatever the attacker knows; error near one over epsilon; the defence that stops differencing.</p></div>
+    <div class="card c-coral"><h4>Masking and filters</h4><p class="small mb0">A masked copy keeps formats and joins and stays personal data; a filter is trusted once its recall is measured.</p></div>
   </div>
-  <aside class="notes"><p>Ask: which of today's controls would you put in front of the public dashboard, the researcher and the hackathon? The answers should match yesterday's decision table. Tomorrow moves from protecting people's data to the model's decisions about them.</p></aside>
+  <aside class="notes"><p>Ask: which of today's controls would you put in front of the public dashboard, the researcher and the developers? The answers should match yesterday's decision table. Tomorrow moves from protecting people's data to the model's decisions about them.</p></aside>
 </section>
 
 <section class="slide dark" id="next" data-label="Next">
   <div class="kicker">Tomorrow · Day 3</div>
   <h2>Audit for fairness</h2>
   <ul class="bullets">
-    <li>Ahliya's errors by gender, region and nationality, with intervals, and one intersection</li>
+    <li>Fairness metrics for Ahliya by gender, region and nationality, with intervals, and one intersection</li>
     <li>Two fairness criteria that cannot both hold, and how to choose</li>
-    <li>Five findings mapped to the national bias guide, then two mitigations and their cost</li>
-    <li>Before tomorrow: recall how a Wilson interval for a proportion is computed (DS-204)</li>
+    <li>Two mitigations and their cost, then a year of output reviews after release</li>
+    <li>Before tomorrow: recall how a Wilson interval for a proportion is computed (AE-201)</li>
   </ul>
   <aside class="notes"><p>Day 3 uses a different reference state: 12,000 applications scored by Ahliya and reviewed in full. Nothing from today is needed.</p></aside>
 </section>
