@@ -61,22 +61,22 @@ Every lab is a notebook in `labs/`. Open it in Google Colab from the course page
 
 | | Session | Lab | File |
 |---|---|---|---|
-| 1.1 | Day 1 · Session 1 | Tag the applicant fields (AI-off) | [`D1_1_tag_each_applicant.ipynb`](labs/D1_1_tag_each_applicant.ipynb) |
-| 1.2 | Day 1 · Session 2 | Classify three extracts | [`D1_2_assign_classification_levels.ipynb`](labs/D1_2_assign_classification_levels.ipynb) |
-| 1.3 | Day 1 · Session 3 | Link the release to the register | [`D1_3_re_identify_applicants.ipynb`](labs/D1_3_re_identify_applicants.ipynb) |
-| 1.4 | Day 1 · Session 4 | Uniqueness and k for three releases | [`D1_4_compute_unique_quasi.ipynb`](labs/D1_4_compute_unique_quasi.ipynb) |
-| 2.1 | Day 2 · Session 1 | Reach k of five | [`D2_1_reach_k_least.ipynb`](labs/D2_1_reach_k_least.ipynb) |
-| 2.2 | Day 2 · Session 2 | District counts at three budgets | [`D2_2_release_district_counts.ipynb`](labs/D2_2_release_district_counts.ipynb) |
-| 2.3 | Day 2 · Session 3 | Split one budget over four queries | [`D2_3_split_one_budget.ipynb`](labs/D2_3_split_one_budget.ipynb) |
-| 2.4 | Day 2 · Session 4 | Test a synthetic extract | [`D2_4_generate_synthetic_extract.ipynb`](labs/D2_4_generate_synthetic_extract.ipynb) |
-| 3.1 | Day 3 · Session 1 | Error rates with intervals | [`D3_1_compute_error_rates.ipynb`](labs/D3_1_compute_error_rates.ipynb) |
-| 3.2 | Day 3 · Session 2 | Two criteria in conflict | [`D3_2_show_two_fairness.ipynb`](labs/D3_2_show_two_fairness.ipynb) |
-| 3.3 | Day 3 · Session 3 | Five findings, five types | [`D3_3_map_five_findings.ipynb`](labs/D3_3_map_five_findings.ipynb) |
-| 3.4 | Day 3 · Session 4 | Reweighting and a threshold change | [`D3_4_apply_reweighting_threshold.ipynb`](labs/D3_4_apply_reweighting_threshold.ipynb) |
-| 4.1 | Day 4 · Session 1 | The datasheet of the release | [`D4_1_write_datasheet_de.ipynb`](labs/D4_1_write_datasheet_de.ipynb) |
-| 4.2 | Day 4 · Session 2 | The model card of Ahliya | [`D4_2_write_model_card.ipynb`](labs/D4_2_write_model_card.ipynb) |
-| 4.3 | Day 4 · Session 3 | Score four risks | [`D4_3_score_four_risks.ipynb`](labs/D4_3_score_four_risks.ipynb) |
-| 4.4 | Day 4 · Session 4 | Rerun a peer's result | [`D4_4_rerun_one_result.ipynb`](labs/D4_4_rerun_one_result.ipynb) |
+| 1.1 | Day 1 · Session 1 | Tag the applicant fields (AI-off) | [`D1_1_tag_each_applicant.ipynb`](labs/D1_1_tag_each_applicant.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D1_1_tag_each_applicant.ipynb) |
+| 1.2 | Day 1 · Session 2 | Classify three extracts | [`D1_2_assign_classification_levels.ipynb`](labs/D1_2_assign_classification_levels.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D1_2_assign_classification_levels.ipynb) |
+| 1.3 | Day 1 · Session 3 | Link the release to the register | [`D1_3_re_identify_applicants.ipynb`](labs/D1_3_re_identify_applicants.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D1_3_re_identify_applicants.ipynb) |
+| 1.4 | Day 1 · Session 4 | Uniqueness and k for three releases | [`D1_4_compute_unique_quasi.ipynb`](labs/D1_4_compute_unique_quasi.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D1_4_compute_unique_quasi.ipynb) |
+| 2.1 | Day 2 · Session 1 | Reach k of five | [`D2_1_reach_k_least.ipynb`](labs/D2_1_reach_k_least.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D2_1_reach_k_least.ipynb) |
+| 2.2 | Day 2 · Session 2 | District counts at three budgets | [`D2_2_release_district_counts.ipynb`](labs/D2_2_release_district_counts.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D2_2_release_district_counts.ipynb) |
+| 2.3 | Day 2 · Session 3 | Split one budget over four queries | [`D2_3_split_one_budget.ipynb`](labs/D2_3_split_one_budget.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D2_3_split_one_budget.ipynb) |
+| 2.4 | Day 2 · Session 4 | Test a synthetic extract | [`D2_4_generate_synthetic_extract.ipynb`](labs/D2_4_generate_synthetic_extract.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D2_4_generate_synthetic_extract.ipynb) |
+| 3.1 | Day 3 · Session 1 | Error rates with intervals | [`D3_1_compute_error_rates.ipynb`](labs/D3_1_compute_error_rates.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D3_1_compute_error_rates.ipynb) |
+| 3.2 | Day 3 · Session 2 | Two criteria in conflict | [`D3_2_show_two_fairness.ipynb`](labs/D3_2_show_two_fairness.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D3_2_show_two_fairness.ipynb) |
+| 3.3 | Day 3 · Session 3 | Five findings, five types | [`D3_3_map_five_findings.ipynb`](labs/D3_3_map_five_findings.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D3_3_map_five_findings.ipynb) |
+| 3.4 | Day 3 · Session 4 | Reweighting and a threshold change | [`D3_4_apply_reweighting_threshold.ipynb`](labs/D3_4_apply_reweighting_threshold.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D3_4_apply_reweighting_threshold.ipynb) |
+| 4.1 | Day 4 · Session 1 | The datasheet of the release | [`D4_1_write_datasheet_de.ipynb`](labs/D4_1_write_datasheet_de.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D4_1_write_datasheet_de.ipynb) |
+| 4.2 | Day 4 · Session 2 | The model card of Ahliya | [`D4_2_write_model_card.ipynb`](labs/D4_2_write_model_card.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D4_2_write_model_card.ipynb) |
+| 4.3 | Day 4 · Session 3 | Score four risks | [`D4_3_score_four_risks.ipynb`](labs/D4_3_score_four_risks.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D4_3_score_four_risks.ipynb) |
+| 4.4 | Day 4 · Session 4 | Rerun a peer's result | [`D4_4_rerun_one_result.ipynb`](labs/D4_4_rerun_one_result.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D4_4_rerun_one_result.ipynb) |
 <!-- /academy:labs -->
 
 ## Capstone
