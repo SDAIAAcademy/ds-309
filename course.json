@@ -351,7 +351,7 @@
         },
         {
           "title": "Differencing attacks on minimum-group rules",
-          "summary": "A rule that answers only groups of ten or more is beaten by two allowed answers that differ by one person; audits, fixed tables, rounding and noise each stop part of it",
+          "summary": "Two allowed answers that differ by one person beat a minimum-group rule; an overlap audit and noise each stop part of it",
           "outcomes": [
             "Recover one person's value from two answers that each pass a minimum-group rule",
             "Audit a new query or release against every earlier one for differences below the threshold",
@@ -393,7 +393,7 @@
         },
         {
           "title": "Format-preserving masking and output filters",
-          "summary": "A test copy that keeps formats, check digits and joins without real values, and a filter that checks every output for personal data before it leaves",
+          "summary": "A test copy that keeps formats, check digits and joins, and a filter that checks outputs before they leave",
           "outcomes": [
             "Mask identifiers with a keyed, deterministic replacement that keeps format, check digit and joins",
             "Verify a masked copy: validators pass, joins hold, no original value remains",
@@ -482,7 +482,7 @@
             ],
             "stretch": "Rebuild the table with Fairlearn's MetricFrame and compare"
           },
-          "summary": "From AE-201's errors by slice to the metrics behind each fairness criterion: selection rate, false negative rate and precision by group and intersection, with intervals and counts"
+          "summary": "From AE-201's errors by slice to selection rate, false negative rate and precision by group and intersection, with intervals and counts"
         },
         {
           "title": "Criteria that conflict",
@@ -520,11 +520,11 @@
             ],
             "stretch": "Find the thresholds that equalise predictive parity and read the other gaps"
           },
-          "summary": "Why demographic parity, equal opportunity and predictive parity cannot all hold when base rates differ, and how to choose by the harm of each error"
+          "summary": "Why demographic parity, equal opportunity and predictive parity conflict when base rates differ, and choosing by harm"
         },
         {
           "title": "Oversight after release: scheduled output reviews and user training",
-          "summary": "An audit is one day and the model runs every day: a schedule of output reviews by group, an audit sample drawn by lot, triggers with owners, and training for the people who use the score",
+          "summary": "A schedule of output reviews by group, an audit sample drawn by lot, trigger rules with owners, and training for the score's users",
           "outcomes": [
             "Set a schedule of output reviews by group, with a trigger that tells a real change from noise",
             "Size an audit sample drawn by lot so that error rates by group can be read",
@@ -889,10 +889,6 @@
           "url": "https://sdaia.gov.sa/en/SDAIA/about/Documents/ai-principles.pdf"
         },
         {
-          "title": "AI Bias Reference Guide, first edition (SDAIA, May 2026)",
-          "url": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/EN-AI-BIAS.pdf"
-        },
-        {
           "title": "National AI Risk Management Framework, full text in Arabic (SDAIA, April 2026)",
           "url": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/ExecutiveSummaryAr.pdf"
         },
@@ -952,7 +948,7 @@
       "items": [
         {
           "title": "Presidio, personal data detection and anonymisation",
-          "url": "https://data-privacy-stack.github.io/presidio/"
+          "url": "https://presidio.dataprivacystack.org/"
         },
         {
           "title": "OpenDP library documentation",

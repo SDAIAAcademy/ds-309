@@ -60,7 +60,7 @@ uv run jupyter lab</code></pre>
 <section class="slide" id="agenda" data-auto="agenda"></section>
 
 <!-- ======================= SESSION 1 ======================= -->
-<section class="slide section" id="s1" data-auto="section" data-session="1"></section>
+<section class="slide section" id="s1" data-auto="section" data-session="1" data-label="Session 1 · Finding personal data"></section>
 
 <section class="slide" id="pdpl-recap" data-lo="LO1" data-label="Recap">
   <div class="kicker">Recap from DS-207</div>
@@ -157,18 +157,18 @@ uv run jupyter lab</code></pre>
   <aside class="notes"><p>Numbers from Lab 1.1. The strict applicant rule misses the 65 numbers typed without a hyphen. The shape-only case rule flags 123 notes that hold only a voucher; the check digit lets 15 vouchers through by chance and loses 17 mistyped references. Label a random sample large enough to put an interval on recall: a few hundred notes that hold the format. If a rule will run on new kinds of text, label a sample of those too.</p></aside>
 </section>
 
-<section class="slide" id="check-detector" data-lo="LO1">
+<section class="slide" id="check-detector" data-lo="LO1" data-label="Checkpoint">
   <div class="kicker">Checkpoint</div>
   <h2>Which case-reference rule do you run before notes leave?</h2>
   <div class="quiz" data-type="single" data-lo="LO1">
-    <p class="lead">In the labelled sample of 309 case references, rule A finds all 309 and flags 432 notes; rule B finds 292 and flags 307. The notes are going to an outside researcher. Which rule do you run?</p>
+    <p class="lead">Of 309 labelled case references, rule A finds all 309 and flags 432 notes; rule B finds 292 and flags 307. The notes go to an outside researcher. Which rule do you run?</p>
     <div class="opts">
       <div class="opt" data-why="Optimises the cost of redacting too much when the harm of this release is a leak">B: 95% precision means fewer notes are redacted for nothing</div>
       <div class="opt" data-why="Treats passing the check as the definition of personal data: a mistyped reference still points at one case">B: a valid check digit proves the number is a case reference</div>
       <div class="opt" data-ok>A, with a person reading the notes that only its shape matched</div>
       <div class="opt" data-why="Reads one summary figure instead of the error that matters for this release">Either: each is above 90% on one of the two measures</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> Before data leaves, a miss is a leak. A misses none; B would release 17 references. A's extra flags, 432 − 309 = 123, are a reading load, not a leak.</div>
+    <div class="callout tip why"><b>Why.</b> Before data leaves, a miss is a leak: B would release 17 references. A's 432 − 309 = 123 extra flags are a reading load, not a leak.</div>
   </div>
   <aside class="notes"><p>Answer C. If many pick A or B, ask what happens to the 17 mistyped references under rule B: they leave the fund. If many pick D, return to the table: the two rules fail in opposite directions, and the release decides which failure matters. Inside the fund, for a dashboard that counts references, B's precision could be the better choice.</p></aside>
 </section>
