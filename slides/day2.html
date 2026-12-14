@@ -201,7 +201,7 @@ meas.map(d_in=1)                 # the epsilon spent when one person changes</co
       <li>0.1 fails (16%), <b>0.5 meets it (3.1%)</b>, 1.0 meets it with margin</li>
       <li>Recommendation: <b>epsilon 0.5 per release</b></li>
     </ul>
-    <div class="card c-coral"><h4>The budget is per release</h4><p class="small mb0">A monthly refresh at 0.5 spends 6 a year. Session 3 is about that.</p></div>
+    <div class="card c-coral"><h4>The budget is per release</h4><p class="small mb0">Each refresh spends it again: accounting for many releases is DS-405. Session 3 shows what exact releases leak.</p></div>
   </div>
   <aside class="notes"><p>The accuracy rule comes from the use, not from privacy. Write it down before looking at the errors, otherwise the budget is chosen to fit the result. The LO3 evidence is the error-against-budget plot that Lab 2.2 saves and this recommendation with its reason.</p></aside>
 </section>
@@ -241,17 +241,44 @@ meas.map(d_in=1)                 # the epsilon spent when one person changes</co
 <!-- ======================= SESSION 3 ======================= -->
 <section class="slide section" id="s3" data-auto="section" data-session="3"></section>
 
-<section class="slide" id="composition" data-lo="LO3" data-label="Composition">
-  <div class="kicker">Spending a budget</div>
-  <h2>Epsilons add up over the same people, not over different people</h2>
-  <div class="cols cols-2">
-    <div class="card c-coral"><h4>Sequential composition</h4><p class="small mb0">Two releases about the same applicants: the epsilons add. Mean income at 0.3 and household size at 0.2 spend 0.5.</p></div>
-    <div class="card c-teal"><h4>Parallel composition</h4><p class="small mb0">Releases about disjoint people: the largest epsilon counts once. 13 region counts at 0.1 spend 0.1, not 1.3.</p></div>
-  </div>
-  <aside class="notes"><p>The two rules are the whole of budget accounting in this course. Ask the room: the dashboard of Session 2, refreshed monthly at 0.5. Same people each month, so sequential: 6 a year. Advanced composition theorems give tighter totals; mention them by name only.</p></aside>
+<section class="slide" id="query-service" data-lo="LO3" data-label="The service">
+  <div class="kicker">A statistics service with a minimum-group rule</div>
+  <h2>Ask about any group of ten or more, and the service answers</h2>
+  <pre class="code s" data-file="the fund's statistics service"><code class="language-python">ask(district == "MDN-05")
+# 247 applicants, 109 approved
+ask(district == "MDN-05", women, non-Saudi, born before 1966)
+# refused: fewer than 10 applicants</code></pre>
+  <div class="callout warn mt"><b>The rule checks each answer alone.</b> No answer is about fewer than ten people. That is all it guarantees.</div>
+  <aside class="notes"><p>This is the service of Lab 2.3: researchers describe any group and get the number of applicants and of approved applicants in it. Many official query tools work this way, with a minimum group of 5, 10 or 20. Ask the room whether they would sign off this rule. Most will; the next three slides take it apart.</p></aside>
 </section>
 
-<section class="slide" id="differencing" data-lo="LO1" data-label="Differencing">
+<section class="slide" id="small-cell-recall" data-lo="LO3" data-label="Recap">
+  <div class="kicker">Recap from DS-207</div>
+  <h2>Small-cell rules protect one table; an attacker combines several answers</h2>
+  <div class="cols cols-2 gap-s">
+    <div class="card c-teal flat"><h4>What DS-207 set up</h4><p class="small mb0">Suppress cells below a threshold, then suppress complementary cells so totals cannot give them back.</p></div>
+    <div class="card c-coral flat"><h4>What this session adds</h4><p class="small mb0">Answers that each pass the rule, and differ from each other by one person.</p></div>
+  </div>
+  <aside class="notes"><p>One slide. Complementary suppression works within a table whose totals are known. A query service or a series of releases creates new tables on demand, and no single table is wrong: the disclosure is in the difference between two of them.</p></aside>
+</section>
+
+<section class="slide" id="pair-differs-by-one" data-lo="LO3" data-label="The pair">
+  <div class="kicker">The attack</div>
+  <h2>Two allowed answers that differ by one person reveal that person</h2>
+  <table class="t small">
+    <tr><th>Query</th><th class="num">Applicants</th><th class="num">Approved</th></tr>
+    <tr><td>District MKH-06</td><td class="num">1,344</td><td class="num">612</td></tr>
+    <tr><td>District MKH-06, without men born on 10 July 1966</td><td class="num">1,343</td><td class="num">612</td></tr>
+    <tr class="hl"><td>Difference: the neighbour</td><td class="num">1</td><td class="num">0: declined</td></tr>
+  </table>
+  <ul class="bullets mt-s">
+    <li>The attacker knows the neighbour's district, gender and birth date, and that he applied</li>
+    <li>Lab 2.3 recovers the decision of <b>20 of 20</b> targets; no query is refused</li>
+  </ul>
+  <aside class="notes"><p>Both queries describe more than a thousand people, so the rule answers both. The second query is ordinary-looking: "everyone except" is a common filter. The 20 targets are applicants unique on district, gender and birth date, which most applicants are. The same holds for any sensitive value the service reports, such as a mean income: the difference of two sums is one person's income.</p></aside>
+</section>
+
+<section class="slide" id="differencing" data-lo="LO3" data-label="Differencing">
   <div class="kicker">Two dashboard refreshes, one week apart</div>
   <h2>Two exact counts can each pass the small-cell rule and still differ by one family</h2>
   <table class="t small">
@@ -264,104 +291,78 @@ meas.map(d_in=1)                 # the epsilon spent when one person changes</co
     <li>A neighbour knows one family in MDN-05 applied that week. The pair tells her it was <b>approved</b></li>
     <li>The risk is in the difference, which nobody published and nobody checked</li>
   </ul>
-  <aside class="notes"><p>Computed by labs/_tools/differencing_and_feedback.py from applicants.csv.gz. Ask the room which cell they would suppress: no single cell is small, so a cell-by-cell rule cannot help. In NBR-01 the same week shows one more application and no more approvals, which discloses a decline. Overlapping cuts do the same as overlapping dates: approved applicants per district minus those aged 60 or under is a table of older applicants that nobody approved for release. Stretch 2 of Lab 2.3 finds those.</p></aside>
+  <aside class="notes"><p>Computed by labs/_tools/differencing_and_feedback.py from applicants.csv.gz. Ask the room which cell they would suppress: no single cell is small, so a cell-by-cell rule cannot help. In NBR-01 the same week shows one more application and no more approvals, which discloses a decline. Overlapping cuts do the same as overlapping dates: approved applicants per district minus those aged 60 or under is a table of older applicants that nobody approved for release.</p></aside>
+</section>
+
+<section class="slide" id="tracker" data-lo="LO3" data-label="Tracker">
+  <div class="kicker">Padding the query</div>
+  <h2>A tracker isolates anyone using answers about thousands</h2>
+  <div class="card c-navy"><p class="mb0">approved(target <b>or</b> all men) + approved(target <b>or</b> no men) − approved(everyone) = approved(target)</p></div>
+  <ul class="bullets mt">
+    <li>Each of the three queries covers more than 20,000 applicants</li>
+    <li>No two of them differ by fewer than 20,000 people</li>
+    <li>Denning, Denning and Schwartz showed in 1979 that almost any database with a minimum-group rule has such a tracker</li>
+  </ul>
+  <aside class="notes"><p>The identity holds because "target or men" and "target or not men" together count every applicant once and the target twice. Work it on the board with the target as a woman: the first query is all men plus her, the second is all women, the third is everyone. The stretch of Lab 2.3 runs it against the overlap audit of the next slide and recovers all 20 decisions. Source: Denning, Denning and Schwartz, The tracker: a threat to statistical database security (1979).</p></aside>
+</section>
+
+<section class="slide" id="overlap-audit" data-lo="LO3" data-label="Audit">
+  <div class="kicker">Defence 1</div>
+  <h2>Audit each new query against every answer already given</h2>
+  <div class="cols cols-2">
+    <ul class="bullets">
+      <li>Refuse a query whose difference from any earlier answer is 1 to 9 people</li>
+      <li>Stops all 20 pair attacks: the second query is refused</li>
+      <li>Refuses <b>12 of 177</b> honest queries: a district's total after its Saudi count, where its non-Saudi group is small</li>
+    </ul>
+    <div class="card c-coral"><h4>What it cannot see</h4><p class="small mb0">The tracker: no pair is close. Answers given to other users, or released elsewhere, unless the audit holds them all.</p></div>
+  </div>
+  <aside class="notes"><p>Numbers from Lab 2.3, task 4. Checking pairs is cheap; checking whether any combination of earlier answers isolates a person is much harder, and that is what a tracker needs. The audit also has to hold every answer ever given, to every user, and those released in reports and dashboards. That is why services that answer free queries usually add noise instead.</p></aside>
+</section>
+
+<section class="slide" id="noise-against-differencing" data-lo="LO3" data-label="Noise">
+  <div class="kicker">Defence 2</div>
+  <h2>Noise turns the difference into close to a coin toss</h2>
+  <div class="cols cols-2 gap-s">
+    <div class="stat center"><div class="big">100%</div><div class="lbl">attacker right on exact answers (20 of 20)</div></div>
+    <div class="stat center"><div class="big">56.4%</div><div class="lbl">right when each answer carries noise at epsilon 0.5 (4,000 guesses)</div></div>
+  </div>
+  <div class="callout tip mt"><b>Same question, same answer.</b> Otherwise the attacker asks a hundred times and averages the noise away. Accounting for many noisy releases under one budget is DS-405.</div>
+  <aside class="notes"><p>Lab 2.3, task 5: discrete Laplace noise of scale 2 on each approved count, the attacker guessing "approved" when the noisy difference is 1 or more. The pair of answers spends epsilon 1, which caps any guess at 73.1% from even odds; the simple guess reaches 56.4%. Fixing the answer to a repeated query is the cheapest protection against averaging; the rest is budget accounting, taught in DS-405.</p></aside>
 </section>
 
 <section class="slide" id="differencing-defence" data-lo="LO3" data-label="Defences">
   <div class="kicker">Choosing a defence</div>
-  <h2>Audit the pair before an exact release, or charge every release to one ledger</h2>
-  <div class="cols cols-3 gap-s">
-    <div class="card c-coral flat"><h4>Suppress below 5</h4><p class="small mb0">Both refreshes pass. The family's decision is still disclosed.</p></div>
-    <div class="card c-amber flat"><h4>Differencing audit</h4><p class="small mb0">Subtract the new refresh from the last: 38 of 59 districts gain 1 to 4 approvals. Hold or coarsen them. It sees only the tables you know of.</p></div>
-    <div class="card c-teal flat"><h4>Noise and one ledger</h4><p class="small mb0">Each refresh at epsilon 0.5: the neighbour's best guess is right 56.5% of the time, not 100%. The pair spends 1.0.</p></div>
-  </div>
-  <div class="callout tip mt"><b>The choice.</b> A fixed, one-off set of tables: exact counts with a differencing audit against everything already published. Refreshes or new cuts on request: noise, with every release on the ledger.</div>
-  <aside class="notes"><p>Same script. The 56.5% is exact for the library's discrete Laplace noise of scale 2 on each refresh, guessing "approved" when the noisy difference is 1 or more. The guarantee caps any guess at 73.1% from even odds, because the two refreshes together spend epsilon 1. The pair is about the same applicants, so sequential composition applies: weekly refreshes at 0.5 would spend the year's budget of Session 3 in two weeks, which is why the refresh rate is part of the decision.</p></aside>
-</section>
-
-<section class="slide" id="four-queries" data-lo="LO3" data-label="Four queries">
-  <div class="kicker">The data protection officer's approved budget: epsilon 1 for the year</div>
-  <h2>Four queries share it, and each has its own sensitivity</h2>
+  <h2>Each defence stops part of the attack and costs something</h2>
   <table class="t small">
-    <tr><th>Query</th><th>Released</th><th>One applicant changes it by</th></tr>
-    <tr><td>Q1</td><td>applicants per region, 13 counts</td><td>1 in one count</td></tr>
-    <tr><td>Q2</td><td>mean income, clamped to 0 to 30,000 riyals</td><td>sum by 30,000; count by 1</td></tr>
-    <tr><td>Q3</td><td>approved per district, 59 counts</td><td>1 in one count</td></tr>
-    <tr><td>Q4</td><td>mean household size, clamped to 1 to 12</td><td>sum by 12; count by 1</td></tr>
+    <tr><th>Defence</th><th>Stops</th><th>Costs</th></tr>
+    <tr><td><b>Fixed tables</b></td><td>new cuts on request</td><td>an audit of each new table against everything published</td></tr>
+    <tr><td><b>Rounding to 5</b></td><td>most differences of one</td><td>some differences still cross a boundary and show exactly</td></tr>
+    <tr><td><b>Overlap audit</b></td><td>pairs of close queries</td><td>refused honest queries; trackers pass; every answer kept</td></tr>
+    <tr class="hl"><td><b>Noise</b></td><td>pairs and trackers alike</td><td>a few applicants of error in every answer</td></tr>
   </table>
-  <p class="small mt-s">A mean is a noisy sum over a noisy count, each with half the query's epsilon.</p>
-  <aside class="notes"><p>Clamping is what gives the sum a finite sensitivity. The bounds are a choice with a cost: incomes above 30,000 are pulled down. Because the bounds must not be read from the data (that would leak), they come from policy: the fund's eligibility ceiling, for instance.</p></aside>
+  <div class="callout tip mt"><b>The choice.</b> A fixed set of tables: exact counts, audited against everything already out. Free queries or frequent refreshes: noise.</div>
+  <aside class="notes"><p>Rounding is worth a word: deterministic rounding to 5 hides a difference of one most of the time, but when the two true counts sit either side of a boundary the rounded difference is 5, and the attacker learns the answer for certain. Random rounding can be averaged away unless repeated questions get the same answer. The decision rule on the callout is the recommendation participants write for the dashboard in Lab 2.3.</p></aside>
 </section>
 
-<section class="slide" id="equal-split" data-lo="LO3" data-label="Equal split">
-  <div class="kicker">Lab 2.3, the reference run</div>
-  <h2>An equal split wastes budget on the queries that do not need it</h2>
-  <div class="bars">
-    <div class="row"><span>Q3 district counts</span><div class="bar c-coral" style="--w:100%"></div><span class="val">2.05%</span></div>
-    <div class="row"><span>Q1 region counts</span><div class="bar c-amber" style="--w:12%"></div><span class="val">0.24%</span></div>
-    <div class="row"><span>Q2 mean income</span><div class="bar c-teal" style="--w:3%"></div><span class="val">0.05%</span></div>
-    <div class="row"><span>Q4 mean household</span><div class="bar c-cyan" style="--w:2%"></div><span class="val">0.04%</span></div>
-  </div>
-  <p class="small mt">Mean relative error with epsilon 0.25 each.</p>
-  <aside class="notes"><p>From Lab 2.3. The means are over tens of thousands of applicants, so noise barely moves them; the district counts are small. An equal split looks fair and is not efficient.</p></aside>
-</section>
-
-<section class="slide" id="split-by-need" data-lo="LO3" data-label="By need">
-  <div class="kicker">Allocate by need</div>
-  <h2>Give each query budget in proportion to its error at epsilon 1</h2>
-  <table class="t small">
-    <tr><th>Query</th><th class="num">Equal: epsilon</th><th class="num">Equal: error</th><th class="num">By need: epsilon</th><th class="num">By need: error</th></tr>
-    <tr><td>Q1</td><td class="num">0.25</td><td class="num">0.24%</td><td class="num">0.099</td><td class="num">0.61%</td></tr>
-    <tr><td>Q2</td><td class="num">0.25</td><td class="num">0.05%</td><td class="num">0.025</td><td class="num">0.57%</td></tr>
-    <tr class="hl"><td>Q3</td><td class="num">0.25</td><td class="num">2.05%</td><td class="num">0.857</td><td class="num">0.54%</td></tr>
-    <tr><td>Q4</td><td class="num">0.25</td><td class="num">0.04%</td><td class="num">0.019</td><td class="num">0.53%</td></tr>
-  </table>
-  <div class="callout tip mt"><b>Takeaway.</b> The worst error falls from 2.05% to 0.61% for the same total budget.</div>
-  <aside class="notes"><p>Relative error falls as one over epsilon, so a split proportional to each query's error at epsilon 1 equalises the errors. Other rules are defensible (protect the query that drives a decision); the point is that the split is argued from measured errors and written down.</p></aside>
-</section>
-
-<section class="slide" id="ledger" data-lo="LO3" data-label="Ledger">
-  <div class="kicker">Accounting</div>
-  <h2>Let the library keep the ledger, and check it adds up to the budget</h2>
-  <div class="cols cols-2">
-    <pre class="code s" data-file="Lab 2.3 output"><code class="language-python">{'Q1': 0.099426, 'Q2': 0.024857,
- 'Q3': 0.856597, 'Q4': 0.01912}  total 1.0</code></pre>
-    <ul class="bullets">
-      <li>Each value is <code>map</code> of the measurement, not a typed number</li>
-      <li>Q2 and Q4 each sum two measurements: the sum and the count</li>
-    </ul>
-  </div>
-  <aside class="notes"><p>The ledger goes into the release log, with the date and the approver. The split shown is from the reference run; participants' splits differ slightly because the errors at epsilon 1 are themselves estimated by simulation. What must not differ is the total. In a production setting a compositor in the library refuses a query that would exceed the budget; the lab keeps the arithmetic visible instead.</p></aside>
-</section>
-
-<section class="slide" id="monthly-cost" data-lo="LO3" data-label="Repetition">
-  <div class="kicker">The cost of repetition</div>
-  <h2>Monthly releases from one yearly budget make every release noisier</h2>
-  <div class="cols cols-2">
-    <div class="stat center"><div class="big">0.61% → 7.2%</div><div class="lbl">worst mean relative error, one yearly release against twelve monthly releases from the same budget</div></div>
-    <div class="card c-purple"><h4>The decision is the director's</h4><p class="small mb0">Fresher numbers or more accurate numbers. The budget makes the trade visible instead of hiding it in suppression rules.</p></div>
-  </div>
-  <aside class="notes"><p>From the stretch of Lab 2.3 on the reference run. Twelve releases each get a twelfth of the budget, so each error is about twelve times larger. This is the residual risk named for R5 in yesterday's decision table.</p></aside>
-</section>
-
-<section class="slide" id="check-parallel" data-lo="LO3">
+<section class="slide" id="check-differencing" data-lo="LO3">
   <div class="kicker">Checkpoint</div>
-  <h2>How much did the region counts spend?</h2>
+  <h2>What stops the pair attack without refusing honest queries?</h2>
   <div class="quiz" data-type="single" data-lo="LO3">
-    <p class="lead">The data scientist releases applicants per region, 13 counts, each with noise of scale 10 (epsilon 0.1 for a count). Every applicant is in exactly one region. What has the release spent?</p>
+    <p class="lead">The fund's service answers any group of 10 or more. An auditor shows two allowed queries, 1,344 and 1,343 applicants, that reveal one applicant's decision. The planning team asks free queries every day. Which change protects applicants without refusing honest queries?</p>
     <div class="opts">
-      <div class="opt" data-why="Adds epsilons over disjoint groups: sequential composition applies only to releases about the same people">1.3, the sum over the 13 regions</div>
-      <div class="opt" data-ok>0.1, because the regions hold disjoint applicants</div>
-      <div class="opt" data-why="Divides the budget instead of adding it: splitting into regions does not make each count cheaper">About 0.008, a thirteenth of 0.1</div>
-      <div class="opt" data-why="Thinks counts are free because they are aggregates: every noisy count spends budget">Nothing, since counts are aggregates</div>
+      <div class="opt" data-why="Thinks a larger minimum fixes differencing: both queries already cover more than a thousand people">Raise the minimum group from 10 to 50</div>
+      <div class="opt" data-why="Applies a one-table rule to a series of answers: each answer passes it alone">Suppress complementary cells in every answer</div>
+      <div class="opt" data-why="Ignores the cost just measured: the audit refuses honest queries and misses trackers">Audit each query against every earlier answer</div>
+      <div class="opt" data-ok>Add noise to every answer and repeat it for repeated queries</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> Parallel composition: one applicant affects only one region's count, so the release spends the epsilon of one count.</div>
+    <div class="callout tip why"><b>Why.</b> Noise works on every answer, so pairs and trackers both fail (56.4% right, not 100%), and it refuses nothing; fixed answers stop averaging.</div>
   </div>
-  <aside class="notes"><p>Answer B. A is the usual mistake and it is costly: it makes people think they cannot afford detailed tables.</p></aside>
+  <aside class="notes"><p>Answer D. A is the most common pick: show the table again, both groups exceed a thousand. C works against the pair but the question says honest queries must not be refused, and Lab 2.3 measured 12 of 177 refused.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-2-3" data-auto="lab" data-lab="2.3">
-  <aside class="notes"><p>Expected: equal-split errors near 0.24%, 0.05%, 2.05% and 0.04%; the split by need gives Q3 about 0.86 of the budget and every error near 0.5% to 0.6%; ledger total 1.0. The lab takes about half a minute in full mode. The justification sentence is what the data protection officer signs; ask two participants to read theirs aloud.</p></aside>
+  <aside class="notes"><p>Expected: the pair recovers 20 of 20 decisions with no query refused; with the overlap audit 0 of 20, all second queries refused, and 12 of 177 honest queries refused; with noise at epsilon 0.5 per answer the attacker is right about 56% of the time over 4,000 guesses; the stretch tracker recovers 20 of 20 through the audit. Loading the privacy library can take a minute on a slow laptop; the lab itself runs in under a minute.</p></aside>
 </section>
 
 <!-- ======================= SESSION 4 ======================= -->
