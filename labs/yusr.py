@@ -54,7 +54,10 @@ def json(name: str):
 def _encode(value):
     import pandas as pd
     if isinstance(value, pd.DataFrame):
-        return {"__frame__": _json.loads(value.to_json(orient="split"))}
+        frame = _json.loads(value.to_json(orient="split"))
+        if isinstance(value.index, pd.MultiIndex):
+            frame["names"] = list(value.index.names)
+        return {"__frame__": frame}
     if isinstance(value, dict):
         return {k: _encode(v) for k, v in value.items()}
     if isinstance(value, (list, tuple)):
@@ -68,7 +71,10 @@ def _decode(value):
     import pandas as pd
     if isinstance(value, dict) and "__frame__" in value:
         f = value["__frame__"]
-        return pd.DataFrame(f["data"], index=f["index"], columns=f["columns"])
+        index = f["index"]
+        if index and isinstance(index[0], list):
+            index = pd.MultiIndex.from_tuples([tuple(i) for i in index], names=f.get("names"))
+        return pd.DataFrame(f["data"], index=index, columns=f["columns"])
     if isinstance(value, dict):
         return {k: _decode(v) for k, v in value.items()}
     if isinstance(value, list):

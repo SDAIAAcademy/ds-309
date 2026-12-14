@@ -243,7 +243,10 @@ def tracker(service, target) -> int | None:
         return None
     return answers[0][1] + answers[1][1] - answers[2][1]
 
-print("tracker against the overlap audit:", attack_all(AuditedService, tracker))
+try:
+    print("tracker against the overlap audit:", attack_all(AuditedService, tracker))
+except NotImplementedError:
+    print("write AuditedService.allow() in task 4 first; the stretch runs the tracker against it")
 
 # %% [markdown]
 # ## Check yourself

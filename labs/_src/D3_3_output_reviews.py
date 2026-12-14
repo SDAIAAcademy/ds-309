@@ -231,7 +231,10 @@ fnr.to_csv(U.out("lab33") / "audited_fnr.csv")
 audited = log[log["audit_sample"] == 1]
 small = pd.concat([log[log["audit_sample"] == 0],
                    audited.groupby(["month", "group"]).sample(n=20, random_state=U.SEED)])
-print(audited_fnr(small).xs("women, non-Saudi", level="group")[["eligible", "fnr", "lo", "hi"]])
+try:
+    print(audited_fnr(small).xs("women, non-Saudi", level="group")[["eligible", "fnr", "lo", "hi"]])
+except NotImplementedError:
+    print("write audited_fnr() in task 4 first; the stretch reuses it")
 
 # %% [markdown]
 # ## Check yourself
