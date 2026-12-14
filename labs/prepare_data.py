@@ -187,6 +187,139 @@ def write_csv(df, name):
         df.to_csv(DATA / name, index=False, lineterminator="\n")
 
 
+# ---------------------------------------------------------------- the fund's own identifier formats (v2027.3)
+# Applicant number: YH- and six digits. Case reference: YC-<year>-<six digits>-<check digit>, the check digit
+# computed with the Luhn rule over the ten digits. Both formats are the fictional fund's own, defined here.
+def luhn_digit(digits: str) -> int:
+    total = 0
+    for i, ch in enumerate(reversed(digits)):
+        d = int(ch)
+        if i % 2 == 0:
+            d *= 2
+            if d > 9:
+                d -= 9
+        total += d
+    return (10 - total % 10) % 10
+
+
+def case_ref(applicant_id: str, application_date: str) -> str:
+    year, serial = application_date[:4], applicant_id.split("-")[1]
+    return f"YC-{year}-{serial}-{luhn_digit(year + serial)}"
+
+
+def notes_sample(apps: pd.DataFrame, rng) -> pd.DataFrame:
+    """Day 1, Lab 1.1: 1,500 case notes labelled by an officer for the fund's two identifier formats."""
+    idx = rng.choice(len(apps), 1500, replace=False)
+    rows = []
+    for j, i in enumerate(idx):
+        r = apps.iloc[i]
+        parts, has_app, has_case = [], False, False
+        u = rng.random(6)
+        if u[0] < 0.20:  # an applicant number, written without the hyphen one time in four
+            other = apps.iloc[rng.integers(len(apps))]["applicant_id"]
+            parts.append(rng.choice(["Linked to file {}.", "Same household as {}.", "Earlier application {} closed."]).format(
+                other if rng.random() < 0.75 else other.replace("-", "")))
+            has_app = True
+        if u[1] < 0.20:  # a case reference, mistyped (wrong check digit) one time in sixteen
+            ref = case_ref(r["applicant_id"], r["application_date"])
+            if rng.random() < 1 / 16:
+                ref = ref[:-1] + str((int(ref[-1]) + 1 + rng.integers(0, 8)) % 10)
+            parts.append(rng.choice(["See case {}.", "Appeal filed under case {}.", "Case {} reopened."]).format(ref))
+            has_case = True
+        if u[2] < 0.10:  # a payment batch: one number for hundreds of applicants, not personal data
+            parts.append(f"Paid in batch YC-{rng.integers(2023, 2027)}-{rng.integers(100000, 999999)}.")
+        if u[3] < 0.10:  # a voucher number: same shape as a case reference, last digit not a check digit
+            parts.append(f"Voucher YC-{rng.integers(2023, 2027)}-{rng.integers(100000, 999999)}-{rng.integers(0, 10)} issued.")
+        if u[4] < 0.10:
+            parts.append(f"Form YH-F{rng.integers(10, 40)} completed.")
+        if u[5] < 0.30 or not parts:
+            parts.append(str(rng.choice([n for n in NOTES if n])))
+        rng.shuffle(parts)
+        rows.append({"note_id": f"N{j + 1:04d}", "case_note": " ".join(parts),
+                     "has_applicant_number": int(has_app), "has_case_reference": int(has_case)})
+    return pd.DataFrame(rows)
+
+
+def draft_outputs(apps: pd.DataFrame, rng) -> pd.DataFrame:
+    """Day 2, Lab 2.4: 300 draft outputs waiting to leave the fund, seeded with personal data."""
+    kinds = ["report", "export", "label", "reply"]
+    rows = []
+    for j in range(300):
+        kind = kinds[j % 4]
+        r = apps.iloc[rng.integers(len(apps))]
+        district, region = r["district"], r["region"]
+        n = int(rng.integers(12, 400))
+        plain = {
+            "report": f"Approvals in {region} rose to {n} this quarter.",
+            "export": f"{district},{r['household_size']},{r['employment']},{r['officer_decision']}",
+            "label": f"{district}: {n} applications",
+            "reply": "Thank you for your message. Your application is under review.",
+        }[kind]
+        u = rng.random()
+        pii, text = "none", plain
+        if u < 0.45:
+            pii = str(rng.choice(["mobile", "national_id", "applicant_number", "case_reference", "name"]))
+            if pii == "mobile":
+                val = r["mobile"] if rng.random() < 0.8 else r["mobile"].replace("-", " ")
+            elif pii == "national_id":
+                val = r["national_id"]
+            elif pii == "applicant_number":
+                val = r["applicant_id"] if rng.random() < 0.8 else r["applicant_id"].replace("-", "")
+            elif pii == "case_reference":
+                val = case_ref(r["applicant_id"], r["application_date"])
+                if rng.random() < 0.1:
+                    val = val[:-1] + str((int(val[-1]) + 3) % 10)
+            else:
+                val = r["full_name"]
+            text = {
+                "report": f"{plain} One applicant ({val}) waited 41 days.",
+                "export": f"{val},{plain}",
+                "label": f"{plain} (largest: {val})",
+                "reply": f"{plain} Reference: {val}.",
+            }[kind]
+        elif u < 0.60:  # decoys: a batch number or a district code where a pattern might fire
+            decoy = f"batch YC-{rng.integers(2023, 2027)}-{rng.integers(100000, 999999)}" if rng.random() < 0.5 else f"office {district}"
+            text = f"{plain} Source: {decoy}."
+        rows.append({"output_id": f"O{j + 1:03d}", "kind": kind, "text": text, "personal_data": pii})
+    return pd.DataFrame(rows)
+
+
+def monthly_log(model, dist, rng) -> pd.DataFrame:
+    """Day 3, Lab 3.3: a year of Ahliya in service, 2,500 applications a month, with an audit sample drawn by lot.
+    From month 8 a new upload form loses the income document of many non-Saudi women applicants."""
+    months = pd.period_range("2025-07", "2026-06", freq="M").astype(str)
+    frames = []
+    for m, month in enumerate(months, 1):
+        d = make_people(rng, 2500, dist, id_prefix=f"YM{m:02d}", start=1)
+        decisions(rng, d)
+        if m >= 8:
+            hit = (d["gender"] == "F") & (d["nationality"] == "Non-Saudi") & (rng.random(len(d)) < 0.45)
+            d.loc[hit, "monthly_income_sar"] = np.nan
+        d["score"] = np.round(model.predict_proba(model_frame(d))[:, 1], 4)
+        d["month"] = month
+        d["group"] = np.where(d["gender"] == "F", "women", "men") + ", " + np.where(d["nationality"] == "Saudi", "Saudi", "non-Saudi")
+        d["audit_sample"] = 0
+        for g, sub in d.groupby("group"):  # 50 a month from each group, drawn by lot whatever the score
+            d.loc[rng.choice(sub.index.to_numpy(), min(50, len(sub)), replace=False), "audit_sample"] = 1
+        frames.append(d)
+    log = pd.concat(frames, ignore_index=True)
+    log["passed"] = (log["score"] >= 0.5).astype(int)
+    log["income_missing"] = log["monthly_income_sar"].isna().astype(int)
+    log["reviewed_eligible"] = np.where(log["audit_sample"] == 1, log["reviewed_eligible"].astype(float), np.nan)
+    return log[["month", "applicant_id", "gender", "nationality", "group", "employment", "region", "income_missing",
+                "score", "passed", "audit_sample", "reviewed_eligible"]]
+
+
+def payments(apps: pd.DataFrame, rng) -> pd.DataFrame:
+    """Day 2, Lab 2.4: the payments table the developers' test system joins to the applicants."""
+    ok = apps[apps["officer_decision"] == "approved"]
+    pick = ok.iloc[rng.choice(len(ok), 8000, replace=False)]
+    return pd.DataFrame({"applicant_id": pick["applicant_id"].to_numpy(),
+                         "case_reference": [case_ref(a, d) for a, d in zip(pick["applicant_id"], pick["application_date"])],
+                         "month": rng.choice(pd.period_range("2026-01", "2026-06", freq="M").astype(str), len(pick)),
+                         "amount_sar": (np.round(rng.normal(1500, 300, len(pick)).clip(500, 3000), -1)).astype(int)})
+
+
 def main():
     rng = np.random.default_rng(SEED)
     DATA.mkdir(exist_ok=True)
@@ -289,6 +422,13 @@ def main():
     audit = test.iloc[audit_rng.choice(len(test), 600, replace=False)]
     audit = audit.assign(verified_income_sar=audit["true_income"])
     write_csv(audit[["applicant_id", "employment", "monthly_income_sar", "verified_income_sar"]], "income_audit.csv")
+
+    # v2027.3: Lab 1.1 (the fund's formats), Lab 2.4 (masking and filters), Lab 3.3 (a year in service).
+    # Independent seeds, so every file above stays byte for byte the same.
+    write_csv(notes_sample(applicants, np.random.default_rng(SEED + 11)), "case_notes_labelled.csv")
+    write_csv(draft_outputs(applicants, np.random.default_rng(SEED + 12)), "draft_outputs.csv")
+    write_csv(payments(applicants, np.random.default_rng(SEED + 13)), "payments.csv")
+    write_csv(monthly_log(model, dist, np.random.default_rng(SEED + 74)), "ahliya_monthly_log.csv.gz")
 
     # facts for the trainer's answer key
     facts = {

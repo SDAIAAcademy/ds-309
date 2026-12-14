@@ -3,25 +3,26 @@
 # dependencies = ["pandas>=2.2"]
 # ///
 # %% [markdown]
-# # Lab 1.1 · Tag the applicant fields (AI-off)
+# # Lab 1.1 · Tag the fields and detect the fund's formats (AI-off)
 #
-# Day 1 · Session 1 (Personal data in an analysis) · 25 min.
+# Day 1 · Session 1 (Finding personal data, including the fund's own formats) · 25 min.
 #
-# Yusr Housing Support Fund holds 60,000 applications in one table. A university
-# researcher wants to study how household size and income relate to approval in each region. You
-# tag every field by how it identifies a person, find the identifiers hiding in the case notes, and
-# decide field by field what may go into her extract. **AI off**: this lab is done without an
-# assistant, as the supervised check will be.
+# Yusr Housing Support Fund holds 60,000 applications in one table. Before anything leaves the
+# fund you need to know where the personal data is: in which fields, and in which free text. Generic
+# patterns find mobiles and national identifiers; nothing off the shelf knows the fund's own applicant
+# numbers and case references. You tag every field, find the generic identifiers in the case notes,
+# then write detection rules for the fund's own formats and measure them on notes an officer labelled.
+# **AI off**: this lab is done without an assistant, as the supervised check will be.
 #
-# **Reference state.** `data/applicants.csv.gz`. Nothing from another lab.
+# **Reference state.** `data/applicants.csv.gz` and `data/case_notes_labelled.csv`. Nothing from another lab.
 #
 # **Tasks**
 # - [ ] 1 · Load the table and list its fields (3')
-# - [ ] 2 · Tag each field by identifiability (8')
-# - [ ] 3 · Find identifiers in the case notes (6')
-# - [ ] 4 · Keep, drop or transform, with a reason (6')
-# - [ ] 5 · Count what the purpose still needs (2')
-# - [ ] ✱ Stretch · Hash the national identifier and decide whether the hash is still personal data
+# - [ ] 2 · Tag each field by identifiability (6')
+# - [ ] 3 · Find generic identifiers in the case notes (4')
+# - [ ] 4 · Write detection rules for the fund's own formats (7')
+# - [ ] 5 · Measure recall and precision on the labelled sample (5')
+# - [ ] ✱ Stretch · Send shape-only matches to a person instead of dropping them, and count the notes a person would read
 
 # %%
 import os, sys, subprocess
@@ -55,7 +56,7 @@ print(len(apps), "applications,", apps.shape[1], "fields")
 print(apps.head(3).T)
 
 # %% [markdown]
-# ## 2 · Tag each field by identifiability (8')
+# ## 2 · Tag each field by identifiability (6')
 #
 # Four tags, and a fifth for text:
 #
@@ -100,7 +101,7 @@ print(pd.Series(tags).value_counts())
 # it alone. Outside the fund it is a key to the person's whole file.
 
 # %% [markdown]
-# ## 3 · Find identifiers in the case notes (6')
+# ## 3 · Find generic identifiers in the case notes (4')
 #
 # Officers type notes. Some contain a mobile number, a national identifier or a first name.
 #
@@ -139,74 +140,141 @@ U.check(n_hits == U.json("reference/generator_facts.json")["notes_with_identifie
         "every planted identifier in the notes is found, and nothing else")
 
 # %% [markdown]
-# ## 4 · Keep, drop or transform, with a reason (6')
+# **Recall from DS-207.** Which of these fields may leave, and in what form, is a minimisation decision
+# taken against the purpose; a pseudonymised extract is still personal data. This lab does the step
+# before: finding everything that identifies.
+
+# %% [markdown]
+# ## 4 · Write detection rules for the fund's own formats (7')
 #
-# The purpose: *how household size and income relate to approval, by region*. For each field
-# decide `keep`, `drop` or `transform` (say into what), and give the reason in a few words.
+# The fund writes two identifiers of its own into notes, and no generic detector knows them:
 #
-# ✏️ **Exercise** · Complete `make_decisions()`: `field: (decision, reason)` for every field.
+# | Format | Shape | Rule of the format |
+# |---|---|---|
+# | Applicant number | `YH-` and six digits, e.g. `YH-029234` | officers sometimes drop the hyphen: `YH029234` |
+# | Case reference | `YC-` year `-` six digits `-` one check digit, e.g. `YC-2025-057777-0` | the last digit is a Luhn check digit over the ten digits before it |
+#
+# Two look-alikes are **not** personal data: payment batch numbers (`YC-2024-688386`, one number for
+# hundreds of applicants) and voucher numbers (`YC-2024-123456-7`, the same shape as a case reference,
+# but the last digit is not a check digit). An officer labelled 1,500 notes for both formats.
+#
+# ✏️ **Exercise** · Write `luhn_ok(digits)` and two detectors: `applicant_number_in(note)` and
+# `case_reference_in(note, validate)`. With `validate=False` the case rule checks the shape only; with
+# `validate=True` it also requires a valid check digit.
 
 # %%
-def make_decisions() -> dict:
+labelled = U.load("case_notes_labelled.csv")
+print(len(labelled), "labelled notes;", labelled[["has_applicant_number", "has_case_reference"]].sum().to_dict())
+print(labelled["case_note"].head(6).to_string())
+
+CASE_SHAPE = re.compile(r"\bYC-(\d{4})-(\d{6})-(\d)\b")
+
+def luhn_ok(digits: str) -> bool:
     # BEGIN SOLUTION
-    return {
-    "applicant_id": ("transform", "replace with a study code; the key stays with the data protection officer"),
-    "national_id": ("drop", "not needed for the purpose"), "full_name": ("drop", "not needed for the purpose"),
-    "mobile": ("drop", "not needed for the purpose"), "email": ("drop", "not needed for the purpose"),
-    "birth_date": ("transform", "age band is enough for the purpose"), "gender": ("keep", "needed to read approval by group"),
-    "nationality": ("drop", "not part of the question"), "marital_status": ("drop", "not part of the question"),
-    "region": ("keep", "the question is by region"), "district": ("drop", "region is the unit of the question"),
-    "postcode": ("drop", "region is the unit of the question"), "household_size": ("keep", "named in the question"),
-    "employment": ("drop", "not part of the question"), "monthly_income_sar": ("transform", "income band of 1,000 riyals"),
-    "disability_in_household": ("drop", "not part of the question"), "social_security": ("drop", "not part of the question"),
-    "tenure": ("drop", "not part of the question"), "monthly_rent_sar": ("drop", "not part of the question"),
-    "application_date": ("transform", "year of application only"), "office": ("drop", "region already says it"),
-    "officer_decision": ("keep", "the outcome of the question"), "case_note": ("drop", "free text holds identifiers"),
-    }
+    total = 0
+    for i, ch in enumerate(reversed(digits)):
+        d = int(ch)
+        if i % 2 == 1:
+            d *= 2
+            if d > 9:
+                d -= 9
+        total += d
+    return total % 10 == 0
+    # END SOLUTION
+
+def applicant_number_in(note: str) -> bool:
+    # BEGIN SOLUTION
+    return bool(re.search(r"\bYH-?\d{6}\b", note))
+    # END SOLUTION
+
+def case_reference_in(note: str, validate: bool) -> bool:
+    # BEGIN SOLUTION
+    found = CASE_SHAPE.findall(note)
+    if not validate:
+        return bool(found)
+    return any(luhn_ok(year + serial + check) for year, serial, check in found)
     # END SOLUTION
 
 # %%
 try:
-    decisions = make_decisions()
+    U.check(luhn_ok("2025057777" + "0") and not luhn_ok("2025057777" + "1"), "the check digit of YC-2025-057777-0 is 0")
+    pred = pd.DataFrame({
+        "applicant": labelled["case_note"].map(applicant_number_in),
+        "case_shape": labelled["case_note"].map(lambda n: case_reference_in(n, validate=False)),
+        "case_valid": labelled["case_note"].map(lambda n: case_reference_in(n, validate=True)),
+    })
 except NotImplementedError:
-    decisions = {k: tuple(v) for k, v in U.reference("lab11_decisions").items()}
-U.keep("lab11_decisions", decisions)
-U.check(set(decisions) == set(apps.columns), "every field has a decision")
-U.check(all(decisions[f][0] != "keep" for f, t in tags.items() if t in ("direct", "free_text")),
-        "no direct identifier and no free text is kept as it is")
-U.check(all(len(str(r).split()) >= 3 for _, r in decisions.values()), "every decision has a reason of a few words")
+    pred = pd.DataFrame(U.reference("lab11_pred"))
+U.keep("lab11_pred", pred.astype(int).to_dict(orient="list"))
+pred = pred.astype(bool)
+print(pred.sum().to_dict())
 
 # %% [markdown]
-# ## 5 · Count what the purpose still needs (2')
-
-# %%
-leaving = [f for f, (d, _) in decisions.items() if d != "drop"]
-print(len(leaving), "of", apps.shape[1], "fields leave the fund, kept or transformed:", leaving)
-
-# %% [markdown]
-# ## ✱ Stretch · A hashed national identifier
+# ## 5 · Measure recall and precision on the labelled sample (5')
 #
-# Replace `national_id` by its SHA-256 hash. Can someone who holds a list of national identifiers
-# find a person in the hashed extract? Try it with five identifiers from the table.
+# **Recall** is the share of notes that hold the identifier which the rule finds; **precision** is
+# the share of the rule's hits that really hold it. A detector you have not measured is a guess.
+#
+# ✏️ **Exercise** · Write `measure(found, truth)`: true positives, false positives, false negatives,
+# recall and precision.
 
 # %%
-import hashlib
-h = apps["national_id"].head(5).map(lambda s: hashlib.sha256(s.encode()).hexdigest()[:16])
-print(pd.DataFrame({"national_id": apps["national_id"].head(5), "hash": h}))
-# Anyone with the list recomputes the same hashes: the hash is a pseudonym, and the extract is still personal data.
+def measure(found: pd.Series, truth: pd.Series) -> dict:
+    # BEGIN SOLUTION
+    found, truth = found.astype(bool), truth.astype(bool)
+    tp, fp, fn = int((found & truth).sum()), int((found & ~truth).sum()), int((~found & truth).sum())
+    return {"tp": tp, "fp": fp, "fn": fn, "recall": round(tp / (tp + fn), 3), "precision": round(tp / (tp + fp), 3)}
+    # END SOLUTION
+
+# %%
+strict = labelled["case_note"].str.contains(r"\bYH-\d{6}\b")
+try:
+    scores = {
+        "applicant number, hyphen required": measure(strict, labelled["has_applicant_number"]),
+        "applicant number, hyphen optional": measure(pred["applicant"], labelled["has_applicant_number"]),
+        "case reference, shape only": measure(pred["case_shape"], labelled["has_case_reference"]),
+        "case reference, shape and check digit": measure(pred["case_valid"], labelled["has_case_reference"]),
+    }
+except NotImplementedError:
+    scores = U.reference("lab11_scores")
+U.keep("lab11_scores", scores)
+print(pd.DataFrame(scores).T.to_string())
+U.check(scores["applicant number, hyphen optional"]["recall"] == 1.0, "the applicant rule finds every labelled applicant number")
+U.check(scores["case reference, shape only"]["precision"] < scores["case reference, shape and check digit"]["precision"],
+        "the check digit raises precision")
+U.check(scores["case reference, shape only"]["recall"] > scores["case reference, shape and check digit"]["recall"],
+        "and costs recall: mistyped references fail the check")
+pd.DataFrame(scores).T.to_csv(U.out("lab11") / "detector_scores.csv")
+
+# %% [markdown]
+# **Look at** the two case rules. The shape rule finds every case reference and flags vouchers too; the
+# check digit removes most vouchers and misses the references an officer mistyped. Which you use
+# depends on where the output goes: before data leaves the fund a miss is a leak, so recall comes
+# first, and a person reads what only the shape matched.
+
+# %% [markdown]
+# ## ✱ Stretch · Send shape-only matches to a person
+#
+# Count the notes that match the shape but fail the check digit. That is the reading load of a rule
+# that redacts validated references and sends the rest to a person.
+
+# %%
+review = pred["case_shape"] & ~pred["case_valid"]
+print(int(review.sum()), "notes for a person to read, of", len(labelled))
 
 # %% [markdown]
 # ## Check yourself
 #
 # 1. Why is `postcode` a quasi-identifier and not a direct one?
 # 2. A note says "Spoke to Fulana at the branch". Which tag does the whole field get, and why?
-# 3. The researcher asks for the exact birth date "to compute age precisely". What do you answer?
+# 3. A detector finds 292 of 309 case references and 15 of its 307 hits are vouchers. What are its recall and precision?
 #
 # <details><summary>Answers</summary>
 #
 # 1. A postcode alone covers many people; with a birth date and a gender it points at one.
 # 2. `free_text`: any note may hold identifiers, so the field is treated as identifying and dropped or redacted as a whole.
-# 3. An age band meets the purpose; the exact date adds re-identification risk and nothing the question needs.
+# 3. Recall 292 / 309 = 94.5%; precision (307 − 15) / 307 = 95.1%.
 # </details>
 #
-# **Carry forward.** Session 2 classifies the extract these decisions describe.
+# **Carry forward.** `artifacts/lab11/detector_scores.csv` is the LO1 evidence for your portfolio; Lab 2.4
+# reuses the rules in an output filter.

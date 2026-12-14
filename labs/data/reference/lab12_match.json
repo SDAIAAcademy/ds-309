@@ -1,0 +1,27 @@
+{
+ "R1": [
+  "pseudonymisation",
+  "the same code follows one applicant; names and numbers are not in the analysts' view",
+  "none to the analysis"
+ ],
+ "R2": [
+  "de-identification",
+  "every record shares birth band, gender and place with at least four others",
+  "birth date in five-year bands and a few hundred rows suppressed"
+ ],
+ "R3": [
+  "aggregation",
+  "no row leaves and no published cell is below ten",
+  "none at region and nationality, where no cell is below ten"
+ ],
+ "R4": [
+  "differential privacy",
+  "each monthly count changes by a bounded amount whether or not one person applied",
+  "a mean error of about two applicants per district at epsilon 0.5"
+ ],
+ "R5": [
+  "format-preserving masking",
+  "no real identifier in the test system, while validators pass and joins hold",
+  "a key to guard; names and dates need their own treatment"
+ ]
+}
