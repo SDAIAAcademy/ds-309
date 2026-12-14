@@ -178,8 +178,11 @@ honest = AuditedService()
 queries = [apps["district"] == d for d in sorted(apps["district"].unique())]
 queries += [(apps["district"] == d) & (apps["nationality"] == n)
             for d in sorted(apps["district"].unique()) for n in ("Saudi", "Non-Saudi")]
-answers = [honest.ask(q) for q in queries]
-cost = {"queries": len(queries), "refused": sum(a is None for a in answers)}
+try:
+    answers = [honest.ask(q) for q in queries]
+    cost = {"queries": len(queries), "refused": sum(a is None for a in answers)}
+except NotImplementedError:
+    cost = U.reference("lab23_cost")
 U.keep("lab23_cost", cost)
 print("honest queries refused by the audit:", cost)
 
