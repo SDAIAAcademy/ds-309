@@ -186,7 +186,7 @@ print("negatives before clamping:", int((noisy < 0).sum()), "· after:", int((np
 #
 # 1. How much any one applicant's presence or absence can change the probability of any released output.
 # 2. Each applicant is in exactly one district, so adding one changes one count by one.
-# 3. Twelve times the monthly epsilon, by sequential composition (Session 3).
+# 3. Twelve times the monthly epsilon, by sequential composition; budgets across many releases are DS-405's.
 # </details>
 #
 # **Carry forward.** `artifacts/lab22/error_vs_budget.png` is the LO3 error-against-budget evidence.

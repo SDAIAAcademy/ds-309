@@ -239,7 +239,7 @@ meas.map(d_in=1)                 # the epsilon spent when one person changes</co
 </section>
 
 <!-- ======================= SESSION 3 ======================= -->
-<section class="slide section" id="s3" data-auto="section" data-session="3"></section>
+<section class="slide section" id="s3" data-auto="section" data-session="3" data-label="Session 3 · Differencing attacks"></section>
 
 <section class="slide" id="query-service" data-lo="LO3" data-label="The service">
   <div class="kicker">A statistics service with a minimum-group rule</div>
@@ -291,7 +291,7 @@ ask(district == "MDN-05", women, non-Saudi, born before 1966)
     <li>A neighbour knows one family in MDN-05 applied that week. The pair tells her it was <b>approved</b></li>
     <li>The risk is in the difference, which nobody published and nobody checked</li>
   </ul>
-  <aside class="notes"><p>Computed by labs/_tools/differencing_and_feedback.py from applicants.csv.gz. Ask the room which cell they would suppress: no single cell is small, so a cell-by-cell rule cannot help. In NBR-01 the same week shows one more application and no more approvals, which discloses a decline. Overlapping cuts do the same as overlapping dates: approved applicants per district minus those aged 60 or under is a table of older applicants that nobody approved for release.</p></aside>
+  <aside class="notes"><p>Computed by labs/_tools/differencing_numbers.py from applicants.csv.gz. Ask the room which cell they would suppress: no single cell is small, so a cell-by-cell rule cannot help. In NBR-01 the same week shows one more application and no more approvals, which discloses a decline. Overlapping cuts do the same as overlapping dates: approved applicants per district minus those aged 60 or under is a table of older applicants that nobody approved for release.</p></aside>
 </section>
 
 <section class="slide" id="tracker" data-lo="LO3" data-label="Tracker">
@@ -345,20 +345,20 @@ ask(district == "MDN-05", women, non-Saudi, born before 1966)
   <aside class="notes"><p>Rounding is worth a word: deterministic rounding to 5 hides a difference of one most of the time, but when the two true counts sit either side of a boundary the rounded difference is 5, and the attacker learns the answer for certain. Random rounding can be averaged away unless repeated questions get the same answer. The decision rule on the callout is the recommendation participants write for the dashboard in Lab 2.3.</p></aside>
 </section>
 
-<section class="slide" id="check-differencing" data-lo="LO3">
+<section class="slide" id="check-differencing" data-lo="LO3" data-label="Checkpoint">
   <div class="kicker">Checkpoint</div>
-  <h2>What stops the pair attack without refusing honest queries?</h2>
+  <h2>What stops the pair attack?</h2>
   <div class="quiz" data-type="single" data-lo="LO3">
-    <p class="lead">The fund's service answers any group of 10 or more. An auditor shows two allowed queries, 1,344 and 1,343 applicants, that reveal one applicant's decision. The planning team asks free queries every day. Which change protects applicants without refusing honest queries?</p>
+    <p class="lead">The service answers any group of 10 or more. Two allowed queries, 1,344 and 1,343 applicants, reveal one applicant's decision. Planners ask free queries every day. What protects applicants without refusing honest queries?</p>
     <div class="opts">
       <div class="opt" data-why="Thinks a larger minimum fixes differencing: both queries already cover more than a thousand people">Raise the minimum group from 10 to 50</div>
+      <div class="opt" data-ok>Add noise to every answer and repeat it for repeated queries</div>
       <div class="opt" data-why="Applies a one-table rule to a series of answers: each answer passes it alone">Suppress complementary cells in every answer</div>
       <div class="opt" data-why="Ignores the cost just measured: the audit refuses honest queries and misses trackers">Audit each query against every earlier answer</div>
-      <div class="opt" data-ok>Add noise to every answer and repeat it for repeated queries</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> Noise works on every answer, so pairs and trackers both fail (56.4% right, not 100%), and it refuses nothing; fixed answers stop averaging.</div>
+    <div class="callout tip why"><b>Why.</b> Noise works on every answer, so pairs and trackers both fail (56.4% right, not 100%), and it refuses nothing.</div>
   </div>
-  <aside class="notes"><p>Answer D. A is the most common pick: show the table again, both groups exceed a thousand. C works against the pair but the question says honest queries must not be refused, and Lab 2.3 measured 12 of 177 refused.</p></aside>
+  <aside class="notes"><p>Answer B. A is the most common pick: show the table again, both groups exceed a thousand. D works against the pair but the question says honest queries must not be refused, and Lab 2.3 measured 12 of 177 refused. Repeating the answer to a repeated query stops the attacker averaging the noise away.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-2-3" data-auto="lab" data-lab="2.3">
@@ -366,7 +366,7 @@ ask(district == "MDN-05", women, non-Saudi, born before 1966)
 </section>
 
 <!-- ======================= SESSION 4 ======================= -->
-<section class="slide section" id="s4" data-auto="section" data-session="4"></section>
+<section class="slide section" id="s4" data-auto="section" data-session="4" data-label="Session 4 · Masking and filters"></section>
 
 <section class="slide" id="test-copy-request" data-lo="LO4" data-label="The request">
   <div class="kicker">The developers' request</div>
@@ -458,7 +458,7 @@ ask(district == "MDN-05", women, non-Saudi, born before 1966)
   <aside class="notes"><p>Blocking costs time and fixes the cause; redacting keeps the flow and treats the symptom. An export row redacted of its mobile still carries district, household size, employment and the decision, which Day 1 showed are enough to single people out. Every block should reach the person who wrote the output, so the same slip does not recur.</p></aside>
 </section>
 
-<section class="slide" id="check-masking" data-lo="LO4">
+<section class="slide" id="check-masking" data-lo="LO4" data-label="Checkpoint">
   <div class="kicker">Checkpoint</div>
   <h2>Is the masked test copy anonymised?</h2>
   <div class="quiz" data-type="single" data-lo="LO4">
