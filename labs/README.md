@@ -17,7 +17,7 @@ calls a model API or downloads a model.
 
   `uv.lock` pins every library version used when the reference results were produced.
 
-Run [`00_setup_check.ipynb`](00_setup_check.ipynb) once before Day 1: it imports every library,
+Run [`00_setup_check.ipynb`](00_setup_check.ipynb) ([Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/00_setup_check.ipynb)) once before Day 1: it imports every library,
 reads one data file and prints what is missing.
 
 | Unit | Session | Notebook |
