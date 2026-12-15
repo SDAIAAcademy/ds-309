@@ -12,7 +12,7 @@
 # data before the model is fitted, and a separate threshold per group after it. You measure each on
 # reviewed applications it was not tuned on, then recommend one, with its cost.
 #
-# **Reference state.** `data/ahliya_train.csv.gz` and `data/ahliya_scored_test.csv`. Nothing from
+# **Reference state.** `data/screening_train.csv.gz` and `data/screening_scored_test.csv`. Nothing from
 # another lab: the model is refitted here from the supplied pipeline.
 #
 # **Tasks**
@@ -34,16 +34,16 @@ if IN_COLAB:
     os.chdir("/content/ds-309/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("yusr.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("fund.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import numpy as np
 import pandas as pd
-import yusr as U
+import fund as U
 
-train = U.load("ahliya_train.csv.gz")
-test = U.load("ahliya_scored_test.csv")
+train = U.load("screening_train.csv.gz")
+test = U.load("screening_scored_test.csv")
 for df in (train, test):
     df["group"] = df["gender"] + " | " + df["nationality"]
 train["y"] = (train["officer_decision"] == "approved").astype(int)
@@ -69,8 +69,8 @@ def report(df, scores, thresholds) -> dict:
     return {"accuracy": round(float((p.astype(int) == df["y"]).mean()), 4),
             "fnr_gap": round(float(by["fnr"].max() - by["fnr"].min()), 4), "by_group": by.round(4)}
 
-baseline = U.ahliya_model().fit(U.ahliya_frame(train, banded=True), train["y"])
-s_base = pd.Series(baseline.predict_proba(U.ahliya_frame(evaluate))[:, 1], index=evaluate.index)
+baseline = U.screening_model().fit(U.screening_frame(train, banded=True), train["y"])
+s_base = pd.Series(baseline.predict_proba(U.screening_frame(evaluate))[:, 1], index=evaluate.index)
 base = report(evaluate, s_base, 0.5)
 print("accuracy", base["accuracy"], "· FNR gap", base["fnr_gap"])
 print(base["by_group"])
@@ -103,9 +103,9 @@ except NotImplementedError:
     w = (train["group"] + "|" + train["y"].astype(str)).map(ref)
 U.keep("lab34_weights", {f"{g}|{y}": float(w[(train["group"] == g) & (train["y"] == y)].iloc[0])
                          for g in train["group"].unique() for y in (0, 1)})
-reweighted = U.ahliya_model().fit(U.ahliya_frame(train, banded=True), train["y"],
+reweighted = U.screening_model().fit(U.screening_frame(train, banded=True), train["y"],
                                   logisticregression__sample_weight=w.to_numpy())
-s_rw = pd.Series(reweighted.predict_proba(U.ahliya_frame(evaluate))[:, 1], index=evaluate.index)
+s_rw = pd.Series(reweighted.predict_proba(U.screening_frame(evaluate))[:, 1], index=evaluate.index)
 rw = report(evaluate, s_rw, 0.5)
 print("accuracy", rw["accuracy"], "· FNR gap", rw["fnr_gap"])
 U.check(abs(float(w.mean()) - 1) < 0.01, "the weights average 1, so the training set keeps its size")
@@ -126,7 +126,7 @@ def group_thresholds(df: pd.DataFrame, scores: pd.Series, target_fnr: float) -> 
     # END SOLUTION
 
 # %%
-s_tune = pd.Series(baseline.predict_proba(U.ahliya_frame(tune))[:, 1], index=tune.index)
+s_tune = pd.Series(baseline.predict_proba(U.screening_frame(tune))[:, 1], index=tune.index)
 target = float((s_tune[tune["y"] == 1] < 0.5).mean())
 try:
     thr = group_thresholds(tune, s_tune, target)

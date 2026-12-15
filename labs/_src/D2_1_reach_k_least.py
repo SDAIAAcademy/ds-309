@@ -35,13 +35,13 @@ if IN_COLAB:
     os.chdir("/content/ds-309/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("yusr.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("fund.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import itertools
 import pandas as pd
-import yusr as U
+import fund as U
 
 release = U.load("release_a_research_extract.csv.gz")
 register = U.load("public_register.csv")
@@ -174,11 +174,11 @@ t = treated.copy()
 t["region"] = t["place"].map(lambda v: REGION_OF.get(v, v))
 after = key_stats(t)
 change = pd.DataFrame({
-    "statistic": ["S1 approval, women", "S1 approval, men", "S2 income, Northern Borders", "S2 income, Riyadh",
+    "statistic": ["S1 approval, women", "S1 approval, men", "S2 income, Region R10", "S2 income, Region R12",
                   "S3 household, Non-Saudi", "S3 household, Saudi"],
-    "before": [before["S1"]["F"], before["S1"]["M"], before["S2"]["Northern Borders"], before["S2"]["Riyadh"],
+    "before": [before["S1"]["F"], before["S1"]["M"], before["S2"]["Region R10"], before["S2"]["Region R12"],
                before["S3"]["Non-Saudi"], before["S3"]["Saudi"]],
-    "after": [after["S1"]["F"], after["S1"]["M"], after["S2"]["Northern Borders"], after["S2"]["Riyadh"],
+    "after": [after["S1"]["F"], after["S1"]["M"], after["S2"]["Region R10"], after["S2"]["Region R12"],
               after["S3"]["Non-Saudi"], after["S3"]["Saudi"]],
 })
 change["change_%"] = ((change["after"] / change["before"] - 1) * 100).round(2)

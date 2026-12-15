@@ -1,6 +1,6 @@
 <!-- ======================= OPENING ======================= -->
 <section class="slide title" id="title" data-auto="title">
-  <aside class="notes"><p>Day 3 moves from the data to the model's decisions. The reference state changes: 12,000 applications that Ahliya scored and that a full review then settled, so for once we know who was really eligible. Start with the review checkpoint on Day 2.</p></aside>
+  <aside class="notes"><p>Day 3 moves from the data to the model's decisions. The reference state changes: 12,000 applications that the screening model scored and that a full review then settled, so for once we know who was really eligible. Start with the review checkpoint on Day 2.</p></aside>
 </section>
 
 <section class="slide" id="agenda" data-auto="agenda"></section>
@@ -28,10 +28,10 @@
   <div class="kicker">What an audit counts</div>
   <h2>For a support decision, the two errors do different harm</h2>
   <div class="cols cols-2">
-    <div class="card c-coral"><h4>False negative</h4><p class="small mb0">An eligible applicant declined by Ahliya. The harm the fund exists to prevent. <b>FNR</b> = missed eligible / all eligible.</p></div>
+    <div class="card c-coral"><h4>False negative</h4><p class="small mb0">An eligible applicant declined by the model. The harm the fund exists to prevent. <b>FNR</b> = missed eligible / all eligible.</p></div>
     <div class="card c-amber"><h4>False positive</h4><p class="small mb0">Support passed to someone not eligible. A cost to the fund, caught later by an officer. <b>FPR</b> = wrongly passed / all not eligible.</p></div>
   </div>
-  <p class="small mt">In the reference data: 12,000 reviewed applications, 6,341 eligible, 5,280 passed by Ahliya at a threshold of 0.5.</p>
+  <p class="small mt">In the reference data: 12,000 reviewed applications, 6,341 eligible, 5,280 passed by the model at a threshold of 0.5.</p>
   <aside class="notes"><p>The reviewed outcome is the audit's ground truth: in practice a reviewed sample is expensive, which is why audits run on samples. Ask the room which error the director would rather reduce; most will say false negatives. Keep that answer: it decides Session 2's criterion.</p></aside>
 </section>
 
@@ -46,7 +46,7 @@
     </ul>
     <div class="card c-teal"><h4>Same 50% rate</h4><p class="small mb0">From 200 eligible: 43% to 57%. From 4 eligible: 15% to 85%.</p></div>
   </div>
-  <aside class="notes"><p>One slide only: AE-201 taught errors by slice with counts and intervals. The two example intervals are computed with the Wilson formula in yusr.py (U.wilson). The point for today is that a fairness criterion is a statement about one metric being equal across groups, so the audit computes the metric for every group before it argues about criteria.</p></aside>
+  <aside class="notes"><p>One slide only: AE-201 taught errors by slice with counts and intervals. The two example intervals are computed with the Wilson formula in fund.py (U.wilson). The point for today is that a fairness criterion is a statement about one metric being equal across groups, so the audit computes the metric for every group before it argues about criteria.</p></aside>
 </section>
 
 <section class="slide" id="three-criteria" data-lo="LO5" data-label="Four criteria">
@@ -72,7 +72,7 @@
     <tr><td>Non-Saudi</td><td class="num">896</td><td class="num">43.5%</td><td class="num">28.6% (24.8 to 32.6)</td><td class="num">6.5%</td><td class="num">93.6%</td></tr>
     <tr><td>Saudi</td><td class="num">11,104</td><td class="num">44.0%</td><td class="num">22.3% (21.2 to 23.4)</td><td class="num">6.8%</td><td class="num">92.7%</td></tr>
   </table>
-  <aside class="notes"><p>From Lab 3.1, task 2. Equal opportunity holds for gender; demographic parity does not, by 9 points; precision is close. Nationality shows an FNR gap whose intervals do not overlap, with equal selection: the opposite pattern. Which criterion "holds" depends on the metric read, which is why Session 2 is about choosing. In the region table Qassim's FNR is the highest, 31.6% (26.4 to 37.2).</p></aside>
+  <aside class="notes"><p>From Lab 3.1, task 2. Equal opportunity holds for gender; demographic parity does not, by 9 points; precision is close. Nationality shows an FNR gap whose intervals do not overlap, with equal selection: the opposite pattern. Which criterion "holds" depends on the metric read, which is why Session 2 is about choosing. In the region table Region R11's FNR is the highest, 31.6% (26.4 to 37.2).</p></aside>
 </section>
 
 <section class="slide" id="intersection" data-lo="LO5" data-label="Intersection">
@@ -93,9 +93,9 @@
   <h2>Each extra attribute splits the data until the rates mean nothing</h2>
   <div class="cols cols-2">
     <div class="stat center"><div class="big">23 of 52</div><div class="lbl">region by gender by nationality cells with fewer than 30 eligible applicants</div></div>
-    <div class="card c-coral"><h4>Al-Jouf, non-Saudi women</h4><p class="small mb0">4 eligible, 3 missed: FNR 75%, interval 30% to 95%. Report "too few to estimate (4)", not 75%.</p></div>
+    <div class="card c-coral"><h4>Region R02, non-Saudi women</h4><p class="small mb0">4 eligible, 3 missed: FNR 75%, interval 30% to 95%. Report "too few to estimate (4)", not 75%.</p></div>
   </div>
-  <div class="callout warn mt"><b>What goes wrong.</b> Fifty-two cells, one of them extreme by chance, and a headline about Al-Jouf. Many comparisons produce false alarms; small cells produce loud ones.</div>
+  <div class="callout warn mt"><b>What goes wrong.</b> Fifty-two cells, one of them extreme by chance, and a headline about Region R02. Many comparisons produce false alarms; small cells produce loud ones.</div>
   <aside class="notes"><p>The minimum of 30 eligible applicants is a reporting rule for this course, not a law; write yours into the audit's method section.</p></aside>
 </section>
 
@@ -128,22 +128,22 @@
 
 <section class="slide" id="check-interval" data-lo="LO5">
   <div class="kicker">Checkpoint</div>
-  <h2>What can the audit say about Hail?</h2>
+  <h2>What can the audit say about Region R05?</h2>
   <div class="quiz" data-type="single" data-lo="LO5">
-    <p class="lead">Hail has an FNR of 18.2% from 110 eligible applicants, interval 12.1% to 26.4%. The FNR over all 6,341 eligible applicants is 22.8%. The internal auditor asks whether Ahliya treats Hail's applicants better.</p>
+    <p class="lead">Region R05 has an FNR of 18.2% from 110 eligible applicants, interval 12.1% to 26.4%. The FNR over all 6,341 eligible applicants is 22.8%. The internal auditor asks whether the model treats Region R05's applicants better.</p>
     <div class="opts">
-      <div class="opt" data-why="Reads a point estimate without its interval: the interval includes the overall rate">Yes: 18.2% is lower than 22.8%, so Hail is treated better</div>
+      <div class="opt" data-why="Reads a point estimate without its interval: the interval includes the overall rate">Yes: 18.2% is lower than 22.8%, so Region R05 is treated better</div>
       <div class="opt" data-why="Treats a wide interval as no information: it still rules out very high or very low rates">Nothing at all, since 110 applicants is too few to compute a rate</div>
       <div class="opt" data-ok>No difference is shown: the interval includes the overall rate</div>
       <div class="opt" data-why="Confuses a smaller group with a worse outcome: size widens the interval, it does not move the rate">No: small regions are always disadvantaged by the model</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> The interval from 12.1% to 26.4% contains 22.8%, so the data do not show that Hail differs.</div>
+    <div class="callout tip why"><b>Why.</b> The interval from 12.1% to 26.4% contains 22.8%, so the data do not show that Region R05 differs.</div>
   </div>
   <aside class="notes"><p>Answer C. 110 eligible applicants is above the course's minimum of 30, so a rate is reported, with its interval. B is the overcorrection some participants make after the small-cells slide.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-3-1" data-auto="lab" data-lab="3.1">
-  <aside class="notes"><p>Expected: selection women 0.500, men 0.409; FNR women 0.227, men 0.228; non-Saudi 0.286; Qassim 0.316; intersection non-Saudi women FNR 0.298 (0.249 to 0.353); 52 cells, 23 below 30 eligible; gaps +9.1 (selection), +7.4 (FNR, non-Saudi women), -0.7 (precision) points. Common errors: computing FNR over all applicants instead of the eligible, and precision over all applicants instead of the passed. The stretch shows Fairlearn's MetricFrame giving the same table in four lines.</p></aside>
+  <aside class="notes"><p>Expected: selection women 0.500, men 0.409; FNR women 0.227, men 0.228; non-Saudi 0.286; Region R11 0.316; intersection non-Saudi women FNR 0.298 (0.249 to 0.353); 52 cells, 23 below 30 eligible; gaps +9.1 (selection), +7.4 (FNR, non-Saudi women), -0.7 (precision) points. Common errors: computing FNR over all applicants instead of the eligible, and precision over all applicants instead of the passed. The stretch shows Fairlearn's MetricFrame giving the same table in four lines.</p></aside>
 </section>
 
 <!-- ======================= SESSION 2 ======================= -->
@@ -182,7 +182,7 @@
 
 <section class="slide" id="force-parity" data-lo="LO5" data-label="Force parity">
   <div class="kicker">Force demographic parity</div>
-  <h2>Equal selection makes Ahliya miss eligible women far more often</h2>
+  <h2>Equal selection makes the model miss eligible women far more often</h2>
   <table class="t small">
     <tr><th>Equal selection (thresholds 0.620 and 0.432)</th><th class="num">Selection</th><th class="num">FNR</th><th class="num">Precision</th></tr>
     <tr><td>Women</td><td class="num">44.0%</td><td class="num">30.9%</td><td class="num">93.8%</td></tr>
@@ -199,24 +199,24 @@
   <div class="cols cols-2">
     <ul class="bullets">
       <li>SDAIA's AI Ethics Principles ask that fairness metrics be chosen at design time from the kind of decision and the harm and benefit of correct and incorrect predictions</li>
-      <li>Ahliya allocates <b>support by need</b>; the harmful error is the <b>missed eligible applicant</b></li>
+      <li>The model allocates <b>support by need</b>; the harmful error is the <b>missed eligible applicant</b></li>
       <li>So: <b>equal opportunity</b>, with the selection gap explained by need</li>
     </ul>
     <div class="card c-purple"><h4>When parity fits</h4><p class="small mb0">When need is believed equal and the labels are suspect, or when a fixed opportunity is shared out.</p></div>
   </div>
-  <aside class="notes"><p>The principles also ask for the allowed threshold of the metric to be defined at the plan-and-design stage, before results are seen. Ahliya had none: that becomes a gap in the model card on Day 4. Sources: AI Ethics Principles (SDAIA), fairness principle, plan and design.</p></aside>
+  <aside class="notes"><p>The principles also ask for the allowed threshold of the metric to be defined at the plan-and-design stage, before results are seen. The screening model had none: that becomes a gap in the model card on Day 4. Sources: AI Ethics Principles (SDAIA), fairness principle, plan and design.</p></aside>
 </section>
 
 <section class="slide" id="check-criterion" data-lo="LO5">
   <div class="kicker">Checkpoint</div>
   <h2>Which criterion for a support decision?</h2>
   <div class="quiz" data-type="single" data-lo="LO5">
-    <p class="lead">Ahliya decides who is passed to an officer for housing support. Eligible applicants are more common among women. The director asks which fairness criterion the fund should commit to.</p>
+    <p class="lead">The screening model decides who is passed to an officer for housing support. Eligible applicants are more common among women. The director asks which fairness criterion the fund should commit to.</p>
     <div class="opts">
       <div class="opt" data-ok>Equal false negative rates: miss eligible applicants equally in each group</div>
       <div class="opt" data-why="Ignores the different need: equal selection would decline eligible women to match men's rate">Equal selection rates: pass the same share of women and men</div>
       <div class="opt" data-why="Thinks all criteria can be met together: with different base rates they conflict">All three criteria at once, to be safe</div>
-      <div class="opt" data-why="Equates removing an input with fair outcomes: outcomes still differ through other features">None: Ahliya does not use gender, so it is fair</div>
+      <div class="opt" data-why="Equates removing an input with fair outcomes: outcomes still differ through other features">None: the model does not use gender, so it is fair</div>
     </div>
     <div class="callout tip why"><b>Why.</b> The harmful error in a support decision is the missed eligible applicant, and need differs between groups, so error rates among the eligible are what must be equal.</div>
   </div>
@@ -232,7 +232,7 @@
 
 <section class="slide" id="audit-is-one-day" data-lo="LO5" data-label="After release">
   <div class="kicker">After the audit</div>
-  <h2>The audit was one day; Ahliya decides every day</h2>
+  <h2>The audit was one day; the model decides every day</h2>
   <div class="cols cols-3 gap-s">
     <div class="card c-teal flat"><h4>Inputs change</h4><p class="small mb0">A new upload form, a new income source, a rule change.</p></div>
     <div class="card c-cyan flat"><h4>Applicants change</h4><p class="small mb0">A new programme brings households the model rarely saw.</p></div>
@@ -285,7 +285,7 @@
     <div class="row"><span>March to June, lowest month</span><div class="bar c-coral" style="--w:88%"></div><span class="val">59%</span></div>
   </div>
   <p class="small mt">Share of non-Saudi women applicants with no recorded income, by month.</p>
-  <aside class="notes"><p>From Lab 3.3. Ahliya treats a missing income as a strong sign of ineligibility, a pattern it learnt from the officers' decisions. The input review fires in February with an interval well clear of the baseline, while the selection rule needs two months to be sure. Inputs explain; outputs confirm.</p></aside>
+  <aside class="notes"><p>From Lab 3.3. The screening model treats a missing income as a strong sign of ineligibility, a pattern it learnt from the officers' decisions. The input review fires in February with an interval well clear of the baseline, while the selection rule needs two months to be sure. Inputs explain; outputs confirm.</p></aside>
 </section>
 
 <section class="slide" id="audit-sample-by-group" data-lo="LO5" data-label="Audit sample">
@@ -306,7 +306,7 @@
   <div class="kicker">Training the people who use the score</div>
   <h2>Officers learn what the score is for, where it is weaker, and when not to rely on it</h2>
   <table class="t small">
-    <tr><th>The note covers</th><th>For Ahliya</th></tr>
+    <tr><th>The note covers</th><th>For the screening model</th></tr>
     <tr><td>Intended use</td><td>it orders the officer's queue; the officer decides every application</td></tr>
     <tr><td>Per-group limits</td><td>misses eligible non-Saudi women more often; worse when income is missing</td></tr>
     <tr><td>Do not rely on it</td><td>when income is missing, for household types it rarely saw, after a form or rule change</td></tr>
@@ -322,7 +322,7 @@
   <div class="quiz" data-type="single" data-lo="LO5">
     <p class="lead">This month non-Saudi men's selection rate is 9 points below their baseline, from 87 applications. The two-month interval rule has not fired, and their missing-income share is flat. What do you do?</p>
     <div class="opts">
-      <div class="opt" data-why="Acts on noise: one month of about 90 applications crosses five points often by chance">Suspend Ahliya for non-Saudi men until the cause is found</div>
+      <div class="opt" data-why="Acts on noise: one month of about 90 applications crosses five points often by chance">Suspend the model for non-Saudi men until the cause is found</div>
       <div class="opt" data-why="Treats the selection rate as the target: moving the threshold changes error rates without evidence of a change">Lower their threshold to restore the baseline rate</div>
       <div class="opt" data-ok>Record it and keep the schedule; look again next month</div>
       <div class="opt" data-why="Removes the only review that can catch a real change in the groups most at risk">Stop the monthly review for groups this small</div>
@@ -447,7 +447,7 @@ model.fit(X, y, logisticregression__sample_weight=w)</code></pre>
   <h2>Document and assess</h2>
   <ul class="bullets">
     <li>The datasheet of the de-identified release, filled from its log</li>
-    <li>Ahliya's intended use and its performance by group</li>
+    <li>The screening model's intended use and its performance by group</li>
     <li>Four risks scored from measured evidence on the national framework's scales</li>
     <li>A peer's fairness claim rerun, and the choices that changed it</li>
   </ul>

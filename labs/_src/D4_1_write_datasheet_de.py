@@ -36,13 +36,13 @@ if IN_COLAB:
     os.chdir("/content/ds-309/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("yusr.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("fund.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import json
 import re
-import yusr as U
+import fund as U
 
 log = U.json("release_log.json")
 

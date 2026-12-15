@@ -7,13 +7,14 @@
 #
 # Day 3 · Session 3 (Oversight after release: scheduled output reviews and user training) · 25 min.
 #
-# The audit of Sessions 1 and 2 was one day; Ahliya decides every day. The fund agreed a schedule of
-# output reviews: every month, selection rates by group; every quarter, error rates by group from an
-# audit sample drawn by lot and reviewed in full. You run the first year of that schedule on Ahliya's
-# deployment records, find when each trigger rule fires and whether it was right to, read the audit
-# sample, size it, and write what the officers who use the score are trained on.
+# The audit of Sessions 1 and 2 was one day; the eligibility screening model decides every day. The
+# fund agreed a schedule of output reviews: every month, selection rates by group; every quarter,
+# error rates by group from an audit sample drawn by lot and reviewed in full. You run the first year
+# of that schedule on the model's deployment records, find when each trigger rule fires and whether it
+# was right to, read the audit sample, size it, and write what the officers who use the score are
+# trained on.
 #
-# **Reference state.** `data/ahliya_monthly_log.csv.gz`. Nothing from another lab.
+# **Reference state.** `data/screening_monthly_log.csv.gz`. Nothing from another lab.
 #
 # **Tasks**
 # - [ ] 1 · Read the deployment records and the review schedule (3')
@@ -35,13 +36,13 @@ if IN_COLAB:
     os.chdir("/content/ds-309/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("yusr.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("fund.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import numpy as np
 import pandas as pd
-import yusr as U
+import fund as U
 
 # %% [markdown]
 # ## 1 · Read the deployment records and the review schedule (3')
@@ -55,7 +56,7 @@ import yusr as U
 # Each month 2,500 applications are scored. `reviewed_eligible` is filled only for the audit sample.
 
 # %%
-log = U.load("ahliya_monthly_log.csv.gz")
+log = U.load("screening_monthly_log.csv.gz")
 MONTHS = sorted(log["month"].unique())
 GROUPS = sorted(log["group"].unique())
 BASE = MONTHS[:6]  # the first six months in service set the baseline

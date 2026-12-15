@@ -20,7 +20,7 @@ if IN_COLAB:
     os.chdir("/content/ds-309/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("yusr.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("fund.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
@@ -37,7 +37,7 @@ for name in ["pandas", "numpy", "sklearn", "matplotlib", "opendp", "fairlearn"]:
 print("Python", sys.version.split()[0])
 
 # %%
-import yusr as U
+import fund as U
 
 applicants = U.load("applicants.csv.gz")
 print(f"{len(applicants):,} applicant records read")

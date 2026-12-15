@@ -7,11 +7,11 @@
 #
 # Day 1 · Session 2 (Release controls: guarantee and cost) · 25 min.
 #
-# Five requests for Yusr's applicant data are on the data protection officer's desk. Each can be met
-# with a different control, and each control guarantees something different and costs the analysis
-# something different. You match each release to the control whose guarantee fits its use, measure
-# what one control costs on the fund's own tables, add what each release needs around the data, and
-# name the risk that remains.
+# Five requests for the applicant data of a public housing support fund (the case organisation) are on
+# the data protection officer's desk. Each can be met with a different control, and each control
+# guarantees something different and costs the analysis something different. You match each release to
+# the control whose guarantee fits its use, measure what one control costs on the fund's own tables,
+# add what each release needs around the data, and name the risk that remains.
 #
 # **Reference state.** `data/applicants.csv.gz`. Nothing from another lab.
 #
@@ -35,12 +35,12 @@ if IN_COLAB:
     os.chdir("/content/ds-309/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("yusr.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("fund.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import pandas as pd
-import yusr as U
+import fund as U
 
 # %% [markdown]
 # ## 1 · Read the five releases and what each user needs (3')

@@ -36,12 +36,12 @@ if IN_COLAB:
     os.chdir("/content/ds-309/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("yusr.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("fund.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import pandas as pd
-import yusr as U
+import fund as U
 
 risks = U.json("risks.json")
 for k, r in risks.items():
@@ -108,7 +108,7 @@ U.keep("lab43_scores", scores)
 # ## 4 · Name owners and reviewers (3')
 #
 # Every risk has an owner. Every risk whose level is high or catastrophic before treatment also
-# names a human reviewer who signs the residual risk; at Yusr that is the auditor from internal
+# names a human reviewer who signs the residual risk; at the fund that is the auditor from internal
 # audit.
 
 # %%

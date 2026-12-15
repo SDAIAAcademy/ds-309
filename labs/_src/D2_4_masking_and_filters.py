@@ -7,11 +7,12 @@
 #
 # Day 2 · Session 4 (Format-preserving masking and output filters) · 25 min.
 #
-# The developers of Yusr's new case system ask for "a copy of the applicant table to test with". Their
-# system validates every identifier and joins applicants to payments, so random strings will not do.
-# You mask the identifiers with a keyed, deterministic, format-preserving replacement, prove that the
-# validators pass, the joins hold and no original value remains, then measure the output filter that
-# checks everything leaving the fund, on 300 draft outputs seeded with personal data.
+# The developers of the new case system of a public housing support fund (the case organisation) ask
+# for "a copy of the applicant table to test with". Their system validates every identifier and joins
+# applicants to payments, so random strings will not do. You mask the identifiers with a keyed,
+# deterministic, format-preserving replacement, prove that the validators pass, the joins hold and no
+# original value remains, then measure the output filter that checks everything leaving the fund, on
+# 300 draft outputs seeded with personal data.
 #
 # **Reference state.** `data/applicants.csv.gz`, `data/payments.csv` and `data/draft_outputs.csv`.
 # Nothing from another lab.
@@ -36,13 +37,13 @@ if IN_COLAB:
     os.chdir("/content/ds-309/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("yusr.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("fund.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import hashlib, hmac, re
 import pandas as pd
-import yusr as U
+import fund as U
 
 # %% [markdown]
 # ## 1 · Read the developers' request and the validators (3')

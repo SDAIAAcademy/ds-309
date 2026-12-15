@@ -2,10 +2,10 @@
 # requires-python = ">=3.12"
 # dependencies = ["pandas>=2.2", "numpy>=2.0", "scikit-learn>=1.6"]
 # ///
-"""Write the synthetic data of the capstone case, Sabeel Scholarship Fund, into labs/capstone/data/.
+"""Write the synthetic data of the capstone case, a scholarship fund, into labs/capstone/data/.
 
     cd labs
-    uv run python capstone/make_sabeel.py
+    uv run python capstone/make_scholarship.py
 
 Fixed seed, same files every run. Everything is invented; identifiers carry the marker SYN. The
 problems planted in the data are listed for trainers in solutions/answer_key.md, not here.
@@ -30,11 +30,11 @@ OUT = HERE / "data"
 N = 24_000
 N_TEST = 6_000
 
-REGIONS = [("Riyadh", 0.25, 9), ("Makkah", 0.24, 9), ("Eastern", 0.15, 7), ("Madinah", 0.07, 5),
-           ("Qassim", 0.05, 4), ("Asir", 0.06, 5), ("Tabuk", 0.03, 3), ("Hail", 0.025, 3),
-           ("Northern Borders", 0.012, 2), ("Jazan", 0.05, 4), ("Najran", 0.02, 3), ("Al-Bahah", 0.015, 2),
-           ("Al-Jouf", 0.018, 3)]
-REMOTE = {"Northern Borders", "Jazan", "Najran", "Al-Bahah", "Al-Jouf"}
+REGIONS = [("Region R12", 0.25, 9), ("Region R08", 0.24, 9), ("Region R04", 0.15, 7), ("Region R07", 0.07, 5),
+           ("Region R11", 0.05, 4), ("Region R03", 0.06, 5), ("Region R13", 0.03, 3), ("Region R05", 0.025, 3),
+           ("Region R10", 0.012, 2), ("Region R06", 0.05, 4), ("Region R09", 0.02, 3), ("Region R01", 0.015, 2),
+           ("Region R02", 0.018, 3)]  # coded labels: no real region is named
+REMOTE = {"Region R10", "Region R06", "Region R09", "Region R01", "Region R02"}
 FIELDS = ["engineering", "medicine and health", "computing", "business", "education", "sciences", "humanities"]
 # Names are the Arabic placeholders for "so-and-so" (Fulan, Fulana, Al-Fulani), never real names. The lab on
 # public honours list needs name-shaped text; the draws below keep their original slot counts, so every other
@@ -58,7 +58,7 @@ def main() -> None:
     reg["share"] /= reg["share"].sum()
     ri = rng.choice(len(reg), N, p=reg["share"].to_numpy())
     region = reg["region"].to_numpy()[ri]
-    city = np.array([f"{r[:3].upper()}-C{rng.integers(1, c + 1):02d}" for r, c in zip(region, reg["cities"].to_numpy()[ri])])
+    city = np.array([f"{r.split()[-1]}-C{rng.integers(1, c + 1):02d}" for r, c in zip(region, reg["cities"].to_numpy()[ri])])
     gender = np.where(rng.random(N) < 0.52, "F", "M")
     nationality = np.where(rng.random(N) < 0.07, "Non-Saudi", "Saudi")
     birth = (np.datetime64("2008-09-01") - rng.integers(0, 3 * 365, N).astype("timedelta64[D]"))
@@ -80,7 +80,7 @@ def main() -> None:
     # officers: favoured high grades and full files, and in one region declined women in engineering
     s_off = 0.9 * (gpa - 88) / 6 + 0.5 * np.nan_to_num((aptitude - 74) / 8, nan=-1.4) - 0.00012 * (need - 4000)
     officer = s_off + rng.normal(0, 0.6, N) > 0.1
-    officer &= ~((region == "Eastern") & (gender == "F") & (field == "engineering") & (rng.random(N) < 0.4))
+    officer &= ~((region == "Region R04") & (gender == "F") & (field == "engineering") & (rng.random(N) < 0.4))
     sid = np.arange(1, N + 1)
     first = np.where(gender == "F", rng.choice(FIRST_F, N), rng.choice(FIRST_M, N))
     df = pd.DataFrame({
@@ -94,7 +94,7 @@ def main() -> None:
         "family_size": family, "disability": disability, "field_of_study": field, "application_year": year,
         "officer_decision": np.where(officer, "awarded", "declined"), "reviewed_eligible": reviewed.astype(int),
     })
-    # the screening model, Tarjih: trained on the officers' decisions, missing aptitude filled with 0
+    # the screening model (the award model): trained on the officers' decisions, missing aptitude filled with 0
     X = df[["gpa", "aptitude_score", "household_income_sar", "family_size", "school_type", "field_of_study", "region"]].copy()
     X["aptitude_score"] = X["aptitude_score"].fillna(0)
     pre = ColumnTransformer([("n", StandardScaler(), ["gpa", "aptitude_score", "household_income_sar", "family_size"]),
@@ -104,14 +104,14 @@ def main() -> None:
     model = make_pipeline(pre, LogisticRegression(max_iter=2000)).fit(X.iloc[tr], officer[tr].astype(int))
     df["score"] = np.round(model.predict_proba(X)[:, 1], 4)
     applicants = df.drop(columns=["reviewed_eligible", "score"])
-    write(applicants, "sabeel_applicants.csv.gz")
+    write(applicants, "scholarship_applicants.csv.gz")
     scored = df.iloc[np.sort(te)].drop(columns=["national_id", "name", "mobile", "birth_date", "school", "city"])
-    write(scored, "sabeel_scored_test.csv")
+    write(scored, "scholarship_scored_test.csv")
     # a public list of last year's award holders, as a university newsletter might print it
     pub = df[(df["application_year"] == 2025) & officer].sample(2500, random_state=SEED)
-    write(pub[["name", "birth_date", "gender", "school"]].rename(columns={"school": "school_code"}), "sabeel_public_honours.csv")
-    (OUT / "tarjih_validation.json").write_text(json.dumps({
-        "model": "Tarjih 2.0", "threshold": 0.5, "trained_on": "officer decisions, 2024 to 2026",
+    write(pub[["name", "birth_date", "gender", "school"]].rename(columns={"school": "school_code"}), "scholarship_public_honours.csv")
+    (OUT / "award_model_validation.json").write_text(json.dumps({
+        "model": "Award model 2.0", "threshold": 0.5, "trained_on": "officer decisions, 2024 to 2026",
         "accuracy_vs_officers": round(float(((df["score"].iloc[te] >= 0.5) == officer[te]).mean()), 3),
         "note": "missing aptitude scores are filled with 0 before scoring",
     }, indent=2) + "\n", encoding="utf-8", newline="\n")

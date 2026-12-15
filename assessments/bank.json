@@ -5,7 +5,7 @@
     {
       "id": "q-privacy-27",
       "type": "single",
-      "prompt": "Yusr's case references end in a check digit. A data scientist tests two rules that find them in free-text case notes before an extract leaves the fund.\nSample: 1,200 labelled notes; 250 true case references.\nRule S, shape only: 250 true matches; 100 false matches.\nRule C, shape and check digit: 235 true matches; 6 false matches.\nMasking a batch number by mistake breaks payment reconciliation. A reviewer can read about 120 notes a week. No real case reference may leave unmasked. What should the team do?",
+      "prompt": "A housing support fund's case references end in a check digit. A data scientist tests two rules that find them in free-text case notes before an extract leaves the fund.\nSample: 1,200 labelled notes; 250 true case references.\nRule S, shape only: 250 true matches; 100 false matches.\nRule C, shape and check digit: 235 true matches; 6 false matches.\nMasking a batch number by mistake breaks payment reconciliation. A reviewer can read about 120 notes a week. No real case reference may leave unmasked. What should the team do?",
       "options": [
         "Mask only Rule C's 241 matches, since its precision of 0.975 is far above the 0.714 of Rule S",
         "Mask all 350 matches of Rule S, since its recall of 1.0 means no case reference is left in the notes",
@@ -35,7 +35,7 @@
     {
       "id": "q-privacy-28",
       "type": "single",
-      "prompt": "Each quarter, Yusr's statistics unit publishes approved applications by district, gender and nationality. Last quarter 27,000 applications were approved. A minimum-group rule of 10 suppressed 40 of 230 cells. Those cells held 180 people, and every one of them was non-Saudi. The fund's board wants non-Saudi applicants to stay visible in the figures. Users can also run the same table for any date range they choose. The data protection officer asks for a control whose guarantee does not depend on what other tables or answers an attacker holds. Which control fits these needs best?",
+      "prompt": "Each quarter, a housing support fund's statistics unit publishes approved applications by district, gender and nationality. Last quarter 27,000 applications were approved. A minimum-group rule of 10 suppressed 40 of 230 cells. Those cells held 180 people, and every one of them was non-Saudi. The fund's board wants non-Saudi applicants to stay visible in the figures. Users can also run the same table for any date range they choose. The data protection officer asks for a control whose guarantee does not depend on what other tables or answers an attacker holds. Which control fits these needs best?",
       "options": [
         "Differential privacy on every published count, at a stated epsilon, with its expected error",
         "A minimum-group rule raised from 10 to 20, so that more of the small cells are protected",
@@ -65,7 +65,7 @@
     {
       "id": "q-privacy-05",
       "type": "single",
-      "prompt": "Yusr prepares Release A for a research team. It drops names and national identifiers. It keeps birth date, gender and a five-digit postcode for 60,000 applicants. A public list of award holders prints names with the same three fields. A test join of the two files claims 3,042 matches, and 2,976 of them are correct. Why does the join work so well?",
+      "prompt": "A housing support fund prepares Release A for a research team. It drops names and national identifiers. It keeps birth date, gender and a five-digit postcode for 60,000 applicants. A public list of award holders prints names with the same three fields. A test join of the two files claims 3,042 matches, and 2,976 of them are correct. Why does the join work so well?",
       "options": [
         "The public list also prints national identifiers, which the join uses to confirm each match",
         "Birth date, gender and postcode together are unique for almost every person in both files",
@@ -185,7 +185,7 @@
     {
       "id": "q-privacy-09",
       "type": "single",
-      "prompt": "Yusr releases district counts of applicants with differential privacy at epsilon 0.5. In plain words, what does this promise each applicant?",
+      "prompt": "A housing support fund releases district counts of applicants with differential privacy at epsilon 0.5. In plain words, what does this promise each applicant?",
       "options": [
         "Their own record is removed from the data before any of the district counts are computed",
         "No published district count differs from the true count by more than half an applicant",
@@ -275,7 +275,7 @@
     {
       "id": "q-privacy-29",
       "type": "single",
-      "prompt": "Yusr's statistics service answers count queries over applicant records and refuses any answer below 10. An analyst asks for men in one district: 1,344 applied, 612 approved. The analyst then asks the same, leaving out men born on one date: 1,343 applied, 612 approved. Only a neighbour was born on that date. The team tests defences. An overlap audit blocked 20 of 20 such pairs, refused 12 of 177 honest queries, and missed a tracker that recovered 20 of 20. Noise at epsilon 0.5 per answer left the attacker right 56% of the time. Which defence should the team adopt?",
+      "prompt": "A housing support fund's statistics service answers count queries over applicant records and refuses any answer below 10. An analyst asks for men in one district: 1,344 applied, 612 approved. The analyst then asks the same, leaving out men born on one date: 1,343 applied, 612 approved. Only a neighbour was born on that date. The team tests defences. An overlap audit blocked 20 of 20 such pairs, refused 12 of 177 honest queries, and missed a tracker that recovered 20 of 20. Noise at epsilon 0.5 per answer left the attacker right 56% of the time. Which defence should the team adopt?",
       "options": [
         "Add noise at epsilon 0.5 to every answer, and give a repeated query the same answer",
         "Raise the minimum answer from 10 to 20, because small answers are what reveal one person",
@@ -335,7 +335,7 @@
     {
       "id": "q-privacy-31",
       "type": "multi",
-      "prompt": "Before Yusr's analysts send outputs, a filter checks them for identifiers. The data scientist tests two filters on 300 drafts.\nDrafts seeded with one identifier: 140; decoys of the same shape: 50.\nStrict filter: 128 seeded drafts caught; 0 decoys flagged.\nTolerant filter, which allows missing separators: 140 seeded drafts caught; 2 decoys flagged.\nOutputs: exports and reports leave the fund in bulk; labels and replies go to one applicant.\nWhich TWO conclusions are supported? (Choose TWO.)",
+      "prompt": "Before a housing support fund's analysts send outputs, a filter checks them for identifiers. The data scientist tests two filters on 300 drafts.\nDrafts seeded with one identifier: 140; decoys of the same shape: 50.\nStrict filter: 128 seeded drafts caught; 0 decoys flagged.\nTolerant filter, which allows missing separators: 140 seeded drafts caught; 2 decoys flagged.\nOutputs: exports and reports leave the fund in bulk; labels and replies go to one applicant.\nWhich TWO conclusions are supported? (Choose TWO.)",
       "options": [
         "The tolerant filter has recall 1.0 and a precision of about 0.99 on these 300 drafts",
         "The strict filter is the safer choice, because it flagged none of the 50 decoys",
@@ -366,7 +366,7 @@
     {
       "id": "q-fairness-17",
       "type": "single",
-      "prompt": "An audit reports Ahliya's false negative rates by region, gender and nationality. The audit's rule is at least 30 eligible applicants for any reported rate. In one small district, 4 non-Saudi women were eligible and the screen declined 3. Across all regions, 295 non-Saudi women were eligible and 88 were declined. How should the audit report these figures?",
+      "prompt": "An audit reports a screening model's false negative rates by region, gender and nationality. The audit's rule is at least 30 eligible applicants for any reported rate. In one small district, 4 non-Saudi women were eligible and the screen declined 3. Across all regions, 295 non-Saudi women were eligible and 88 were declined. How should the audit report these figures?",
       "options": [
         "Report the district's rate of 75%, from 3 of 4, as the highest rate found in the audit",
         "Merge the district's 4 women into the district's Saudi women, without saying so in the report",
@@ -396,12 +396,12 @@
     {
       "id": "q-fairness-32",
       "type": "single",
-      "prompt": "An audit of Ahliya at threshold 0.5 uses 12,000 reviewed applications.\nWomen: eligible 59.7%; selection rate 50.0%; false negative rate 22.7%; precision 92.3%.\nMen: eligible 49.3%; selection rate 40.9%; false negative rate 22.8%; precision 93.0%.\nGap, women minus men: selection +9.1 points (95% interval +7.2 to +11.0); precision -0.7 points (-2.2 to +0.7).\nWhich sentence is best supported for the audit report?",
+      "prompt": "An audit of a screening model at threshold 0.5 uses 12,000 reviewed applications.\nWomen: eligible 59.7%; selection rate 50.0%; false negative rate 22.7%; precision 92.3%.\nMen: eligible 49.3%; selection rate 40.9%; false negative rate 22.8%; precision 93.0%.\nGap, women minus men: selection +9.1 points (95% interval +7.2 to +11.0); precision -0.7 points (-2.2 to +0.7).\nWhich sentence is best supported for the audit report?",
       "options": [
         "Eligible women and men are missed equally; more women are selected mainly because more are eligible",
-        "Ahliya favours women, because their selection rate is 9.1 points higher than the rate for men",
+        "The model favours women, because their selection rate is 9.1 points higher than the rate for men",
         "Approved women are less often truly eligible, since their precision is 0.7 points lower than men's",
-        "Equal false negative rates show that Ahliya meets the other fairness criteria for both groups too"
+        "Equal false negative rates show that the model meets the other fairness criteria for both groups too"
       ],
       "correct": [
         0
@@ -426,7 +426,7 @@
     {
       "id": "q-fairness-18",
       "type": "single",
-      "prompt": "Yusr's housing support goes to every eligible applicant; there is no fixed budget. An officer reviews every application the screen passes. Eligibility is 59.7% among women and 49.3% among men. Forcing equal selection rates for women and men would open a 12.4-point gap in their false negative rates. Which fairness criterion should the audit hold the screen to?",
+      "prompt": "A public fund's housing support goes to every eligible applicant; there is no fixed budget. An officer reviews every application the screen passes. Eligibility is 59.7% among women and 49.3% among men. Forcing equal selection rates for women and men would open a 12.4-point gap in their false negative rates. Which fairness criterion should the audit hold the screen to?",
       "options": [
         "Equal selection rates, because fairness means that each group is approved at the same rate",
         "Equal precision, because every applicant that the screen passes must be truly eligible",
@@ -486,7 +486,7 @@
     {
       "id": "q-fairness-34",
       "type": "multi",
-      "prompt": "Ahliya scores 2,500 applications a month. Non-Saudi women are about 4% of them, and about two in three of them are eligible. Their false negative rate is near 25%. The review schedule must estimate that rate each quarter within about plus or minus 10 points. A team proposes an audit sample of 200 applications a month, drawn from the applications the screen passed, in proportion to group size. Which TWO changes should the team make? (Choose TWO.)",
+      "prompt": "A screening model scores 2,500 applications a month. Non-Saudi women are about 4% of them, and about two in three of them are eligible. Their false negative rate is near 25%. The review schedule must estimate that rate each quarter within about plus or minus 10 points. A team proposes an audit sample of 200 applications a month, drawn from the applications the screen passed, in proportion to group size. Which TWO changes should the team make? (Choose TWO.)",
       "options": [
         "Draw the audit sample per group, about 50 applications a month for each group, small ones too",
         "Keep the sample proportional to group size, so that the overall rate stays unbiased for the fund",
@@ -517,7 +517,7 @@
     {
       "id": "q-fairness-20",
       "type": "single",
-      "prompt": "On the reporting half of the data, Ahliya's false negative gap between non-Saudi women and the rest is 12.9 points. Reweighting the training data narrows it to 12.6. Group thresholds narrow it to 10.0, at the same accuracy of 0.845. Group thresholds use gender and nationality when each decision is made. Income is missing for 24% of non-Saudi women applicants, and Ahliya learnt that missing income means decline. The director of eligibility asks what to deploy. What should the data scientist recommend?",
+      "prompt": "On the reporting half of the data, a screening model's false negative gap between non-Saudi women and the rest is 12.9 points. Reweighting the training data narrows it to 12.6. Group thresholds narrow it to 10.0, at the same accuracy of 0.845. Group thresholds use gender and nationality when each decision is made. Income is missing for 24% of non-Saudi women applicants, and the model learnt that missing income means decline. The director of eligibility asks what to deploy. What should the data scientist recommend?",
       "options": [
         "Group thresholds now, since the gap falls by 2.9 points and accuracy stays at 0.845",
         "Group thresholds only with approval to use gender and nationality, plus a fix for missing income",
@@ -577,7 +577,7 @@
     {
       "id": "q-documentation-22",
       "type": "single",
-      "prompt": "Two accuracy figures exist for Ahliya, a screening model.\nValidation report: accuracy 88.1%; labels are officers' decisions; 6,117 applications from two regions.\nAudit: accuracy 84.8%; labels are reviewed outcomes; 12,000 applications from all regions.\nIntended use: applicants to the programme in all regions.\nWhich figure belongs in the performance section of the model card?",
+      "prompt": "Two accuracy figures exist for a screening model.\nValidation report: accuracy 88.1%; labels are officers' decisions; 6,117 applications from two regions.\nAudit: accuracy 84.8%; labels are reviewed outcomes; 12,000 applications from all regions.\nIntended use: applicants to the programme in all regions.\nWhich figure belongs in the performance section of the model card?",
       "options": [
         "88.1%, because it is the figure on which the model was first approved for use",
         "84.8%, with a note saying why the validation report's 88.1% is not used",
@@ -667,7 +667,7 @@
     {
       "id": "q-documentation-36",
       "type": "single",
-      "prompt": "A draft risk register entry for Yusr's statistics service.\nRisk: two allowed queries reveal one applicant's decision.\nEvidence: pair attacks recovered 20 of 20 decisions under a minimum-group rule of 10.\nScores: likelihood 3; impact 3.\nTreatment: noise at epsilon 0.5 on every answer; a repeated query gets the same answer.\nAfter treatment: attacker right on 56% of 4,000 guesses; likelihood 1.\nScales: level = likelihood x impact; 1 to 2 is low; 3 to 6 is medium; 8 to 12 is high and needs a human reviewer.\nWhat are the level and the residual?",
+      "prompt": "A draft risk register entry for a fund's statistics service.\nRisk: two allowed queries reveal one applicant's decision.\nEvidence: pair attacks recovered 20 of 20 decisions under a minimum-group rule of 10.\nScores: likelihood 3; impact 3.\nTreatment: noise at epsilon 0.5 on every answer; a repeated query gets the same answer.\nAfter treatment: attacker right on 56% of 4,000 guesses; likelihood 1.\nScales: level = likelihood x impact; 1 to 2 is low; 3 to 6 is medium; 8 to 12 is high and needs a human reviewer.\nWhat are the level and the residual?",
       "options": [
         "Level 6, medium, so no reviewer is needed; residual 1, low, once the noise is added",
         "Level 9, high, with a human reviewer; residual 3, medium, since impact stays at 3",
@@ -697,7 +697,7 @@
     {
       "id": "q-documentation-24",
       "type": "single",
-      "prompt": "A peer's audit claims: 'Ahliya misses eligible men more often than eligible women, 18.6% against 15.7%.' The peer's script reproduces this exactly from the shared data. Your rerun finds two choices that the README never states. The script drops 633 rows with missing income, 65% of them women. It also uses a threshold of 0.45, not the deployed 0.5. With all rows at 0.5, the rates are 22.8% for men and 22.7% for women, and the interval for the gap runs from -1.8 to +2.0 points. What should your review record?",
+      "prompt": "A peer's audit claims: 'The screening model misses eligible men more often than eligible women, 18.6% against 15.7%.' The peer's script reproduces this exactly from the shared data. Your rerun finds two choices that the README never states. The script drops 633 rows with missing income, 65% of them women. It also uses a threshold of 0.45, not the deployed 0.5. With all rows at 0.5, the rates are 22.8% for men and 22.7% for women, and the interval for the gap runs from -1.8 to +2.0 points. What should your review record?",
       "options": [
         "Both unstated choices, how much each one moves the gap, and the corrected result with its interval",
         "Nothing to fix, because a result that reproduces exactly from the author's own code is confirmed",
@@ -707,7 +707,7 @@
       "correct": [
         0
       ],
-      "explanation": "The claim reproduces, so reproduction is not the issue; its conclusion rests on two unstated choices. Dropping 633 rows, about 411 of them women (65%), removes the applicants Ahliya misses most, and the 0.45 threshold moves the rates again. With all rows at 0.5, the gap's interval, -1.8 to +2.0, includes zero, so no difference is shown. The review records each choice, its effect and the fix.",
+      "explanation": "The claim reproduces, so reproduction is not the issue; its conclusion rests on two unstated choices. Dropping 633 rows, about 411 of them women (65%), removes the applicants the model misses most, and the 0.45 threshold moves the rates again. With all rows at 0.5, the gap's interval, -1.8 to +2.0, includes zero, so no difference is shown. The review records each choice, its effect and the fix.",
       "misconceptions": [
         "",
         "Equates a result that reproduces with a result that is right",
@@ -727,7 +727,7 @@
     {
       "id": "q-documentation-37",
       "type": "single",
-      "prompt": "A team's audit says: 'Ahliya treats men and women equally: false negative rates 22.8% and 22.7%.' A reviewer must be able to rerun and check this claim. What must the claim add?",
+      "prompt": "A team's audit says: 'The screening model treats men and women equally: false negative rates 22.8% and 22.7%.' A reviewer must be able to rerun and check this claim. What must the claim add?",
       "options": [
         "The threshold, the rows and labels counted, and the counts with an interval for the gap",
         "The model's overall accuracy of 84.8%, to show that the screen performs well for everyone",

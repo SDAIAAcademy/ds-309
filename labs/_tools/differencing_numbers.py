@@ -19,7 +19,7 @@ sys.path.insert(0, str(LABS))
 
 import numpy as np
 import opendp.prelude as dp
-import yusr as U
+import fund as U
 
 dp.enable_features("contrib")
 

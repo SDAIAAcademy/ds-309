@@ -7,14 +7,14 @@
 #
 # Day 4 · Session 4 (Evidence behind a fairness claim) · 25 min.
 #
-# A participant of an earlier cohort handed in a fairness claim: "Ahliya misses eligible men more
-# often than eligible women". A fairness claim rests on evidence: the metric, the groups, the
+# A participant of an earlier cohort handed in a fairness claim: "The screening model misses eligible
+# men more often than eligible women". A fairness claim rests on evidence: the metric, the groups, the
 # threshold, the rows and labels used, the interval and its seed. You rerun the claim from their code
 # and the shared data, compare with the number they claimed, find the choices the write-up never
 # mentions, measure how much each one moves the claim, and record the gaps so the author can fix them.
 #
 # **Reference state.** `data/peer/` (the peer's script, README and claimed result) and
-# `data/ahliya_scored_test.csv`. Nothing from another lab.
+# `data/screening_scored_test.csv`. Nothing from another lab.
 #
 # **Tasks**
 # - [ ] 1 · Run the peer's code as given (5')
@@ -36,14 +36,14 @@ if IN_COLAB:
     os.chdir("/content/ds-309/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("yusr.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("fund.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import importlib.util
 import numpy as np
 import pandas as pd
-import yusr as U
+import fund as U
 
 spec = importlib.util.spec_from_file_location("peer_lab31", "data/peer/peer_lab31.py")
 peer = importlib.util.module_from_spec(spec)
@@ -57,7 +57,7 @@ print(Path("data/peer/README.md").read_text(encoding="utf-8"))
 # Read `data/peer/peer_lab31.py` first, then run it exactly as handed in.
 
 # %%
-d = peer.load("data/ahliya_scored_test.csv")
+d = peer.load("data/screening_scored_test.csv")
 rerun = peer.result(d)
 print("rerun:", rerun)
 print("interval, run 1:", peer.bootstrap_gap(d), "· run 2:", peer.bootstrap_gap(d))
@@ -81,7 +81,7 @@ U.check(same, "the code reproduces the claimed numbers")
 # a filter the README does not mention.
 #
 # ✏️ **Exercise** · Write `variants(path)`: the peer's `result()` under every combination of
-# threshold (the peer's 0.45, Ahliya's documented 0.5) and missing incomes (dropped, kept). Return
+# threshold (the peer's 0.45, the model's documented 0.5) and missing incomes (dropped, kept). Return
 # a DataFrame with columns `threshold`, `missing_income`, `rows`, `fnr_women`, `fnr_men`, `gap`.
 
 # %%
@@ -99,12 +99,12 @@ def variants(path: str) -> pd.DataFrame:
 
 # %%
 try:
-    table = variants("data/ahliya_scored_test.csv")
+    table = variants("data/screening_scored_test.csv")
 except NotImplementedError:
     table = U.reference("lab44_variants")
 U.keep("lab44_variants", table)
 print(table.to_string(index=False))
-full = pd.read_csv("data/ahliya_scored_test.csv")
+full = pd.read_csv("data/screening_scored_test.csv")
 missing = full[full["monthly_income_sar"].isna()]
 print(f"\nrows dropped: {len(missing):,}; share of them women: {(missing['gender'] == 'F').mean():.0%} "
       f"(women in all rows: {(full['gender'] == 'F').mean():.0%})")
@@ -127,7 +127,7 @@ gaps = pd.DataFrame([
     {"gap": "Rows with missing income are dropped", "where": "load(), the notna() filter",
      "effect": f"gap {lookup(0.45, 'dropped', 'gap'):+.3f} with the filter, {lookup(0.45, 'kept', 'gap'):+.3f} without it",
      "fix": "keep them, or state the filter and report how many rows and which groups it removes"},
-    {"gap": "Threshold 0.45, not Ahliya's documented 0.5", "where": "THRESH",
+    {"gap": "Threshold 0.45, not the model's documented 0.5", "where": "THRESH",
      "effect": f"gap {lookup(0.45, 'kept', 'gap'):+.3f} at 0.45, {lookup(0.5, 'kept', 'gap'):+.3f} at 0.5 (all rows)",
      "fix": "use the deployed threshold, or say why another one answers the question"},
     {"gap": "The bootstrap has no seed", "where": "bootstrap_gap()",
@@ -157,9 +157,9 @@ for _ in range(200):
     s = d_all.iloc[rng.integers(0, len(d_all), len(d_all))]
     boot.append(peer.result(s)["gap"])
 lo, hi = np.percentile(boot, [2.5, 97.5])
-statement = (f"On all {len(d_all):,} reviewed applications at Ahliya's threshold of 0.5, the false negative rate is "
+statement = (f"On all {len(d_all):,} reviewed applications at the model's threshold of 0.5, the false negative rate is "
              f"{corrected['fnr_women']:.3f} for women and {corrected['fnr_men']:.3f} for men (gap {corrected['gap']:+.3f}, "
-             f"95% bootstrap interval {lo:+.3f} to {hi:+.3f}, seed {U.SEED}). The claim that Ahliya misses men more often "
+             f"95% bootstrap interval {lo:+.3f} to {hi:+.3f}, seed {U.SEED}). The claim that the model misses men more often "
              "does not hold; the gap the audit found is between nationality and gender combined, not gender alone.")
 print(statement)
 U.check(lo < 0 < hi, "the corrected interval includes zero: no gender gap at the margin")

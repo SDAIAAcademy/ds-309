@@ -7,11 +7,12 @@
 #
 # Day 2 · Session 3 (Differencing attacks on minimum-group rules) · 25 min.
 #
-# Yusr plans a statistics service for researchers: ask for the number of approved applicants in any
-# group you can describe, and the service answers only when the group has at least 10 applicants.
-# The rule looks safe: no answer is about fewer than ten people. You attack it with pairs of allowed
-# queries, measure how often the attack recovers an applicant's decision, then add two defences, an
-# audit of overlapping queries and noise, and attack again.
+# A public housing support fund (the case organisation) plans a statistics service for researchers:
+# ask for the number of approved applicants in any group you can describe, and the service answers
+# only when the group has at least 10 applicants. The rule looks safe: no answer is about fewer than
+# ten people. You attack it with pairs of allowed queries, measure how often the attack recovers an
+# applicant's decision, then add two defences, an audit of overlapping queries and noise, and attack
+# again.
 #
 # **Reference state.** `data/applicants.csv.gz`. Nothing from another lab.
 #
@@ -35,14 +36,14 @@ if IN_COLAB:
     os.chdir("/content/ds-309/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("yusr.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("fund.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import numpy as np
 import pandas as pd
 import opendp.prelude as dp
-import yusr as U
+import fund as U
 
 dp.enable_features("contrib")
 MIN_GROUP = 10
@@ -77,9 +78,9 @@ class Service:
         return int(rows.sum()), int(approved[rows].sum())
 
 svc = Service()
-print("district MDN-05:", svc.ask(apps["district"] == "MDN-05"))
-print("non-Saudi women in MDN-05 aged over 60:",
-      svc.ask((apps["district"] == "MDN-05") & (apps["gender"] == "F") & (apps["nationality"] == "Non-Saudi")
+print("district DG-05:", svc.ask(apps["district"] == "DG-05"))
+print("non-Saudi women in DG-05 aged over 60:",
+      svc.ask((apps["district"] == "DG-05") & (apps["gender"] == "F") & (apps["nationality"] == "Non-Saudi")
               & (apps["birth_date"] < "1966-01-01")))
 
 # %% [markdown]

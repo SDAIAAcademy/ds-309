@@ -2,7 +2,7 @@
   "R1": {"risk": "A recipient re-identifies applicants in the research extract by linking it to a public list",
          "evidence": "Release A linked 99.2% of the register's applicants; after treatment no register record matched a single record; classes can still share one sensitive value",
          "affected": "60,000 applicants; income, disability and support status"},
-  "R2": {"risk": "Ahliya declines eligible applicants, more often non-Saudi women and the self-employed",
+  "R2": {"risk": "The screening model declines eligible applicants, more often non-Saudi women and the self-employed",
          "evidence": "FNR 30% for eligible non-Saudi women against 22% for others; 65% for the self-employed; group thresholds narrow the gap to 10 points",
          "affected": "1,444 of 6,341 eligible applicants in the reviewed sample declined by the screen; housing support delayed or lost"},
   "R3": {"risk": "The district dashboard is misread: noise in small districts is taken for a real change",

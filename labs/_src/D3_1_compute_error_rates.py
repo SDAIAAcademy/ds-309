@@ -7,13 +7,14 @@
 #
 # Day 3 · Session 1 (Fairness metrics by group and intersection) · 25 min.
 #
-# Internal audit asks whether Ahliya treats some groups worse. You have 12,000 applications that
-# Ahliya scored and that a full review then settled. AE-201 read a model's errors by slice; here every
+# Internal audit at a public housing support fund (the case organisation) asks whether its eligibility
+# screening model treats some groups worse. You have 12,000 applications that the screening model
+# scored and that a full review then settled. AE-201 read a model's errors by slice; here every
 # slice gets the four metrics behind the fairness criteria (selection rate, false negative rate, false
 # positive rate and precision), each with a 95% interval. You slice one intersection, mark the cells
 # too small to read, and report each criterion's gap with its own interval.
 #
-# **Reference state.** `data/ahliya_scored_test.csv`. Nothing from another lab.
+# **Reference state.** `data/screening_scored_test.csv`. Nothing from another lab.
 #
 # **Tasks**
 # - [ ] 1 · Confusion counts by group (5')
@@ -35,20 +36,20 @@ if IN_COLAB:
     os.chdir("/content/ds-309/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("yusr.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("fund.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import numpy as np
 import pandas as pd
-import yusr as U
+import fund as U
 
-test = U.load("ahliya_scored_test.csv")
+test = U.load("screening_scored_test.csv")
 THRESHOLD = 0.5
 test["pred"] = (test["score"] >= THRESHOLD).astype(int)
 test["y"] = test["reviewed_eligible"]
 MIN_POS = 30
-print(len(test), "reviewed applications ·", int(test["y"].sum()), "eligible ·", int(test["pred"].sum()), "passed by Ahliya")
+print(len(test), "reviewed applications ·", int(test["y"].sum()), "eligible ·", int(test["pred"].sum()), "passed by the model")
 
 # %% [markdown]
 # ## 1 · Confusion counts by group (5')
@@ -57,8 +58,8 @@ print(len(test), "reviewed applications ·", int(test["y"].sum()), "eligible ·"
 #
 # | | eligible (review) | not eligible |
 # |---|---|---|
-# | **passed by Ahliya** | true positive | false positive: support to someone not eligible |
-# | **declined by Ahliya** | **false negative: an eligible applicant denied** | true negative |
+# | **passed by the model** | true positive | false positive: support to someone not eligible |
+# | **declined by the model** | **false negative: an eligible applicant denied** | true negative |
 #
 # ✏️ **Exercise** · Write `confusion(df, group)`: one row per value of `group` with `n`, `tp`, `fp`, `fn`, `tn`.
 

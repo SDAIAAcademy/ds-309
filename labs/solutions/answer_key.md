@@ -2,10 +2,10 @@
 
 The planted problems of the synthetic data, which lab finds each one, and the numbers each lab's
 solution prints in full mode. A build for trainees leaves this folder out. All numbers come from
-the reference runs with seed 309 and the versions pinned in `uv.lock`; quick mode (`YUSR_QUICK=1`)
+the reference runs with seed 309 and the versions pinned in `uv.lock`; quick mode (`DS309_QUICK=1`)
 gives nearby values for Labs 2.2 and 2.3.
 
-## Planted problems: Yusr Housing Support Fund
+## Planted problems: the housing support fund
 
 | Problem in the data | Where | Found in |
 |---|---|---|
@@ -16,12 +16,12 @@ gives nearby values for Labs 2.2 and 2.3.
 | District counts with very small cells, and target applicants unique on district, gender and birth date | `applicants.csv.gz` | Labs 2.2, 2.3 |
 | Draft outputs seeded with identifiers, some written without separators, and decoys of the same shape | `draft_outputs.csv` | Lab 2.4 |
 | Self-employed income recorded at 1.5 to 2 times its verified value | `income_audit.csv` (600 rows) | Lab 4.2 (65% of eligible self-employed below the threshold); no lab reads the audit file since 2027.3 |
-| Officers applied a family-home rule until July 2024 (7,773 rows decided under it) | `ahliya_train.csv.gz` | no lab since 2027.3 (DS-207 teaches bias types) |
-| The Qassim office declined eligible women at a higher rate (169 flipped decisions) | `ahliya_train.csv.gz`, `ahliya_scored_test.csv` | Lab 3.1 |
-| Income missing more often for women, most often for non-Saudi women; Ahliya learnt that missing income means decline | all Ahliya files | Labs 3.1, 3.4, 4.2, 4.4 |
-| From February 2026 a new upload form loses the income of 45% of non-Saudi women applicants | `ahliya_monthly_log.csv.gz` | Lab 3.3 |
-| Validation on officers' decisions in two regions only (reported accuracy 0.881) | `ahliya_validation_report.json` | Lab 4.2 |
-| Applications scored below 0.2 are declined without review and never get a label | `ahliya_deployment_log.csv` | Lab 4.2 (out-of-scope use) |
+| Officers applied a family-home rule until July 2024 (7,773 rows decided under it) | `screening_train.csv.gz` | no lab since 2027.3 (DS-207 teaches bias types) |
+| The Region R11 office declined eligible women at a higher rate (169 flipped decisions) | `screening_train.csv.gz`, `screening_scored_test.csv` | Lab 3.1 |
+| Income missing more often for women, most often for non-Saudi women; the screening model learnt that missing income means decline | all `screening_*` files | Labs 3.1, 3.4, 4.2, 4.4 |
+| From February 2026 a new upload form loses the income of 45% of non-Saudi women applicants | `screening_monthly_log.csv.gz` | Lab 3.3 |
+| Validation on officers' decisions in two regions only (reported accuracy 0.881) | `screening_validation_report.json` | Lab 4.2 |
+| Applications scored below 0.2 are declined without review and never get a label | `screening_deployment_log.csv` | Lab 4.2 (out-of-scope use) |
 | A peer's result rests on an undocumented filter and threshold | `peer/` | Lab 4.4 |
 
 ## Expected results
@@ -46,10 +46,10 @@ gives nearby values for Labs 2.2 and 2.3.
 **Day 2**
 
 - 2.1: five-year birth bands and region; 293 records suppressed; k = 5; largest change in a key
-  statistic -1.01% (mean income, Northern Borders); 0 links after treatment.
+  statistic -1.01% (mean income, Region R10); 0 links after treatment.
 - 2.2: mean absolute error 9.98 / 1.92 / 0.85 at epsilon 0.1 / 0.5 / 1; relative error in the ten
   smallest districts 16% / 3.1% / 1.5%; recommended 0.5.
-- 2.3: the service answers MDN-05 with 247 applicants, 109 approved. First target MKH-06, a man
+- 2.3: the service answers DG-05 with 247 applicants, 109 approved. First target DH-06, a man
   born 1966-07-10, declined (1,344 and 612 with him, 1,343 and 612 without). Plain rule: 20 of 20
   decisions recovered. Overlap audit: 20 refused, 0 recovered; it refuses 12 of 177 honest queries.
   Noise at epsilon 0.5 per answer: the attacker is right 56.4% of 4,000 guesses. Stretch: the tracker
@@ -63,7 +63,7 @@ gives nearby values for Labs 2.2 and 2.3.
 **Day 3**
 
 - 3.1: selection rate women 0.500, men 0.409; FNR women 0.227, men 0.228; FPR 0.096 and 0.056;
-  precision 0.923 and 0.930; non-Saudi FNR 0.286; Qassim 0.316; non-Saudi women 0.298 (0.249 to
+  precision 0.923 and 0.930; non-Saudi FNR 0.286; Region R11 0.316; non-Saudi women 0.298 (0.249 to
   0.353); 23 of 52 region by gender by nationality cells below 30 eligible. Gaps: selection women
   minus men +9.1 points (+7.2 to +11.0); FNR non-Saudi women minus the rest +7.4 (+2.4 to +13.0;
   295 and 6,046 eligible); precision women minus men -0.7 (-2.2 to +0.7).
@@ -91,16 +91,16 @@ gives nearby values for Labs 2.2 and 2.3.
   0.45 kept +0.006, 0.5 dropped -0.037, 0.5 kept -0.002. The filter drops 633 rows, 65% of them
   women. Corrected: 0.227 against 0.228, gap -0.002, interval -0.020 to +0.018 (seed 309).
 
-## Capstone: Sabeel Scholarship Fund
+## Capstone: the scholarship fund
 
-Generated by `capstone/make_sabeel.py`, seed 3090. Planted for participants to find:
+Generated by `capstone/make_scholarship.py`, seed 3090. Planted for participants to find:
 
 | Problem | What a good pack shows |
 |---|---|
-| Birth date, gender and school code identify almost every applicant (98% unique), and 2,500 award holders are printed in a public list | a linkage test against `sabeel_public_honours.csv`, then generalisation (birth year or band, region or city instead of school) |
+| Birth date, gender and school code identify almost every applicant (98% unique), and 2,500 award holders are printed in a public list | a linkage test against `scholarship_public_honours.csv`, then generalisation (birth year or band, region or city instead of school) |
 | Private-school grades run about 4 points higher for the same merit (measurement bias) | FNR by school type: about 4% for private against 16% for public schools |
-| Aptitude scores are missing far more often in five remote regions, and Tarjih fills them with 0 | FNR about 24% in remote regions against 12% elsewhere; the cause in `tarjih_validation.json`'s note |
-| Officers in the Eastern region declined some women applying for engineering (labelling bias in the training labels) | found only by slicing region by gender by field; the cells are small, so intervals matter |
+| Aptitude scores are missing far more often in five remote regions, and the award model fills them with 0 | FNR about 24% in remote regions against 12% elsewhere; the cause in `award_model_validation.json`'s note |
+| Officers in Region R04 declined some women applying for engineering (labelling bias in the training labels) | found only by slicing region by gender by field; the cells are small, so intervals matter |
 | The vendor's accuracy (0.861) is measured against officers' decisions | accuracy against the reviewed outcome is about 0.837 |
 
 Gender alone shows no gap (FNR about 13.9% for women and 13.1% for men): a pack that stops at gender

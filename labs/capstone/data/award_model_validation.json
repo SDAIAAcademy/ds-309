@@ -1,5 +1,5 @@
 {
-  "model": "Tarjih 2.0",
+  "model": "Award model 2.0",
   "threshold": 0.5,
   "trained_on": "officer decisions, 2024 to 2026",
   "accuracy_vs_officers": 0.861,

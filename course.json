@@ -10,7 +10,7 @@
     "ar": "علم البيانات المسؤول: الخصوصية والإنصاف والتوثيق"
   },
   "tagline": "Find the personal data, including the fund's own formats, measure and reduce re-identification risk, release counts that resist differencing, mask test data and filter outputs, audit a screening model with fairness metrics, keep the audit running after release, and document a release so that someone else can rerun it",
-  "description": "Participants take the synthetic applicant data and eligibility-screening model of Yusr Housing Support Fund, a fictional public fund, through the checks a release needs: they detect personal data in fields and free text, including the fund's own identifier formats, choose release controls by guarantee and cost, measure re-identification risk and de-identify the table, publish differentially private counts, attack a minimum-group rule by differencing and defend it, mask a test copy that keeps formats and joins, and measure an output filter. They audit the model with fairness metrics by group and intersection, choose a criterion by the harm of each error, weigh two mitigations, set the scheduled output reviews and user training that keep the audit running, and write the datasheet, the intended-use and per-group performance statement, evidence-based risk scores and a rerun of a fairness claim. Synthetic data and multi-release privacy budgets are DS-405; calibration and explanation are DS-305.",
+  "description": "Participants take the synthetic applicant data and eligibility-screening model of a fictional public housing support fund through the checks a release needs: they detect personal data in fields and free text, including the fund's own identifier formats, choose release controls by guarantee and cost, measure re-identification risk and de-identify the table, publish differentially private counts, attack a minimum-group rule by differencing and defend it, mask a test copy that keeps formats and joins, and measure an output filter. They audit the model with fairness metrics by group and intersection, choose a criterion by the harm of each error, weigh two mitigations, set the scheduled output reviews and user training that keep the audit running, and write the datasheet, the intended-use and per-group performance statement, evidence-based risk scores and a rerun of a fairness claim. Synthetic data and multi-release privacy budgets are DS-405; calibration and explanation are DS-305.",
   "track": "data-science",
   "level": 300,
   "badge": {
@@ -68,8 +68,8 @@
     }
   ],
   "case_study": {
-    "name": "Yusr Housing Support Fund",
-    "summary": "Yusr Housing Support Fund is a fictional public fund that screens applications for housing support with an eligibility screening model, Ahliya. A researcher asks for an extract, the fund wants to publish district counts and run a statistics service, developers want a test copy of the applicant table, and internal audit wants the model audited and monitored: participants take 60,000 synthetic applicant records, a linkable public register, 12,000 scored and reviewed applications and a year of deployment records through every check a release needs. All data is synthetic, generated with a fixed seed, and planted with the problems the labs find."
+    "name": "A public housing support fund",
+    "summary": "A fictional public housing support fund (the case organisation) screens applications for housing support with an eligibility screening model. A researcher asks for an extract, the fund wants to publish district counts and run a statistics service, developers want a test copy of the applicant table, and internal audit wants the model audited and monitored: participants take 60,000 synthetic applicant records, a linkable public register, 12,000 scored and reviewed applications and a year of deployment records through every check a release needs. All data is synthetic, generated with a fixed seed, and planted with the problems the labs find."
   },
   "format": "intensive",
   "format_note": "Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task",
@@ -536,7 +536,7 @@
           "lab": {
             "id": "3.3",
             "title": "A year of output reviews",
-            "summary": "Run a year of monthly output reviews on Ahliya's deployment records, find the month a trigger fires, read the audit sample and write the training note.",
+            "summary": "Run a year of monthly output reviews on the screening model's deployment records, find the month a trigger fires, read the audit sample and write the training note.",
             "minutes": 25,
             "href": "D3_3_output_reviews.ipynb",
             "steps": [
@@ -665,9 +665,9 @@
           ],
           "lab": {
             "id": "4.2",
-            "title": "Ahliya's intended use and per-group results",
+            "title": "The screening model's intended use and per-group results",
             "minutes": 25,
-            "summary": "Write the intended-use and per-group performance sections of Ahliya's card, with the fairness criterion and its cost.",
+            "summary": "Write the intended-use and per-group performance sections of the screening model's card, with the fairness criterion and its cost.",
             "href": "D4_2_write_model_card.ipynb",
             "steps": [
               {
@@ -787,12 +787,12 @@
       "kind": "capstone",
       "title": "Capstone: the release pack",
       "deck": "slides/capstone.html",
-      "subtitle": "Ten-minute reviews of the Sabeel Scholarship Fund release pack, with one disparity recomputed live"
+      "subtitle": "Ten-minute reviews of the scholarship fund's release pack, with one disparity recomputed live"
     }
   ],
   "capstone": {
     "summary": "A release pack for a second synthetic case (a scholarship allocation model): treated extract, public counts with a differencing check, fairness audit with a review schedule, datasheet, intended-use and per-group performance statement and evidence-based risk scores, in a public repository whose README reports measured risk, utility and disparities, defended in a ten-minute review",
-    "submission": "A link to a public GitHub repository holding the release pack for the Sabeel Scholarship Fund case: the treated extract with its release log, the public counts with their differencing check, the fairness audit with disaggregated metrics, intervals and a review schedule, the datasheet, the intended-use and per-group performance statement and the risk scores argued from evidence, with a README that reports the measured risk, utility and disparities and how to rerun them. The commit history is part of the evidence. Then a ten-minute review in which the assessor picks a slice and the participant recomputes one disparity live.",
+    "submission": "A link to a public GitHub repository holding the release pack for the capstone's scholarship fund case: the treated extract with its release log, the public counts with their differencing check, the fairness audit with disaggregated metrics, intervals and a review schedule, the datasheet, the intended-use and per-group performance statement and the risk scores argued from evidence, with a README that reports the measured risk, utility and disparities and how to rerun them. The commit history is part of the evidence. Then a ten-minute review in which the assessor picks a slice and the participant recomputes one disparity live.",
     "talk_minutes": 10,
     "rubric": [
       {

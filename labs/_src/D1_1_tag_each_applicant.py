@@ -7,11 +7,12 @@
 #
 # Day 1 · Session 1 (Finding personal data, including the fund's own formats) · 25 min.
 #
-# Yusr Housing Support Fund holds 60,000 applications in one table. Before anything leaves the
-# fund you need to know where the personal data is: in which fields, and in which free text. Generic
-# patterns find mobiles and national identifiers; nothing off the shelf knows the fund's own applicant
-# numbers and case references. You tag every field, find the generic identifiers in the case notes,
-# then write detection rules for the fund's own formats and measure them on notes an officer labelled.
+# A public housing support fund (the case organisation) holds 60,000 applications in one table. Before
+# anything leaves the fund you need to know where the personal data is: in which fields, and in which
+# free text. Generic patterns find mobiles and national identifiers; nothing off the shelf knows the
+# fund's own applicant numbers and case references. You tag every field, find the generic identifiers
+# in the case notes, then write detection rules for the fund's own formats and measure them on notes
+# an officer labelled.
 # **AI off**: this lab is done without an assistant, as the supervised check will be.
 #
 # **Reference state.** `data/applicants.csv.gz` and `data/case_notes_labelled.csv`. Nothing from another lab.
@@ -36,13 +37,13 @@ if IN_COLAB:
     os.chdir("/content/ds-309/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("yusr.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("fund.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import re
 import pandas as pd
-import yusr as U
+import fund as U
 
 # %% [markdown]
 # ## 1 · Load the table and list its fields (3')

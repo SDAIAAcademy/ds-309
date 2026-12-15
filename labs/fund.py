@@ -1,14 +1,14 @@
-"""Shared helpers for the DS-309 labs (Yusr Housing Support Fund, synthetic data).
+"""Shared helpers for the DS-309 labs (a public housing support fund, synthetic data).
 
-    import yusr as U
+    import fund as U
 
 U.DATA            the data folder (labs/data)
-U.QUICK           True when YUSR_QUICK=1: fewer repetitions and smaller samples
+U.QUICK           True when DS309_QUICK=1: fewer repetitions and smaller samples
 U.pick(a, b)      a normally, b in quick mode
 U.load(name)      a CSV (or .csv.gz) of labs/data as a pandas DataFrame
 U.json(name)      a JSON file of labs/data
 U.reference(n)    the reference result of an exercise, for the safety-net cells
-U.keep(n, value)  writes a reference result (only when YUSR_WRITE_REF=1, for the course team)
+U.keep(n, value)  writes a reference result (only when DS309_WRITE_REF=1, for the course team)
 U.check(ok, m)    prints a tick, or raises AssertionError with the message
 U.wilson(k, n)    the 95% Wilson interval of k / n, as (low, high)
 U.classes(df, q)  the size of each record's equivalence class on the quasi-identifiers q
@@ -32,8 +32,8 @@ except (AttributeError, ValueError):
 HERE = Path(__file__).resolve().parent
 DATA = HERE / "data"
 REF = DATA / "reference"
-QUICK = os.environ.get("YUSR_QUICK", "0") == "1"
-WRITE_REF = os.environ.get("YUSR_WRITE_REF", "0") == "1"
+QUICK = os.environ.get("DS309_QUICK", "0") == "1"
+WRITE_REF = os.environ.get("DS309_WRITE_REF", "0") == "1"
 SEED = 309
 Z95 = 1.959964
 
@@ -89,7 +89,7 @@ def reference(name: str):
 
 
 def keep(name: str, value) -> None:
-    """Write a reference result. Only the course team runs this, in full mode, with YUSR_WRITE_REF=1."""
+    """Write a reference result. Only the course team runs this, in full mode, with DS309_WRITE_REF=1."""
     if WRITE_REF and not QUICK:
         REF.mkdir(exist_ok=True)
         (REF / f"{name}.json").write_text(_json.dumps(_encode(value), indent=1, ensure_ascii=False) + "\n",
@@ -171,9 +171,9 @@ except ImportError:
     pass
 
 
-# Ahliya, the eligibility screening model (the same pipeline the generator trained)
-AHLIYA_NUM = ["log_income", "income_missing", "per_capita", "household_size", "age", "monthly_rent_sar"]
-AHLIYA_CAT = ["tenure", "employment", "region", "marital_status", "disability_in_household", "social_security"]
+# The eligibility screening model (the same pipeline the generator trained)
+SCREENING_NUM = ["log_income", "income_missing", "per_capita", "household_size", "age", "monthly_rent_sar"]
+SCREENING_CAT = ["tenure", "employment", "region", "marital_status", "disability_in_household", "social_security"]
 
 
 AGE_MID = {"21-30": 26, "31-40": 36, "41-50": 46, "51-60": 56, "61+": 66}
@@ -185,7 +185,7 @@ def age_band(birth_date):
     return pd.cut(age, [0, 30, 40, 50, 60, 120], labels=list(AGE_MID)).astype(str)
 
 
-def ahliya_frame(df, banded: bool = False):
+def screening_frame(df, banded: bool = False):
     """The model's features. With banded=True (or without birth_date) age is the middle of the age band."""
     import numpy as np
     x = df.copy()
@@ -202,16 +202,16 @@ def ahliya_frame(df, banded: bool = False):
         x["age"] = x["_age"]
     else:
         x["age"] = 2026 - __import__("pandas").to_datetime(x["birth_date"]).dt.year
-    return x[AHLIYA_NUM + AHLIYA_CAT]
+    return x[SCREENING_NUM + SCREENING_CAT]
 
 
-def ahliya_model():
+def screening_model():
     from sklearn.compose import ColumnTransformer
     from sklearn.linear_model import LogisticRegression
     from sklearn.pipeline import make_pipeline
     from sklearn.preprocessing import OneHotEncoder, StandardScaler
-    pre = ColumnTransformer([("num", StandardScaler(), AHLIYA_NUM),
-                             ("cat", OneHotEncoder(handle_unknown="ignore"), AHLIYA_CAT)])
+    pre = ColumnTransformer([("num", StandardScaler(), SCREENING_NUM),
+                             ("cat", OneHotEncoder(handle_unknown="ignore"), SCREENING_CAT)])
     return make_pipeline(pre, LogisticRegression(max_iter=2000, C=1.0))
 
 

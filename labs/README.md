@@ -1,6 +1,6 @@
 # Responsible Data Science: Privacy, Fairness and Documentation: labs
 
-Sixteen notebooks, one per session, on the synthetic data of Yusr Housing Support Fund, and a
+Sixteen notebooks, one per session, on the synthetic data of a public housing support fund (the case organisation), and a
 capstone on a second synthetic case. Every lab runs on a laptop CPU or in Google Colab. No lab
 calls a model API or downloads a model.
 
@@ -48,7 +48,7 @@ reads one data file and prints what is missing.
   `data/reference/` and says so, so that the rest of the notebook still runs.
 - **Checks** print ✅ when a result meets the lab's rule, and stop with "not yet" when it does not.
 - **Outputs** go to `artifacts/<lab>/`, which you may keep for the capstone.
-- **Quick mode:** set `YUSR_QUICK=1` to run Labs 2.2 and 2.3 with fewer repetitions, for a first pass on a slow
+- **Quick mode:** set `DS309_QUICK=1` to run Labs 2.2 and 2.3 with fewer repetitions, for a first pass on a slow
   machine.
 - The reference versions are in `solutions/`.
 
@@ -67,14 +67,14 @@ uv run python prepare_data.py
 | `case_notes_labelled.csv`: 1,500 case notes labelled for the fund's own identifier formats | Lab 1.1 |
 | `release_a_research_extract.csv.gz`, `public_register.csv` | Day 1, linkage |
 | `payments.csv`, `draft_outputs.csv`: the payments table the test system joins, and 300 seeded draft outputs | Lab 2.4 |
-| `ahliya_train.csv.gz`, `ahliya_scored_test.csv`, `ahliya_validation_report.json` | Days 3 and 4 |
-| `ahliya_monthly_log.csv.gz`: a year of Ahliya in service, 2,500 applications a month, with an audit sample | Lab 3.3 |
+| `screening_train.csv.gz`, `screening_scored_test.csv`, `screening_validation_report.json` | Days 3 and 4 |
+| `screening_monthly_log.csv.gz`: a year of the screening model in service, 2,500 applications a month, with an audit sample | Lab 3.3 |
 | `release_log.json`, `risks.json`, `peer/` | Day 4 |
-| `ahliya_deployment_log.csv`, `income_audit.csv` | no lab since version 2027.3; still written so that the other files stay the same |
+| `screening_deployment_log.csv`, `income_audit.csv` | no lab since version 2027.3; still written so that the other files stay the same |
 
 ## Capstone
 
-The brief and the data of the second case, Sabeel Scholarship Fund, are in
+The brief and the data of the second case, a scholarship fund, are in
 [`capstone/`](capstone/README.md).
 
 ## For maintainers
@@ -82,4 +82,4 @@ The brief and the data of the second case, Sabeel Scholarship Fund, are in
 The notebooks are generated from the percent-format sources in `_src/` by `_tools/py2nb.py`
 (`uv run python _tools/py2nb.py` from `labs/`), which also writes the solutions to `solutions/`.
 Edit the sources, not the notebooks. The reference results in `data/reference/` are written by
-running a source with `YUSR_WRITE_REF=1`.
+running a source with `DS309_WRITE_REF=1`.

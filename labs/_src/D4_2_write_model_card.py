@@ -3,16 +3,17 @@
 # dependencies = ["pandas>=2.2"]
 # ///
 # %% [markdown]
-# # Lab 4.2 · Ahliya's intended use and per-group results
+# # Lab 4.2 · The screening model's intended use and per-group results
 #
 # Day 4 · Session 2 (Intended use and per-group performance) · 25 min.
 #
-# AE-201 wrote a model card. Ahliya's card is missing the two sections an audit leans on: the intended
-# use, stated as a decision, a population and a threshold, and the performance by group and
-# intersection, with counts and intervals, against the reviewed outcome. You write both, with the
-# fairness criterion and its cost and the limits a user must know, and a check tests the card.
+# AE-201 wrote a model card. The card of the fund's eligibility screening model is missing the two
+# sections an audit leans on: the intended use, stated as a decision, a population and a threshold,
+# and the performance by group and intersection, with counts and intervals, against the reviewed
+# outcome. You write both, with the fairness criterion and its cost and the limits a user must know,
+# and a check tests the card.
 #
-# **Reference state.** `data/ahliya_scored_test.csv`, `data/ahliya_validation_report.json` and
+# **Reference state.** `data/screening_scored_test.csv`, `data/screening_validation_report.json` and
 # the Day 3 reference results in `data/reference/`. Nothing from another lab.
 #
 # **Tasks**
@@ -35,17 +36,17 @@ if IN_COLAB:
     os.chdir("/content/ds-309/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("yusr.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("fund.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import pandas as pd
-import yusr as U
+import fund as U
 
-test = U.load("ahliya_scored_test.csv")
+test = U.load("screening_scored_test.csv")
 test["pred"] = (test["score"] >= 0.5).astype(int)
 test["gender_x_nationality"] = test["gender"] + ", " + test["nationality"]
-validation = U.json("ahliya_validation_report.json")
+validation = U.json("screening_validation_report.json")
 mitigation = U.saved("lab34_comparison")
 MIN_POS = 30
 
@@ -56,7 +57,7 @@ MIN_POS = 30
 
 # %%
 card = {
-    "Model details": (f"Ahliya {validation['version']}, a logistic regression on 12 application features, owned by the "
+    "Model details": (f"Eligibility screening model {validation['version']}, a logistic regression on 12 application features, owned by the "
                       "eligibility and support directorate; built by the modelling lead. Threshold 0.5."),
     "Intended use": ("Decision supported: the order in which officers review applications to the housing support "
                      "programme; every decision is an officer's. Population: applicants to this programme in all "
@@ -128,7 +129,7 @@ def limits() -> dict:
         "Out-of-scope uses": ["declining an application without an officer's review",
                               "scoring applications for any other support programme",
                               "ranking applicants against each other for a fixed budget"],
-        "Caveats": ("Trained on officers' historical decisions, not reviewed outcomes. When income is missing, Ahliya "
+        "Caveats": ("Trained on officers' historical decisions, not reviewed outcomes. When income is missing, the model "
                     "scores 61% of eligible applicants below the threshold, against 21% when it is recorded; income is "
                     "missing most often for non-Saudi women. Self-employed income is recorded above its verified value, "
                     "and 65% of eligible self-employed applicants score below the threshold. The original validation used "
@@ -168,7 +169,7 @@ def check_card(card: dict, results: pd.DataFrame) -> list:
 problems = check_card(card, results)
 print(problems or "the card passes")
 U.check(not problems, "the model card is complete")
-text = "# Model card: Ahliya\n\n" + "\n\n".join(f"## {k}\n\n{v}" for k, v in card.items()) + "\n"
+text = "# Model card: eligibility screening model\n\n" + "\n\n".join(f"## {k}\n\n{v}" for k, v in card.items()) + "\n"
 (U.out("lab42") / "MODEL_CARD.md").write_text(text, encoding="utf-8")
 print(text[:1200])
 

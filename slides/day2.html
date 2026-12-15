@@ -30,8 +30,8 @@
   <table class="t small">
     <tr><th>Level</th><th>birth</th><th>place</th></tr>
     <tr><td>0</td><td>birth date 1989-10-20</td><td>postcode 10900</td></tr>
-    <tr><td>1</td><td>birth year 1989</td><td>district RYD-07</td></tr>
-    <tr class="hl"><td>2</td><td>five-year band 1985-1989</td><td>region Riyadh</td></tr>
+    <tr><td>1</td><td>birth year 1989</td><td>district DL-07</td></tr>
+    <tr class="hl"><td>2</td><td>five-year band 1985-1989</td><td>region R12</td></tr>
     <tr><td>3</td><td>ten-year band 1980-1989</td><td></td></tr>
   </table>
   <p class="small mt-s">Every level up merges classes. The anonymisation guideline names this technique: specific values replaced by more general ones, such as ages in bands.</p>
@@ -77,8 +77,8 @@
     <tr><th>Statistic</th><th class="num">Before</th><th class="num">After</th><th class="num">Change</th></tr>
     <tr><td>Approval rate, women</td><td class="num">0.5056</td><td class="num">0.5054</td><td class="num">-0.04%</td></tr>
     <tr><td>Approval rate, men</td><td class="num">0.4266</td><td class="num">0.4265</td><td class="num">-0.02%</td></tr>
-    <tr class="hl"><td>Mean income, Northern Borders</td><td class="num">8,211</td><td class="num">8,128</td><td class="num">-1.01%</td></tr>
-    <tr><td>Mean income, Riyadh</td><td class="num">8,313</td><td class="num">8,313</td><td class="num">0.00%</td></tr>
+    <tr class="hl"><td>Mean income, Region R10</td><td class="num">8,211</td><td class="num">8,128</td><td class="num">-1.01%</td></tr>
+    <tr><td>Mean income, Region R12</td><td class="num">8,313</td><td class="num">8,313</td><td class="num">0.00%</td></tr>
     <tr><td>Mean household size, non-Saudi</td><td class="num">4.526</td><td class="num">4.517</td><td class="num">-0.20%</td></tr>
   </table>
   <aside class="notes"><p>From Lab 2.1, task 4. The smallest region moved most, as the previous slide predicted. Whether 1% is acceptable is the researcher's call for her question, which is why the statistics are chosen from her question before treatment, not after.</p></aside>
@@ -126,7 +126,7 @@
 </section>
 
 <section class="slide lab" id="lab-2-1" data-auto="lab" data-lab="2.1">
-  <aside class="notes"><p>Expected: lattice as on the slide; chosen node five-year band and region; 59,707 kept, 293 suppressed, k = 5; largest change Northern Borders income, -1.01%; zero links after treatment. Typical error: generalising the register differently from the release, which makes the rerun meaningless. The reference generaliser is U.generalise if someone is stuck.</p></aside>
+  <aside class="notes"><p>Expected: lattice as on the slide; chosen node five-year band and region; 59,707 kept, 293 suppressed, k = 5; largest change Region R10 income, -1.01%; zero links after treatment. Typical error: generalising the register differently from the release, which makes the rerun meaningless. The reference generaliser is U.generalise if someone is stuck.</p></aside>
 </section>
 
 <!-- ======================= SESSION 2 ======================= -->
@@ -244,9 +244,9 @@ meas.map(d_in=1)                 # the epsilon spent when one person changes</co
 <section class="slide" id="query-service" data-lo="LO3" data-label="The service">
   <div class="kicker">A statistics service with a minimum-group rule</div>
   <h2>Ask about any group of ten or more, and the service answers</h2>
-  <pre class="code s" data-file="the fund's statistics service"><code class="language-python">ask(district == "MDN-05")
+  <pre class="code s" data-file="the fund's statistics service"><code class="language-python">ask(district == "DG-05")
 # 247 applicants, 109 approved
-ask(district == "MDN-05", women, non-Saudi, born before 1966)
+ask(district == "DG-05", women, non-Saudi, born before 1966)
 # refused: fewer than 10 applicants</code></pre>
   <div class="callout warn mt"><b>The rule checks each answer alone.</b> No answer is about fewer than ten people. That is all it guarantees.</div>
   <aside class="notes"><p>This is the service of Lab 2.3: researchers describe any group and get the number of applicants and of approved applicants in it. Many official query tools work this way, with a minimum group of 5, 10 or 20. Ask the room whether they would sign off this rule. Most will; the next three slides take it apart.</p></aside>
@@ -267,8 +267,8 @@ ask(district == "MDN-05", women, non-Saudi, born before 1966)
   <h2>Two allowed answers that differ by one person reveal that person</h2>
   <table class="t small">
     <tr><th>Query</th><th class="num">Applicants</th><th class="num">Approved</th></tr>
-    <tr><td>District MKH-06</td><td class="num">1,344</td><td class="num">612</td></tr>
-    <tr><td>District MKH-06, without men born on 10 July 1966</td><td class="num">1,343</td><td class="num">612</td></tr>
+    <tr><td>District DH-06</td><td class="num">1,344</td><td class="num">612</td></tr>
+    <tr><td>District DH-06, without men born on 10 July 1966</td><td class="num">1,343</td><td class="num">612</td></tr>
     <tr class="hl"><td>Difference: the neighbour</td><td class="num">1</td><td class="num">0: declined</td></tr>
   </table>
   <ul class="bullets mt-s">
@@ -282,16 +282,16 @@ ask(district == "MDN-05", women, non-Saudi, born before 1966)
   <div class="kicker">Two dashboard refreshes, one week apart</div>
   <h2>Two exact counts can each pass the small-cell rule and still differ by one family</h2>
   <table class="t small">
-    <tr><th>District MDN-05</th><th class="num">Refresh of 21 June</th><th class="num">Refresh of 29 June</th><th class="num">Difference</th></tr>
+    <tr><th>District DG-05</th><th class="num">Refresh of 21 June</th><th class="num">Refresh of 29 June</th><th class="num">Difference</th></tr>
     <tr><td>Applications</td><td class="num">246</td><td class="num">247</td><td class="num">1</td></tr>
     <tr class="hl"><td>Approved</td><td class="num">108</td><td class="num">109</td><td class="num">1</td></tr>
   </table>
   <ul class="bullets mt-s">
     <li>The smallest approved cell in either refresh is 36: "suppress below 5" removes nothing</li>
-    <li>A neighbour knows one family in MDN-05 applied that week. The pair tells her it was <b>approved</b></li>
+    <li>A neighbour knows one family in DG-05 applied that week. The pair tells her it was <b>approved</b></li>
     <li>The risk is in the difference, which nobody published and nobody checked</li>
   </ul>
-  <aside class="notes"><p>Computed by labs/_tools/differencing_numbers.py from applicants.csv.gz. Ask the room which cell they would suppress: no single cell is small, so a cell-by-cell rule cannot help. In NBR-01 the same week shows one more application and no more approvals, which discloses a decline. Overlapping cuts do the same as overlapping dates: approved applicants per district minus those aged 60 or under is a table of older applicants that nobody approved for release.</p></aside>
+  <aside class="notes"><p>Computed by labs/_tools/differencing_numbers.py from applicants.csv.gz. Ask the room which cell they would suppress: no single cell is small, so a cell-by-cell rule cannot help. In DI-01 the same week shows one more application and no more approvals, which discloses a decline. Overlapping cuts do the same as overlapping dates: approved applicants per district minus those aged 60 or under is a table of older applicants that nobody approved for release.</p></aside>
 </section>
 
 <section class="slide" id="tracker" data-lo="LO3" data-label="Tracker">
@@ -494,10 +494,10 @@ ask(district == "MDN-05", women, non-Saudi, born before 1966)
   <div class="kicker">Tomorrow · Day 3</div>
   <h2>Audit for fairness</h2>
   <ul class="bullets">
-    <li>Fairness metrics for Ahliya by gender, region and nationality, with intervals, and one intersection</li>
+    <li>Fairness metrics for the screening model by gender, region and nationality, with intervals, and one intersection</li>
     <li>Two fairness criteria that cannot both hold, and how to choose</li>
     <li>Two mitigations and their cost, then a year of output reviews after release</li>
     <li>Before tomorrow: recall how a Wilson interval for a proportion is computed (AE-201)</li>
   </ul>
-  <aside class="notes"><p>Day 3 uses a different reference state: 12,000 applications scored by Ahliya and reviewed in full. Nothing from today is needed.</p></aside>
+  <aside class="notes"><p>Day 3 uses a different reference state: 12,000 applications scored by the screening model and reviewed in full. Nothing from today is needed.</p></aside>
 </section>

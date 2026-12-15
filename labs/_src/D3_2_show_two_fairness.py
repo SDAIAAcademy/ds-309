@@ -13,7 +13,7 @@
 # the reviewed data, so the criteria cannot all hold at once. You measure the three gaps, force
 # one criterion, watch the others move, and choose the criterion that fits the decision.
 #
-# **Reference state.** `data/ahliya_scored_test.csv`. Nothing from another lab.
+# **Reference state.** `data/screening_scored_test.csv`. Nothing from another lab.
 #
 # **Tasks**
 # - [ ] 1 · Base rates and the three gaps at one threshold (6')
@@ -34,15 +34,15 @@ if IN_COLAB:
     os.chdir("/content/ds-309/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("yusr.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("fund.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import numpy as np
 import pandas as pd
-import yusr as U
+import fund as U
 
-test = U.load("ahliya_scored_test.csv")
+test = U.load("screening_scored_test.csv")
 test["y"] = test["reviewed_eligible"]
 print((test.groupby("gender")["y"].mean()).round(3).rename("base rate (eligible share)"))
 
@@ -112,8 +112,8 @@ U.check(abs(dp_result["gaps"]["selection"]) < 0.01, "selection rates are now equ
 U.check(dp_result["gaps"]["fnr"] > 0.05, "and eligible women are now missed more often than eligible men")
 
 # %% [markdown]
-# **Look at** the FNR gap. To pass women at men's rate, Ahliya must decline eligible women it
-# would have passed: their need is higher, so equal selection means unequal misses.
+# **Look at** the FNR gap. To pass women at men's rate, the screening model must decline eligible
+# women it would have passed: their need is higher, so equal selection means unequal misses.
 
 # %% [markdown]
 # ## 3 · Equalise false negative rates instead (6')
@@ -139,8 +139,8 @@ print("gaps:", eo_result["gaps"])
 # ## 4 · Choose and justify (5')
 #
 # The AI Ethics Principles ask that the fairness metric be chosen from the effect of the decision
-# and the harm of correct and incorrect predictions. Write which criterion Ahliya should be held
-# to, why, and what it costs.
+# and the harm of correct and incorrect predictions. Write which criterion the screening model should
+# be held to, why, and what it costs.
 
 # %%
 choice = {
