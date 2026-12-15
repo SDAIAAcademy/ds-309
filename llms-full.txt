@@ -215,7 +215,7 @@ Lab 1.1 · 25 min
 
 Tag each applicant field by identifiability, then write and measure detection rules for the fund's own identifier formats in case notes (AI-off).
 
-[D1_1_tag_each_applicant.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D1_1_tag_each_applicant.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D1_1_tag_each_applicant.ipynb)
 
 - [ ] Load the table and list its fields (3 min)
 - [ ] Tag each field by identifiability (6 min)
@@ -315,7 +315,7 @@ Lab 1.2 · 25 min
 
 Choose a control for five releases, price aggregation on three candidate tables, and add the settings and residual risk to each choice.
 
-[D1_2_choose_release_controls.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D1_2_choose_release_controls.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D1_2_choose_release_controls.ipynb)
 
 - [ ] Read the five releases and what each user needs (3 min)
 - [ ] Match each release to a control and its guarantee (7 min)
@@ -403,7 +403,7 @@ Lab 1.3 · 25 min
 
 Re-identify applicants by linking a release to a synthetic public register.
 
-[D1_3_re_identify_applicants.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D1_3_re_identify_applicants.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D1_3_re_identify_applicants.ipynb)
 
 - [ ] Load the release and the register (3 min)
 - [ ] Join on birth date, gender and postcode (7 min)
@@ -499,7 +499,7 @@ Lab 1.4 · 25 min
 
 Compute unique quasi-identifier combinations and k for three candidate releases.
 
-[D1_4_compute_unique_quasi.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D1_4_compute_unique_quasi.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D1_4_compute_unique_quasi.ipynb)
 
 - [ ] Build the three candidate releases (5 min)
 - [ ] Equivalence class sizes (6 min)
@@ -654,7 +654,7 @@ Lab 2.1 · 25 min
 
 Reach k of at least five and measure the change in three key statistics.
 
-[D2_1_reach_k_least.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D2_1_reach_k_least.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D2_1_reach_k_least.ipynb)
 
 - [ ] Three key statistics before treatment (5 min)
 - [ ] Generalise birth date and postcode step by step (8 min)
@@ -762,7 +762,7 @@ Lab 2.2 · 25 min
 
 Release district counts at three budgets and plot the error.
 
-[D2_2_release_district_counts.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D2_2_release_district_counts.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D2_2_release_district_counts.ipynb)
 
 - [ ] True counts of approved applicants by district (4 min)
 - [ ] One noisy release with the library (6 min)
@@ -887,7 +887,7 @@ Lab 2.3 · 25 min
 
 Recover applicants' decisions from the fund's statistics service through pairs of allowed queries, then add an overlap audit and noise and attack again.
 
-[D2_3_differencing_attack.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D2_3_differencing_attack.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D2_3_differencing_attack.ipynb)
 
 - [ ] Query the service and read its minimum-group rule (3 min)
 - [ ] Recover one applicant's decision with a pair of queries (6 min)
@@ -997,7 +997,7 @@ Lab 2.4 · 25 min
 
 Mask the applicant table for the developers' test system, verify it, then measure an output filter on 300 seeded draft outputs.
 
-[D2_4_masking_and_filters.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D2_4_masking_and_filters.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D2_4_masking_and_filters.ipynb)
 
 - [ ] Read the developers' request and the validators (3 min)
 - [ ] Write keyed, format-preserving replacements for three identifiers (7 min)
@@ -1190,7 +1190,7 @@ Lab 3.1 · 25 min
 
 Compute four fairness metrics by gender, region and nationality with intervals, then one intersection and the cells too small to read.
 
-[D3_1_compute_error_rates.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D3_1_compute_error_rates.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D3_1_compute_error_rates.ipynb)
 
 - [ ] Confusion counts by group (5 min)
 - [ ] Four metrics with Wilson intervals (8 min)
@@ -1273,7 +1273,7 @@ Lab 3.2 · 25 min
 
 Show two fairness criteria conflicting on the test set and choose one.
 
-[D3_2_show_two_fairness.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D3_2_show_two_fairness.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D3_2_show_two_fairness.ipynb)
 
 - [ ] Base rates and the three gaps at one threshold (6 min)
 - [ ] Equalise selection rates and watch the other gaps (8 min)
@@ -1384,7 +1384,7 @@ Lab 3.3 · 25 min
 
 Run a year of monthly output reviews on the screening model's deployment records, find the month a trigger fires, read the audit sample and write the training note.
 
-[D3_3_output_reviews.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D3_3_output_reviews.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D3_3_output_reviews.ipynb)
 
 - [ ] Read the deployment records and the review schedule (3 min)
 - [ ] Monthly selection rates by group with intervals (6 min)
@@ -1477,7 +1477,7 @@ Lab 3.4 · 25 min
 
 Apply reweighting and a threshold change and compare accuracy and disparity.
 
-[D3_4_apply_reweighting_threshold.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D3_4_apply_reweighting_threshold.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D3_4_apply_reweighting_threshold.ipynb)
 
 - [ ] The baseline: accuracy and gaps (4 min)
 - [ ] Reweight the training data and retrain (8 min)
@@ -1614,7 +1614,7 @@ Lab 4.1 · 25 min
 
 Write the datasheet for the de-identified release.
 
-[D4_1_write_datasheet_de.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D4_1_write_datasheet_de.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D4_1_write_datasheet_de.ipynb)
 
 - [ ] Read the release log (4 min)
 - [ ] Fill the composition and collection sections (7 min)
@@ -1722,7 +1722,7 @@ Lab 4.2 · 25 min
 
 Write the intended-use and per-group performance sections of the screening model's card, with the fairness criterion and its cost.
 
-[D4_2_write_model_card.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D4_2_write_model_card.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D4_2_write_model_card.ipynb)
 
 - [ ] Model details and intended use (5 min)
 - [ ] The disaggregated results table (8 min)
@@ -1806,7 +1806,7 @@ Lab 4.3 · 25 min
 
 Score four risks on the national framework's likelihood and impact matrix and propose treatments.
 
-[D4_3_score_four_risks.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D4_3_score_four_risks.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D4_3_score_four_risks.ipynb)
 
 - [ ] Read the four risks and their evidence (4 min)
 - [ ] Score likelihood and impact (7 min)
@@ -1896,7 +1896,7 @@ Lab 4.4 · 25 min
 
 Rerun a peer's fairness claim from their notebook and data, find the choices that move it and state the corrected claim.
 
-[D4_4_rerun_one_result.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D4_4_rerun_one_result.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D4_4_rerun_one_result.ipynb)
 
 - [ ] Run the peer's code as given (5 min)
 - [ ] Compare with the claimed number (4 min)

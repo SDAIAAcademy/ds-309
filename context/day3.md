@@ -178,7 +178,7 @@ Lab 3.1 · 25 min
 
 Compute four fairness metrics by gender, region and nationality with intervals, then one intersection and the cells too small to read.
 
-[D3_1_compute_error_rates.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D3_1_compute_error_rates.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D3_1_compute_error_rates.ipynb)
 
 - [ ] Confusion counts by group (5 min)
 - [ ] Four metrics with Wilson intervals (8 min)
@@ -261,7 +261,7 @@ Lab 3.2 · 25 min
 
 Show two fairness criteria conflicting on the test set and choose one.
 
-[D3_2_show_two_fairness.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D3_2_show_two_fairness.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D3_2_show_two_fairness.ipynb)
 
 - [ ] Base rates and the three gaps at one threshold (6 min)
 - [ ] Equalise selection rates and watch the other gaps (8 min)
@@ -372,7 +372,7 @@ Lab 3.3 · 25 min
 
 Run a year of monthly output reviews on the screening model's deployment records, find the month a trigger fires, read the audit sample and write the training note.
 
-[D3_3_output_reviews.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D3_3_output_reviews.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D3_3_output_reviews.ipynb)
 
 - [ ] Read the deployment records and the review schedule (3 min)
 - [ ] Monthly selection rates by group with intervals (6 min)
@@ -465,7 +465,7 @@ Lab 3.4 · 25 min
 
 Apply reweighting and a threshold change and compare accuracy and disparity.
 
-[D3_4_apply_reweighting_threshold.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D3_4_apply_reweighting_threshold.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D3_4_apply_reweighting_threshold.ipynb)
 
 - [ ] The baseline: accuracy and gaps (4 min)
 - [ ] Reweight the training data and retrain (8 min)

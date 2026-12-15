@@ -123,7 +123,7 @@ Lab 4.1 · 25 min
 
 Write the datasheet for the de-identified release.
 
-[D4_1_write_datasheet_de.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D4_1_write_datasheet_de.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D4_1_write_datasheet_de.ipynb)
 
 - [ ] Read the release log (4 min)
 - [ ] Fill the composition and collection sections (7 min)
@@ -231,7 +231,7 @@ Lab 4.2 · 25 min
 
 Write the intended-use and per-group performance sections of the screening model's card, with the fairness criterion and its cost.
 
-[D4_2_write_model_card.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D4_2_write_model_card.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D4_2_write_model_card.ipynb)
 
 - [ ] Model details and intended use (5 min)
 - [ ] The disaggregated results table (8 min)
@@ -315,7 +315,7 @@ Lab 4.3 · 25 min
 
 Score four risks on the national framework's likelihood and impact matrix and propose treatments.
 
-[D4_3_score_four_risks.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D4_3_score_four_risks.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D4_3_score_four_risks.ipynb)
 
 - [ ] Read the four risks and their evidence (4 min)
 - [ ] Score likelihood and impact (7 min)
@@ -405,7 +405,7 @@ Lab 4.4 · 25 min
 
 Rerun a peer's fairness claim from their notebook and data, find the choices that move it and state the corrected claim.
 
-[D4_4_rerun_one_result.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D4_4_rerun_one_result.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D4_4_rerun_one_result.ipynb)
 
 - [ ] Run the peer's code as given (5 min)
 - [ ] Compare with the claimed number (4 min)

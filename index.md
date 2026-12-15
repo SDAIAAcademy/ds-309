@@ -35,22 +35,22 @@ Slides: https://sdaiaacademy.github.io/ds-309/slides/day1.md
   - Tell direct identifiers, quasi-identifiers and sensitive attributes apart in a real table
   - Write detection rules for the fund's own identifier formats in fields and free text
   - Measure a detector's recall and precision on a labelled sample before trusting it
-  - [Lab 1.1: Tag the fields and detect the fund's formats (AI-off) (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D1_1_tag_each_applicant.ipynb)
+  - [Lab 1.1: Tag the fields and detect the fund's formats (AI-off)](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D1_1_tag_each_applicant.ipynb)
 - **Session 2: Release controls: guarantee and cost**
   - Match a release to the control whose guarantee fits its use
   - Measure what a control costs the analysis before choosing it
   - Name the agreements, settings and output checks a control needs around it, and the risk that remains
-  - [Lab 1.2: Five releases, five controls (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D1_2_choose_release_controls.ipynb)
+  - [Lab 1.2: Five releases, five controls](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D1_2_choose_release_controls.ipynb)
 - **Session 3: Linkage attacks**
   - Explain how a linkage attack joins a release to an outside file
   - Run a linkage on quasi-identifiers and measure its success
   - Name what a successful link discloses
-  - [Lab 1.3: Link the release to the register (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D1_3_re_identify_applicants.ipynb)
+  - [Lab 1.3: Link the release to the register](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D1_3_re_identify_applicants.ipynb)
 - **Session 4: Measuring disclosure risk**
   - Compute equivalence classes, uniqueness and k for a release
   - Compare candidate releases by record-level risk
   - Explain why k alone misses attribute disclosure
-  - [Lab 1.4: Uniqueness and k for three releases (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D1_4_compute_unique_quasi.ipynb)
+  - [Lab 1.4: Uniqueness and k for three releases](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D1_4_compute_unique_quasi.ipynb)
 
 ### Day 2: Release with less risk
 
@@ -60,22 +60,22 @@ Slides: https://sdaiaacademy.github.io/ds-309/slides/day2.md
   - Generalise quasi-identifiers along a hierarchy
   - Suppress the records that stay below k
   - Measure the utility cost on key statistics
-  - [Lab 2.1: Reach k of five (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D2_1_reach_k_least.ipynb)
+  - [Lab 2.1: Reach k of five](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D2_1_reach_k_least.ipynb)
 - **Session 2: Differential privacy for counts**
   - State what the differential privacy promise covers and what it does not
   - Add calibrated noise to counts with a library
   - Measure the error that a budget costs
-  - [Lab 2.2: District counts at three budgets (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D2_2_release_district_counts.ipynb)
+  - [Lab 2.2: District counts at three budgets](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D2_2_release_district_counts.ipynb)
 - **Session 3: Differencing attacks on minimum-group rules**
   - Recover one person's value from two answers that each pass a minimum-group rule
   - Audit a new query or release against every earlier one for differences below the threshold
   - Compare fixed tables, rounding and noise as defences by what each stops and what it costs
-  - [Lab 2.3: Attack the minimum-group rule (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D2_3_differencing_attack.ipynb)
+  - [Lab 2.3: Attack the minimum-group rule](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D2_3_differencing_attack.ipynb)
 - **Session 4: Format-preserving masking and output filters**
   - Mask identifiers with a keyed, deterministic replacement that keeps format, check digit and joins
   - Verify a masked copy: validators pass, joins hold, no original value remains
   - Measure an output filter's recall and precision on seeded outputs, and choose to block or redact
-  - [Lab 2.4: A masked test copy and an output filter (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D2_4_masking_and_filters.ipynb)
+  - [Lab 2.4: A masked test copy and an output filter](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D2_4_masking_and_filters.ipynb)
 
 ### Day 3: Audit for fairness
 
@@ -85,22 +85,22 @@ Slides: https://sdaiaacademy.github.io/ds-309/slides/day3.md
   - Compute selection rate, false negative rate, false positive rate and precision by group with intervals
   - Slice by an intersection of two attributes and mark the cells too small to read
   - Report each criterion's gap with its interval, without overclaiming
-  - [Lab 3.1: Fairness metrics with intervals (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D3_1_compute_error_rates.ipynb)
+  - [Lab 3.1: Fairness metrics with intervals](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D3_1_compute_error_rates.ipynb)
 - **Session 2: Criteria that conflict**
   - Show why the criteria cannot all hold when base rates differ
   - Force one criterion with group thresholds and measure what the others do
   - Choose a criterion from the harm of each kind of error
-  - [Lab 3.2: Two criteria in conflict (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D3_2_show_two_fairness.ipynb)
+  - [Lab 3.2: Two criteria in conflict](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D3_2_show_two_fairness.ipynb)
 - **Session 3: Oversight after release: scheduled output reviews and user training**
   - Set a schedule of output reviews by group, with a trigger that tells a real change from noise
   - Size an audit sample drawn by lot so that error rates by group can be read
   - Write what the users of a score are trained on: intended use, per-group limits and when not to rely on it
-  - [Lab 3.3: A year of output reviews (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D3_3_output_reviews.ipynb)
+  - [Lab 3.3: A year of output reviews](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D3_3_output_reviews.ipynb)
 - **Session 4: Mitigation and its cost**
   - Apply reweighting before training
   - Apply group thresholds after training
   - Compare accuracy and disparity, and recommend
-  - [Lab 3.4: Reweighting and a threshold change (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D3_4_apply_reweighting_threshold.ipynb)
+  - [Lab 3.4: Reweighting and a threshold change](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D3_4_apply_reweighting_threshold.ipynb)
 
 ### Day 4: Document and assess
 
@@ -110,22 +110,22 @@ Slides: https://sdaiaacademy.github.io/ds-309/slides/day4.md
   - List what a datasheet of a de-identified release must answer
   - Fill each answer from a log, not from memory
   - Test a datasheet for completeness
-  - [Lab 4.1: The datasheet of the release (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D4_1_write_datasheet_de.ipynb)
+  - [Lab 4.1: The datasheet of the release](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D4_1_write_datasheet_de.ipynb)
 - **Session 2: Intended use and per-group performance**
   - Write the intended use as a decision, a population and a threshold, and the out-of-scope uses someone will try
   - Report performance by group and intersection with counts and intervals, against the outcome that matters
   - State the fairness criterion, the remaining gap and what the mitigation costs
-  - [Lab 4.2: The screening model's intended use and per-group results (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D4_2_write_model_card.ipynb)
+  - [Lab 4.2: The screening model's intended use and per-group results](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D4_2_write_model_card.ipynb)
 - **Session 3: Risk scores argued from evidence**
   - Argue a risk's likelihood and impact from a measured number: k, epsilon, a measured disparity
   - Choose a treatment and score the residual risk from a new measurement
   - Name a human reviewer for every high risk
-  - [Lab 4.3: Score four risks (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D4_3_score_four_risks.ipynb)
+  - [Lab 4.3: Score four risks](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D4_3_score_four_risks.ipynb)
 - **Session 4: Evidence behind a fairness claim**
   - List the evidence a fairness claim must carry: metric, groups, threshold, rows, labels, interval and seed
   - Rerun a colleague's claim and find the undocumented choices that change it
   - Record gaps that the author can act on, and state the corrected claim
-  - [Lab 4.4: Rerun a fairness claim (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D4_4_rerun_one_result.ipynb)
+  - [Lab 4.4: Rerun a fairness claim](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D4_4_rerun_one_result.ipynb)
 
 ### Capstone: Capstone: the release pack
 
@@ -212,4 +212,4 @@ A release pack for a second synthetic case (a scholarship allocation model): tre
 
 SDAIA Academy · Data Science Track · Responsible Data Science: Privacy, Fairness and Documentation
 
-Course version 2027.3.0 · engine 1.0.4 · built 2026-12-15 · commit 74fdc0b
+Course version 2027.3.0 · engine 1.0.5 · built 2026-12-15 · commit 74fdc0b

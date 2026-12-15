@@ -199,7 +199,7 @@ Lab 1.1 · 25 min
 
 Tag each applicant field by identifiability, then write and measure detection rules for the fund's own identifier formats in case notes (AI-off).
 
-[D1_1_tag_each_applicant.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D1_1_tag_each_applicant.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D1_1_tag_each_applicant.ipynb)
 
 - [ ] Load the table and list its fields (3 min)
 - [ ] Tag each field by identifiability (6 min)
@@ -299,7 +299,7 @@ Lab 1.2 · 25 min
 
 Choose a control for five releases, price aggregation on three candidate tables, and add the settings and residual risk to each choice.
 
-[D1_2_choose_release_controls.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D1_2_choose_release_controls.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D1_2_choose_release_controls.ipynb)
 
 - [ ] Read the five releases and what each user needs (3 min)
 - [ ] Match each release to a control and its guarantee (7 min)
@@ -387,7 +387,7 @@ Lab 1.3 · 25 min
 
 Re-identify applicants by linking a release to a synthetic public register.
 
-[D1_3_re_identify_applicants.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D1_3_re_identify_applicants.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D1_3_re_identify_applicants.ipynb)
 
 - [ ] Load the release and the register (3 min)
 - [ ] Join on birth date, gender and postcode (7 min)
@@ -483,7 +483,7 @@ Lab 1.4 · 25 min
 
 Compute unique quasi-identifier combinations and k for three candidate releases.
 
-[D1_4_compute_unique_quasi.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D1_4_compute_unique_quasi.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D1_4_compute_unique_quasi.ipynb)
 
 - [ ] Build the three candidate releases (5 min)
 - [ ] Equivalence class sizes (6 min)
