@@ -127,7 +127,7 @@
       "type": "single",
       "prompt": "To reach k = 5 on a research extract of 60,000 records, the tool offers two nodes. Node (a) uses five-year birth bands and region, and suppresses 293 records. Node (b) uses ten-year birth bands and region, and suppresses 84 records. The researcher's question is how approval changes across five-year age groups. Mean income in the smallest region moves by 1.0% under node (a). Which node should the data scientist choose, and what belongs in the release log?",
       "options": [
-        "Node (b), because suppressing 84 records rather than 293 always keeps more of the data's analytical value",
+        "Node (b), because suppressing 84 records rather than 293 keeps more of the data's analytical value",
         "Node (a), and leave the 293 suppressed records out of the log because k = 5 is already met by the release",
         "Node (a), because the question needs five-year bands, and log the 293 records and the 1.0% change",
         "Neither node, because the birth date field must be removed completely before any extract can reach k = 5"
@@ -159,8 +159,8 @@
       "options": [
         "Attribute disclosure: the recipient learns the neighbour's disability status without finding the row",
         "Identity disclosure: the recipient can point to the neighbour's exact row among the five records",
-        "Nothing, because every class holds at least five records, and k = 5 protects every column of the extract",
-        "Membership inference, a risk that applies only to synthetic data and not to a treated extract"
+        "Nothing, because every class holds at least five records, which is what k = 5 is meant to guarantee",
+        "Membership inference, a risk that belongs to synthetic data rather than to a treated extract"
       ],
       "correct": [
         0
@@ -190,7 +190,7 @@
         "Their own record is removed from the data before any of the district counts are computed",
         "No published district count differs from the true count by more than half an applicant",
         "Each published count is almost as likely whether or not their record is in the data",
-        "Nobody can learn anything at all about the district where they submitted their application"
+        "No statistic about the district where they applied, not even its total, can be learned from the release"
       ],
       "correct": [
         2
@@ -247,7 +247,7 @@
       "type": "single",
       "prompt": "A data scientist tests district counts released with differential privacy.\nEpsilon 0.1: mean absolute error 9.98 applicants; ten smallest districts 16% relative error.\nEpsilon 0.5: mean absolute error 1.92 applicants; ten smallest districts 3.1% relative error.\nEpsilon 1: mean absolute error 0.85 applicants; ten smallest districts 1.5% relative error.\nThe dashboard's users need small districts within about 5%. Which epsilon should the data scientist recommend?",
       "options": [
-        "Epsilon 0.1, because the smallest epsilon always gives the strongest protection to applicants",
+        "Epsilon 0.1, because the smaller epsilon gives applicants the stronger protection",
         "Epsilon 1, because its mean absolute error of 0.85 applicants is the lowest of the three",
         "Any of the three, because every mean absolute error is below ten applicants per district",
         "Epsilon 0.5, because it is the smallest epsilon that keeps small districts within 5%"
@@ -340,7 +340,7 @@
         "The tolerant filter has recall 1.0 and a precision of about 0.99 on these 300 drafts",
         "The strict filter is the safer choice, because it flagged none of the 50 decoys",
         "An export that trips the filter is blocked and returned to its author, not redacted",
-        "Redaction suffices for every kind of output, because a removed identifier cannot be recovered"
+        "Redaction suffices for bulk exports too, because a removed identifier cannot be recovered"
       ],
       "correct": [
         0,
@@ -401,7 +401,7 @@
         "Eligible women and men are missed equally; more women are selected mainly because more are eligible",
         "Ahliya favours women, because their selection rate is 9.1 points higher than the rate for men",
         "Approved women are less often truly eligible, since their precision is 0.7 points lower than men's",
-        "Equal false negative rates show that Ahliya meets every fairness criterion for both groups"
+        "Equal false negative rates show that Ahliya meets the other fairness criteria for both groups too"
       ],
       "correct": [
         0
@@ -607,7 +607,7 @@
     {
       "id": "q-documentation-35",
       "type": "single",
-      "prompt": "A team writes the intended-use section of a screening model's card. The model scores housing support applications from 0 to 1. Officers review applications in score order, and 0.5 marks likely eligible. Last year 37% of applications scored below 0.2 and were declined with no review. Which statement lets a reviewer test whether a new use is in scope?",
+      "prompt": "A team writes the intended-use section of a screening model's card. The model scores housing support applications from 0 to 1. Officers review applications in score order, and 0.5 marks likely eligible. Last year 37% of applications scored below 0.2 and were declined with no review. The programme's rules now require an officer's review before any decline. Which statement lets a reviewer test whether a new use is in scope?",
       "options": [
         "Supports fair and efficient eligibility decisions across all of the fund's support programmes",
         "Declines applications that score below 0.2 and sends the rest to officers in score order",
@@ -667,7 +667,7 @@
     {
       "id": "q-documentation-36",
       "type": "single",
-      "prompt": "A draft risk register entry for Yusr's statistics service.\nRisk: two allowed queries reveal one applicant's decision.\nEvidence: pair attacks recovered 20 of 20 decisions under a minimum-group rule of 10.\nScores: likelihood 3; impact 3.\nTreatment: noise at epsilon 0.5 on every answer; a repeated query gets the same answer.\nAfter treatment: attacker right on 56% of 4,000 guesses; likelihood 1.\nScales: level = likelihood x impact; 8 to 12 is high and needs a human reviewer.\nWhat are the level and the residual?",
+      "prompt": "A draft risk register entry for Yusr's statistics service.\nRisk: two allowed queries reveal one applicant's decision.\nEvidence: pair attacks recovered 20 of 20 decisions under a minimum-group rule of 10.\nScores: likelihood 3; impact 3.\nTreatment: noise at epsilon 0.5 on every answer; a repeated query gets the same answer.\nAfter treatment: attacker right on 56% of 4,000 guesses; likelihood 1.\nScales: level = likelihood x impact; 1 to 2 is low; 3 to 6 is medium; 8 to 12 is high and needs a human reviewer.\nWhat are the level and the residual?",
       "options": [
         "Level 6, medium, so no reviewer is needed; residual 1, low, once the noise is added",
         "Level 9, high, with a human reviewer; residual 3, medium, since impact stays at 3",
@@ -677,7 +677,7 @@
       "correct": [
         1
       ],
-      "explanation": "Level = 3 x 3 = 9, in the high band, so a human reviewer signs it. The treatment lowers likelihood to 1 and leaves the harm of a disclosed decision at impact 3: residual 1 x 3 = 3, medium. 56% against 50% for a coin toss is close to guessing, so the likelihood does fall.",
+      "explanation": "Level = 3 x 3 = 9, in the high band, so a human reviewer signs it. The treatment lowers likelihood to 1 and leaves the harm of a disclosed decision at impact 3: residual 1 x 3 = 3, medium. 56% against 50% for a coin toss is close to guessing, so the likelihood does fall, though not to zero.",
       "misconceptions": [
         "Adds the scores instead of multiplying them",
         "",
@@ -702,7 +702,7 @@
         "Both unstated choices, how much each one moves the gap, and the corrected result with its interval",
         "Nothing to fix, because a result that reproduces exactly from the author's own code is confirmed",
         "That the result does not reproduce, so the author should withdraw the whole claim from the audit",
-        "That rows with missing income must always be kept, in every analysis that the author writes"
+        "That rows with missing income must be kept in the author's later analyses as well"
       ],
       "correct": [
         0
