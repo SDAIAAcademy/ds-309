@@ -1,7 +1,7 @@
 ---
 course: "Responsible Data Science: Privacy, Fairness and Documentation"
 code: "DS-309"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day1"
 day: 1
 language: "en"
@@ -13,13 +13,13 @@ source: "https://sdaiaacademy.github.io/ds-309/slides/day1.html"
 
 ## Day 1: Find the personal data
 
-Identifiers, classification, linkage and disclosure risk
+Identifiers and the fund's own formats, release controls, linkage and disclosure risk
 
 #### [day1#title] Find the personal data
 
 *SDAIA Academy · Responsible Data Science: Privacy, Fairness and Documentation*
 
-Day 1: Identifiers, classification, linkage and disclosure risk
+Day 1: Identifiers and the fund's own formats, release controls, linkage and disclosure risk
 
 Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · DS-309
 
@@ -27,10 +27,10 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 *The course at a glance*
 
-- **Day 1 · Find.** Identifiers, classification, linkage attacks, measured disclosure risk.
-- **Day 2 · Reduce.** Generalisation, differential privacy, budgets, synthetic data and its leakage.
-- **Day 3 · Audit.** Errors by group, criteria that conflict, bias types, two mitigations.
-- **Day 4 · Document.** Datasheet, model card, impact assessment, a rerun by a peer.
+- **Day 1 · Find.** Identifiers and the fund's own formats, release controls, linkage, measured risk.
+- **Day 2 · Reduce.** Generalisation, differential privacy, differencing attacks, masking and output filters.
+- **Day 3 · Audit.** Fairness metrics, criteria that conflict, two mitigations, reviews after release.
+- **Day 4 · Document.** Datasheet, intended use by group, risk scores from evidence, a claim rerun.
 
 > **Day 5 · Capstone.** A release pack for a second case, a scholarship allocation model, in a public repository, reviewed for ten minutes with one disparity recomputed live.
 
@@ -44,15 +44,15 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 > **AI policy.** AI off for the supervised check and for Lab 1.1. In the other labs an assistant may explain a method or an error, but it does not produce the audit. In the capstone anything goes, and you defend it live.
 
-#### [day1#yusr-case] Yusr Housing Support Fund and its screening model, Ahliya
+#### [day1#the-case] A housing support fund and its screening model
 
 *One case all week*
 
-A fictional public fund that screens applications for housing support. Its model, **Ahliya** (أهلية), scores each application before an officer decides.
+A fictional public fund that screens applications for housing support (the case organisation). Its **eligibility screening model** (نموذج فرز الاستحقاق) scores each application before an officer decides.
 
 - **A researcher's request.** A university researcher asks for row-level data on household size, income and approval.
-- **Two publications.** District counts for a public dashboard, and a synthetic extract for a hackathon.
-- **An audit.** Internal audit asks whether Ahliya misses eligible applicants more often in some groups.
+- **Publications and a test copy.** District counts for a public dashboard, and a masked copy for the developers of a new case system.
+- **An audit.** Internal audit asks whether the model misses eligible applicants more often in some groups, and how to keep checking.
 
 #### [day1#setup-check] Open the labs in Colab, or run them locally with uv
 
@@ -74,36 +74,34 @@ uv run jupyter lab
 
 *Today*
 
-- **Session 1 · Personal data in an analysis**: Which applicant fields identify a person directly, which do it in combination, and which are sensitive
-- **Session 2 · Classification and permitted use**: The national classification levels, the secondary use rules, and five release controls by guarantee and cost
+- **Session 1 · Finding personal data, including the fund's own formats**: Direct identifiers, quasi-identifiers and sensitive attributes, and detection rules for the identifier formats only the fund uses, measured for recall and precision
+- **Session 2 · Release controls: guarantee and cost**: Five release controls compared by what each guarantees, what it costs the analysis and what it needs around it; the classification level is recalled, not taught
 - **Session 3 · Linkage attacks**: How a release with no names is joined to an outside file, and what a link discloses
 - **Session 4 · Measuring disclosure risk**: Equivalence classes, uniqueness and k, and why k alone misses what a group reveals
 
-### Session 1: Personal data in an analysis
+### Session 1: Finding personal data, including the fund's own formats
 
-#### [day1#s1] Personal data in an analysis
+#### [day1#s1] Finding personal data, including the fund's own formats
 
 *Session 1*
 
 - Tell direct identifiers, quasi-identifiers and sensitive attributes apart in a real table
-- Find identifiers hiding in free-text fields
-- Decide keep, drop or transform for each field against a stated purpose
+- Write detection rules for the fund's own identifier formats in fields and free text
+- Measure a detector's recall and precision on a labelled sample before trusting it
 
-#### [day1#pdpl-recap] The law asks for a purpose first, then only the data that purpose needs
+#### [day1#pdpl-recap] The law decides what may leave; this course measures what still identifies
 
 *Recap from DS-207*
 
-- **Purpose.** Data collected to decide support is used for that, or for a compatible purpose under the rules.
-- **Minimisation.** Each field that leaves has a reason tied to the purpose. "Might be useful" is not one.
-- **Secondary use.** Research use has its own rules: legitimate purpose, minimum necessary, an approved request.
-
-> **This course goes further.** DS-207 decided whether a request is lawful. Here you measure how identifying the data still is after you cut it, and you reduce that risk with numbers to show for it.
+- **Purpose.** Data collected to decide support is used for that; another purpose only in the cases the law lists (PDPL Art. 10).
+- **Minimum necessary.** Each field that leaves has a reason tied to the purpose.
+- **Still personal.** DS-207: a pseudonymised extract is still personal data.
 
 #### [day1#three-kinds-of-field] Direct identifiers, quasi-identifiers and sensitive attributes
 
 *Not every field identifies the same way*
 
-| Kind | What it does | In the Yusr table |
+| Kind | What it does | In the fund's table |
 | --- | --- | --- |
 | **Direct identifier** | Points at one person by itself | national identifier, name, mobile, e-mail, the fund's applicant number |
 | **Quasi-identifier** | Points at one person in combination, and someone outside could know it | birth date, gender, postcode, district, nationality, household size |
@@ -147,108 +145,130 @@ Duplicate file found under SYN5520147.
 
 > **What goes wrong.** A pipeline drops the identifier columns and keeps the note "for context". The extract now carries names and numbers in free text.
 
-#### [day1#minimise-field-by-field] Decide each field against the question: keep, drop or transform
+#### [day1#fund-formats] No off-the-shelf detector knows the fund's own numbers
 
-*Minimisation in practice*
+*Formats only the fund knows*
 
-| Field | Decision | Reason, for the question "household size, income and approval by region" |
+| Format | Example | Personal data? |
 | --- | --- | --- |
-| birth date | transform | an age band answers the question |
-| postcode, district | drop | region is the unit of the question |
-| income | transform | bands of 1,000 riyals |
-| applicant number | transform | a study code; the key stays with the data protection officer |
-| case note | drop | free text holds identifiers |
+| **Applicant number** | `YH-029234`, also typed `YH029234` | yes: it opens one person's file |
+| **Case reference** | `YC-2025-057777-0`, last digit a check digit | yes: one person's case |
+| Payment batch | `YC-2024-688386` | no: one number for hundreds of applicants |
+| Voucher | `YC-2024-123456-7` | no, though it has the shape of a case reference |
+| Form code | `YH-F12` | no: a form, not a person |
 
-In the reference solution 8 of 23 fields leave, kept or transformed.
+> **Start from the fund's own register of formats**, not from a library's defaults.
 
-#### [day1#pseudonym-still-personal] A pseudonymised extract is still personal data
+#### [day1#rule-shape-and-check] Shape, validation and context, each one measured
 
-*A code is not anonymity*
+*A detection rule has three parts*
 
-- **Pseudonymisation** replaces identifiers with codes; the key is kept apart
-- Whoever holds the key can reverse it; the quasi-identifiers stay
-- SDAIA's anonymisation guideline treats pseudonymised data as personal data and its protection as weaker than anonymisation
-- **Anonymised** data must be irreversible, with the re-identification risk assessed
+- **Shape.** A pattern, `\bYH-?\d{6}\b`, that tolerates the variants officers type.
+- **Validation.** A test the value must pass, such as the case reference's check digit.
+- **Context.** Words nearby that raise confidence: "case", "file", "appeal".
 
-- **A hash is a code too.** Anyone with a list of national identifiers recomputes the same hashes and finds the rows (Lab 1.1 stretch).
+> **Each part trades recall against precision.** A check digit removes look-alikes and also drops the references an officer mistyped.
 
-#### [day1#check-hashed-id] Is the hashed extract still personal data?
+#### [day1#measure-a-detector] 1,500 notes labelled by an officer decide which rule to use
+
+*Measure before you trust*
+
+| Rule | Recall | Precision |
+| --- | --- | --- |
+| Applicant number, hyphen required | 77.7% | 100% |
+| Applicant number, hyphen optional | 100% | 100% |
+| Case reference, shape only | 100% | 71.5% |
+| Case reference, shape and check digit | 94.5% | 95.1% |
+
+Recall: notes found ÷ notes that hold it. Precision: right hits ÷ all hits.
+
+#### [day1#check-detector] Which case-reference rule do you run before notes leave?
 
 *Checkpoint*
 
-**Question:** The data scientist replaces each national identifier with its SHA-256 hash and removes names. Birth date, gender and postcode stay. The researcher says the extract is now anonymous. What do you answer?
+**Question:** Of 309 labelled case references, rule A finds all 309 and flags 432 notes; rule B finds 292 and flags 307. The notes go to an outside researcher. Which rule do you run?
 
-- A. Yes: a hash cannot be reversed, so nobody can find the person
-- B. No: the hash is a pseudonym and the quasi-identifiers still single people out
-- C. Yes, as long as it stays on the university's servers
-- D. No, but only because names were in the original table
+- A. B: 95% precision means fewer notes are redacted for nothing
+- B. B: a valid check digit proves the number is a case reference
+- C. A, with a person reading the notes that only its shape matched
+- D. Either: each is above 90% on one of the two measures
 
-#### [day1#lab-1-1] Tag the applicant fields (AI-off)
+#### [day1#lab-1-1] Tag the fields and detect the fund's formats (AI-off)
 
 Lab 1.1 · 25 min
 
-Tag each applicant field by identifiability and decide what to drop (AI-off).
+Tag each applicant field by identifiability, then write and measure detection rules for the fund's own identifier formats in case notes (AI-off).
 
 [D1_1_tag_each_applicant.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D1_1_tag_each_applicant.ipynb)
 
 - [ ] Load the table and list its fields (3 min)
-- [ ] Tag each field by identifiability (8 min)
-- [ ] Find identifiers in the case notes (6 min)
-- [ ] Keep, drop or transform, with a reason (6 min)
-- [ ] Count what the purpose still needs (2 min)
-- [ ] ✱ Stretch: Hash the national identifier and decide whether the hash is still personal data
+- [ ] Tag each field by identifiability (6 min)
+- [ ] Find generic identifiers in the case notes (4 min)
+- [ ] Write detection rules for the fund's own formats (7 min)
+- [ ] Measure recall and precision on the labelled sample (5 min)
+- [ ] ✱ Stretch: Send shape-only matches to a person instead of dropping them, and count the notes a person would read
 
-### Session 2: Classification and permitted use
+### Session 2: Release controls: guarantee and cost
 
-#### [day1#s2] Classification and permitted use
+#### [day1#s2] Release controls: guarantee and cost
 
 *Session 2*
 
-- Assign a national classification level to an extract from its impact
-- State when an extract may leave the fund under the secondary use rules
-- Match five release controls to their guarantee and their cost
+- Match a release to the control whose guarantee fits its use
+- Measure what a control costs the analysis before choosing it
+- Name the agreements, settings and output checks a control needs around it, and the risk that remains
 
-#### [day1#four-levels] The level follows the impact of an unauthorised disclosure
+#### [day1#release-recall] Classification and secondary use set the conditions; this session chooses the control
 
-*The national classification*
+*Recap from FN-106 and DS-207*
 
-| Level | Impact | Typical content |
-| --- | --- | --- |
-| **Top Secret** | high | exceptionally serious, irreparable harm to national interests |
-| **Secret** | medium | serious harm to national interests or major losses |
-| **Restricted** | low | limited harm; the policy's examples include personally identifiable information such as names and identification numbers |
-| **Public** | none | none of the impacts above |
+- **Classification (FN-106).** The level follows the impact of disclosure. Removing names does not lower it while people can still be singled out.
+- **Secondary use (DS-207).** A legitimate purpose, the minimum necessary, and a request approved by the researcher's institution.
 
-Restricted splits by scale: **A** a whole sector, **B** several entities or a group of individuals, **C** one entity or one individual.
-
-#### [day1#three-extracts] Three extracts, three levels, three answers to "may it leave?"
-
-*On the fund's analysis server*
-
-- **E1 · Applicant table.** 60,000 rows, 23 fields, names and identifiers. **Restricted B.** Stays inside the fund.
-- **E2 · Research extract.** No names, a study code, birth date and postcode kept. **Restricted B.** Leaves only under conditions.
-- **E3 · Counts.** Approved by district and nationality: 118 cells, the smallest is 2. **Restricted C** until treated.
-
-#### [day1#secondary-use-conditions] A research extract leaves under conditions, not because names are gone
-
-*When E2 may leave*
-
-1. **1 · Request** through the researcher's university, with its written approval
-2. **2 · Purpose** research or public interest, not profit
-3. **3 · Minimum** only the fields the purpose needs
-4. **4 · Measured** disclosure risk reduced, then shared under an agreement
-
-#### [day1#five-controls] Five controls, each with a different guarantee and a different cost
+#### [day1#five-controls] Five controls, each with a different guarantee
 
 *The controls a release can use*
 
-| Control | What it guarantees | What it costs |
+| Control | What it guarantees | What defeats it |
 | --- | --- | --- |
-| **Pseudonymisation** | nothing outside the key holder; still personal data | almost nothing |
-| **De-identification** | each record hides among at least k on the chosen fields | detail, and rows suppressed |
-| **Aggregation** | no row-level data | no row-level analysis; small cells still leak |
-| **Synthetic data** | no real row, if the generator does not copy | weaker relationships; must be tested |
-| **Differential privacy** | a bound on what any one person changes | noise, and a budget that runs out |
+| **Pseudonymisation** | a code in place of direct identifiers; still personal data | the key, or the quasi-identifiers left beside the code |
+| **De-identification** | each record hides among at least k on the chosen fields | uniform classes; fields nobody chose |
+| **Aggregation** | no row-level data; no cell below a threshold | two tables that differ by a few people |
+| **Differential privacy** | a bound on what any one person changes | more releases, each spending more |
+| **Format-preserving masking** | look-alike identifiers that keep format and joins | the key; rare combinations of other fields |
+
+#### [day1#measured-cost] Each control costs the analysis something you can measure
+
+*Price a control on your own data*
+
+| Control | Measured cost on the fund's data | Lab |
+| --- | --- | --- |
+| De-identification to k = 5 | birth date in five-year bands, 293 records suppressed | 2.1 |
+| Aggregation at 10, district by gender by nationality | 43 of 235 cells, 184 approved applicants | 1.2 |
+| Differential privacy at epsilon 0.5 | a mean error of 1.92 applicants per district | 2.2 |
+| Format-preserving masking | none to the test system; a key to guard | 2.4 |
+
+#### [day1#cost-lands-on-small-groups] A threshold's cost lands on the smallest groups
+
+*Who pays the cost*
+
+- **0%** of approved Saudi applicants lost at a threshold of 10
+- **6.7%** of approved non-Saudi women lost
+- **12.5%** of approved non-Saudi men lost
+
+> Overall, under 1% of approved applicants disappear. The groups a fairness audit most needs (Day 3) lose the most.
+
+#### [day1#five-safes] Data is one safe; projects, people, settings and outputs are the others
+
+*The control is one of five safeguards*
+
+| Safe | For the university study (R2) |
+| --- | --- |
+| **Projects** | a stated research purpose, approved by the institution |
+| **People** | named researchers bound by an agreement that forbids linking |
+| **Settings** | where the data is used: the university's server, or the fund's own |
+| **Data** | de-identified to k = 5, measured |
+| **Outputs** | tables checked for small cells before publication |
 
 #### [day1#match-control] The use decides the control, and the control decides the risk left
 
@@ -257,10 +277,10 @@ Restricted splits by scale: **A** a whole sector, **B** several entities or a gr
 - Follow one applicant over years inside the fund: **pseudonymisation**
 - Row-level records for an approved study: **de-identification**
 - Once-a-year regional counts: **aggregation**
-- A realistic file for a hackathon: **synthetic data**
 - Monthly district counts on a public dashboard: **differential privacy**
+- A test copy for the new case system: **format-preserving masking**
 
-- **Residual risk is part of the answer.** The monthly dashboard spends its budget twelve times a year. The hackathon file is only as safe as the generator's leakage test.
+- **Residual risk is part of the answer.** The yearly table can be differenced against last year's. The test copy is only as safe as its key.
 
 #### [day1#check-control] Which control fits the monthly dashboard?
 
@@ -269,22 +289,23 @@ Restricted splits by scale: **A** a whole sector, **B** several entities or a gr
 **Question:** The director wants applicants per district on a public dashboard, refreshed every month. Some districts have fewer than ten applicants a month. Which control fits best?
 
 - A. Pseudonymise the applicant numbers before counting
-- B. Suppress every count below ten each month
-- C. Publish a synthetic extract instead of counts
-- D. Add calibrated noise under a stated yearly privacy budget
+- B. Add calibrated noise to every count, at a stated epsilon
+- C. Suppress every count below ten each month
+- D. Publish masked rows and let readers count them
 
-#### [day1#lab-1-2] Classify three extracts
+#### [day1#lab-1-2] Five releases, five controls
 
 Lab 1.2 · 25 min
 
-Assign classification levels to three extracts and decide which may leave the fund.
+Choose a control for five releases, price aggregation on three candidate tables, and add the settings and residual risk to each choice.
 
-[D1_2_assign_classification_levels.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D1_2_assign_classification_levels.ipynb)
+[D1_2_choose_release_controls.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D1_2_choose_release_controls.ipynb)
 
-- [ ] Read the three extracts (3 min)
-- [ ] Score the impact and the level of each (7 min)
-- [ ] Decide which may leave the fund, and on what conditions (7 min)
-- [ ] Five releases, five controls: the decision table (8 min)
+- [ ] Read the five releases and what each user needs (3 min)
+- [ ] Match each release to a control and its guarantee (7 min)
+- [ ] Price aggregation: the cells a threshold of 10 removes from three tables (6 min)
+- [ ] Add the agreement, setting and output check each release needs (5 min)
+- [ ] State the residual risk of each choice (4 min)
 - [ ] ✱ Stretch: Rewrite the researcher's request so that it asks for the minimum necessary
 
 ### Session 3: Linkage attacks
@@ -391,9 +412,9 @@ Re-identify applicants by linking a release to a synthetic public register.
 
 | age band | gender | region | nationality | class size |
 | --- | --- | --- | --- | --- |
-| 31-40 | F | Riyadh | Saudi | 1,410 |
-| 41-50 | M | Tabuk | Saudi | 409 |
-| 51-60 | F | Al-Jouf | Non-Saudi | 1 |
+| 31-40 | F | Region R12 | Saudi | 1,410 |
+| 41-50 | M | Region R13 | Saudi | 409 |
+| 51-60 | F | Region R02 | Non-Saudi | 1 |
 
 - The **class size** is how many people a record hides among
 - A class of 1 is a **unique** record
@@ -475,7 +496,7 @@ Compute unique quasi-identifier combinations and k for three candidate releases.
 
 *Day 1 · Three things to keep*
 
-- **Fields are not equal.** Direct identifiers, quasi-identifiers, sensitive attributes and free text each need a different decision.
+- **Detect, then measure the detector.** The fund's own formats need their own rules, with recall and precision on a labelled sample.
 - **No names is not anonymous.** Three ordinary fields linked 99% of the register's applicants to their income and decision.
 - **Report risk with numbers.** Unique records, k, the share below five and the average risk, together.
 
@@ -485,5 +506,6 @@ Compute unique quasi-identifier combinations and k for three candidate releases.
 
 - Treat release A to k of at least five and measure what the analysis loses
 - Publish district counts with differential privacy, at three budgets
-- Split one budget over four queries, then test a synthetic extract for leakage
+- Beat a minimum-group rule by differencing, then defend it
+- Mask a test copy that keeps formats and joins, and measure an output filter
 - Before tomorrow: rerun Lab 1.4 if it did not finish; Lab 2.1 starts from the supplied release

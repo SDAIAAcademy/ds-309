@@ -1,5 +1,5 @@
 {
-  "release": "Yusr research extract, version 1 (k-anonymous)",
+  "release": "Research extract of the fund, version 1 (k-anonymous)",
   "requested_by": "a university researcher, through her university's research office",
   "purpose": "How household size and income relate to approval, by region",
   "approved_by": "the data protection officer",
@@ -13,7 +13,7 @@
   "risk_before": {"measured_on": "birth date, gender and postcode", "unique": 59458, "k": 1, "below_5_share": 1.0, "avg_risk": 0.9955, "linkage_success": 0.992},
   "treatment": {"birth": "five-year band", "place": "region", "k_target": 5, "suppressed": 293, "suppression_rule": "at most 1% of records"},
   "risk_after": {"k": 5, "records": 59707, "linkage_claimed": 0},
-  "utility": {"largest_change_pct": -1.01, "largest_change_statistic": "mean income, Northern Borders",
+  "utility": {"largest_change_pct": -1.01, "largest_change_statistic": "mean income, Region R10",
               "approval_women_before": 0.5056, "approval_women_after": 0.5054},
   "residual_risks": ["attribute disclosure in classes that share one value", "outside files holding other fields",
                      "suppression falls on non-Saudi applicants in small regions"],

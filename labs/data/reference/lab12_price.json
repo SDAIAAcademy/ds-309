@@ -1,0 +1,20 @@
+{
+ "region x nationality": {
+  "cells": 26,
+  "small_cells": 0,
+  "people_lost": 0,
+  "share_lost": 0.0
+ },
+ "district x nationality": {
+  "cells": 118,
+  "small_cells": 13,
+  "people_lost": 72,
+  "share_lost": 0.0026
+ },
+ "district x gender x nationality": {
+  "cells": 235,
+  "small_cells": 43,
+  "people_lost": 184,
+  "share_lost": 0.0068
+ }
+}

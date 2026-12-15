@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.0.4",
   "build": {
-    "at": "2026-12-14T17:19:52Z",
-    "version": "2027.2.0",
-    "commit": "128cd99"
+    "at": "2026-12-15T10:35:03Z",
+    "version": "2027.3.0",
+    "commit": "74fdc0b"
   },
   "lang": "en",
   "dir": "ltr",
@@ -15,10 +15,10 @@
   "course": {
     "id": "ds-309",
     "code": "DS-309",
-    "version": "2027.2.0",
+    "version": "2027.3.0",
     "title": "Responsible Data Science: Privacy, Fairness and Documentation",
-    "tagline": "Measure and reduce re-identification risk, release counts under a privacy budget, test synthetic data for leakage, audit a screening model for subgroup errors, and document a release so that someone else can rerun it",
-    "description": "Participants take the synthetic applicant data and eligibility-screening model of Yusr Housing Support Fund, a fictional public fund, through the checks a release needs: they measure re-identification risk and de-identify the table, publish differentially private counts under a budget, test a synthetic extract for leakage, audit subgroup errors against the bias types in SDAIA's AI Bias Reference Guide, and write the datasheet, model card and impact assessment a reviewer needs. Calibration and explanation are DS-305.",
+    "tagline": "Find the personal data, including the fund's own formats, measure and reduce re-identification risk, release counts that resist differencing, mask test data and filter outputs, audit a screening model with fairness metrics, keep the audit running after release, and document a release so that someone else can rerun it",
+    "description": "Participants take the synthetic applicant data and eligibility-screening model of a fictional public housing support fund through the checks a release needs: they detect personal data in fields and free text, including the fund's own identifier formats, choose release controls by guarantee and cost, measure re-identification risk and de-identify the table, publish differentially private counts, attack a minimum-group rule by differencing and defend it, mask a test copy that keeps formats and joins, and measure an output filter. They audit the model with fairness metrics by group and intersection, choose a criterion by the harm of each error, weigh two mitigations, set the scheduled output reviews and user training that keep the audit running, and write the datasheet, the intended-use and per-group performance statement, evidence-based risk scores and a rerun of a fairness claim. Synthetic data and multi-release privacy budgets are DS-405; calibration and explanation are DS-305.",
     "track": "data-science",
     "track_name": "Data Science Track",
     "level": 300,
@@ -28,8 +28,8 @@
     },
     "audience": "Practitioners. Data scientists and analysts who have completed the level 200 set or can show equivalent work: an analysis they framed, carried out and explained to a stakeholder.",
     "prerequisites": [
-      "DS-204 Machine Learning for Tabular Data: Baselines and Validation",
-      "DS-207 Responsible Data Practice and Conduct in Analytical Work",
+      "AE-201 Machine Learning Foundations and Model Evaluation",
+      "DS-207 Responsible Data Practice in Analytical Work",
       "Trains and evaluates a classifier in Python",
       "Computes error rates and confidence intervals for proportions",
       "Setup: a laptop CPU with uv, or Google Colab. No lab calls or downloads a model. See labs/README.md."
@@ -52,9 +52,9 @@
     "outcomes": [
       {
         "id": "LO1",
-        "text": "Distinguish pseudonymisation, de-identification, aggregation, synthetic data and differential privacy by the guarantee and cost of each, given five described data releases",
-        "level": "Awareness",
-        "evidence": "a decision table naming the fitting control and the residual risk for each"
+        "text": "Find the personal data in a table and its free text, including the fund's own identifier formats, and choose a release control by its guarantee and cost, given the applicant table and five described releases",
+        "level": "Applied",
+        "evidence": "detection rules with measured recall and precision, and a decision table naming the control, its cost and the residual risk for each release"
       },
       {
         "id": "LO2",
@@ -64,32 +64,32 @@
       },
       {
         "id": "LO3",
-        "text": "Compute differentially private counts and means and state the accuracy cost of a privacy budget, given three candidate budgets",
+        "text": "Compute differentially private counts and test a release rule against differencing attacks, stating what each defence costs in accuracy, given three candidate budgets and the fund's minimum-group query service",
         "level": "Applied",
-        "evidence": "error-against-budget curves and a recommended setting"
+        "evidence": "error-against-budget curves, a differencing attack with its audit, and a recommended setting"
       },
       {
         "id": "LO4",
-        "text": "Test a synthetic extract for analytic utility and membership-inference leakage, given a generator trained on the applicant table",
+        "text": "Prepare a masked test copy that keeps formats, check digits and joins, and measure an output filter's recall and precision before outputs leave the fund, given the applicant table and seeded draft outputs",
         "level": "Applied",
-        "evidence": "a utility and leakage report with a release recommendation"
+        "evidence": "a masked copy that passes the validators and the join test, and a filter report with a block-or-redact rule"
       },
       {
         "id": "LO5",
-        "text": "Audit a screening model for subgroup disparities, choose fairness criteria that fit the decision and evaluate two mitigations, given a scored test set with protected and intersectional attributes",
+        "text": "Audit a screening model with fairness metrics by group and intersection, choose the criterion that fits the decision, evaluate two mitigations and set the scheduled output reviews that keep the audit running, given a scored test set and a year of deployment records",
         "level": "Performance",
-        "evidence": "an audit report with disaggregated error rates, intervals and a recommendation"
+        "evidence": "an audit report with disaggregated metrics, intervals, a recommendation and a review schedule with its triggers"
       },
       {
         "id": "LO6",
-        "text": "Build the datasheet, model card and impact assessment a reviewer needs to judge and rerun a release, given the participant's capstone release",
+        "text": "Build the datasheet, the intended-use and per-group performance statement and the evidence-based risk scores a reviewer needs, and rerun a fairness claim to test its evidence, given the participant's capstone release",
         "level": "Performance",
-        "evidence": "a pack that a peer reruns and challenges, with a likelihood and impact score for each risk"
+        "evidence": "a pack that a peer reruns and challenges, with each risk score argued from a measured number"
       }
     ],
     "case_study": {
-      "name": "Yusr Housing Support Fund",
-      "summary": "Yusr Housing Support Fund is a fictional public fund that screens applications for housing support with an eligibility screening model, Ahliya. A researcher asks for an extract, the fund wants to publish district counts and a synthetic extract, and internal audit wants the model audited: participants take 60,000 synthetic applicant records, a linkable public register and 12,000 scored and reviewed applications through every check a release needs. All data is synthetic, generated with a fixed seed, and planted with the problems the labs find."
+      "name": "A public housing support fund",
+      "summary": "A fictional public housing support fund (the case organisation) screens applications for housing support with an eligibility screening model. A researcher asks for an extract, the fund wants to publish district counts and run a statistics service, developers want a test copy of the applicant table, and internal audit wants the model audited and monitored: participants take 60,000 synthetic applicant records, a linkable public register, 12,000 scored and reviewed applications and a year of deployment records through every check a release needs. All data is synthetic, generated with a fixed seed, and planted with the problems the labs find."
     },
     "days": [
       {
@@ -99,7 +99,7 @@
         "number": 1,
         "label": "Day 1",
         "title": "Find the personal data",
-        "subtitle": "Identifiers, classification, linkage and disclosure risk",
+        "subtitle": "Identifiers and the fund's own formats, release controls, linkage and disclosure risk",
         "shape": "4 sessions · 4 labs",
         "deck": "../slides/day1.html",
         "md": "../slides/day1.md",
@@ -108,12 +108,12 @@
           {
             "n": 1,
             "label": "Session 1",
-            "title": "Personal data in an analysis",
-            "summary": "Which applicant fields identify a person directly, which do it in combination, and which are sensitive",
+            "title": "Finding personal data, including the fund's own formats",
+            "summary": "Direct identifiers, quasi-identifiers and sensitive attributes, and detection rules for the identifier formats only the fund uses, measured for recall and precision",
             "outcomes": [
               "Tell direct identifiers, quasi-identifiers and sensitive attributes apart in a real table",
-              "Find identifiers hiding in free-text fields",
-              "Decide keep, drop or transform for each field against a stated purpose"
+              "Write detection rules for the fund's own identifier formats in fields and free text",
+              "Measure a detector's recall and precision on a labelled sample before trusting it"
             ],
             "lo": [
               "LO1"
@@ -121,8 +121,8 @@
             "minutes": 50,
             "lab": {
               "id": "1.1",
-              "title": "Tag the applicant fields (AI-off)",
-              "summary": "Tag each applicant field by identifiability and decide what to drop (AI-off).",
+              "title": "Tag the fields and detect the fund's formats (AI-off)",
+              "summary": "Tag each applicant field by identifiability, then write and measure detection rules for the fund's own identifier formats in case notes (AI-off).",
               "minutes": 25,
               "href": "../labs/D1_1_tag_each_applicant.ipynb",
               "steps": [
@@ -132,33 +132,33 @@
                 },
                 {
                   "text": "Tag each field by identifiability",
-                  "minutes": 8
-                },
-                {
-                  "text": "Find identifiers in the case notes",
                   "minutes": 6
                 },
                 {
-                  "text": "Keep, drop or transform, with a reason",
-                  "minutes": 6
+                  "text": "Find generic identifiers in the case notes",
+                  "minutes": 4
                 },
                 {
-                  "text": "Count what the purpose still needs",
-                  "minutes": 2
+                  "text": "Write detection rules for the fund's own formats",
+                  "minutes": 7
+                },
+                {
+                  "text": "Measure recall and precision on the labelled sample",
+                  "minutes": 5
                 }
               ],
-              "stretch": "Hash the national identifier and decide whether the hash is still personal data"
+              "stretch": "Send shape-only matches to a person instead of dropping them, and count the notes a person would read"
             }
           },
           {
             "n": 2,
             "label": "Session 2",
-            "title": "Classification and permitted use",
-            "summary": "The national classification levels, the secondary use rules, and five release controls by guarantee and cost",
+            "title": "Release controls: guarantee and cost",
+            "summary": "Five release controls compared by what each guarantees, what it costs the analysis and what it needs around it; the classification level is recalled, not taught",
             "outcomes": [
-              "Assign a national classification level to an extract from its impact",
-              "State when an extract may leave the fund under the secondary use rules",
-              "Match five release controls to their guarantee and their cost"
+              "Match a release to the control whose guarantee fits its use",
+              "Measure what a control costs the analysis before choosing it",
+              "Name the agreements, settings and output checks a control needs around it, and the risk that remains"
             ],
             "lo": [
               "LO1"
@@ -166,26 +166,30 @@
             "minutes": 50,
             "lab": {
               "id": "1.2",
-              "title": "Classify three extracts",
-              "summary": "Assign classification levels to three extracts and decide which may leave the fund.",
+              "title": "Five releases, five controls",
+              "summary": "Choose a control for five releases, price aggregation on three candidate tables, and add the settings and residual risk to each choice.",
               "minutes": 25,
-              "href": "../labs/D1_2_assign_classification_levels.ipynb",
+              "href": "../labs/D1_2_choose_release_controls.ipynb",
               "steps": [
                 {
-                  "text": "Read the three extracts",
+                  "text": "Read the five releases and what each user needs",
                   "minutes": 3
                 },
                 {
-                  "text": "Score the impact and the level of each",
+                  "text": "Match each release to a control and its guarantee",
                   "minutes": 7
                 },
                 {
-                  "text": "Decide which may leave the fund, and on what conditions",
-                  "minutes": 7
+                  "text": "Price aggregation: the cells a threshold of 10 removes from three tables",
+                  "minutes": 6
                 },
                 {
-                  "text": "Five releases, five controls: the decision table",
-                  "minutes": 8
+                  "text": "Add the agreement, setting and output check each release needs",
+                  "minutes": 5
+                },
+                {
+                  "text": "State the residual risk of each choice",
+                  "minutes": 4
                 }
               ],
               "stretch": "Rewrite the researcher's request so that it asks for the minimum necessary"
@@ -290,7 +294,7 @@
         "number": 2,
         "label": "Day 2",
         "title": "Release with less risk",
-        "subtitle": "Generalisation, differential privacy, budgets and synthetic data",
+        "subtitle": "Generalisation, differential privacy, differencing attacks, masked test data and output filters",
         "shape": "4 sessions · 4 labs",
         "deck": "../slides/day2.html",
         "md": "../slides/day2.md",
@@ -389,12 +393,12 @@
           {
             "n": 3,
             "label": "Session 3",
-            "title": "Budgets and composition",
-            "summary": "Sequential and parallel composition, bounded means, and one budget spread over several queries",
+            "title": "Differencing attacks on minimum-group rules",
+            "summary": "Two allowed answers that differ by one person beat a minimum-group rule; an overlap audit and noise each stop part of it",
             "outcomes": [
-              "Add up privacy loss under sequential and parallel composition",
-              "Release a bounded mean with a library",
-              "Allocate one budget across queries by need"
+              "Recover one person's value from two answers that each pass a minimum-group rule",
+              "Audit a new query or release against every earlier one for differences below the threshold",
+              "Compare fixed tables, rounding and noise as defences by what each stops and what it costs"
             ],
             "lo": [
               "LO3"
@@ -402,44 +406,44 @@
             "minutes": 50,
             "lab": {
               "id": "2.3",
-              "title": "Split one budget over four queries",
-              "summary": "Split one budget across four queries and justify the allocation.",
+              "title": "Attack the minimum-group rule",
+              "summary": "Recover applicants' decisions from the fund's statistics service through pairs of allowed queries, then add an overlap audit and noise and attack again.",
               "minutes": 25,
-              "href": "../labs/D2_3_split_one_budget.ipynb",
+              "href": "../labs/D2_3_differencing_attack.ipynb",
               "steps": [
                 {
-                  "text": "The four queries and their sensitivities",
-                  "minutes": 5
+                  "text": "Query the service and read its minimum-group rule",
+                  "minutes": 3
                 },
                 {
-                  "text": "An equal split and its errors",
+                  "text": "Recover one applicant's decision with a pair of queries",
                   "minutes": 6
                 },
                 {
-                  "text": "A split by need",
-                  "minutes": 7
+                  "text": "Run the attack on twenty targets and count the successes",
+                  "minutes": 5
                 },
                 {
-                  "text": "Check that the ledger adds up to the budget",
-                  "minutes": 4
+                  "text": "Add an audit that refuses overlapping queries, and attack again",
+                  "minutes": 6
                 },
                 {
-                  "text": "Justify the allocation",
-                  "minutes": 3
+                  "text": "Answer with noise and measure the attacker's accuracy",
+                  "minutes": 5
                 }
               ],
-              "stretch": "Work out what the same budget buys when the four queries are asked every month"
+              "stretch": "Pad the target with a large group (a tracker) and see whether the overlap audit still catches it"
             }
           },
           {
             "n": 4,
             "label": "Session 4",
-            "title": "Synthetic data and leakage",
-            "summary": "A synthetic extract generated column by column, its utility, and the tests that show it copies people",
+            "title": "Format-preserving masking and output filters",
+            "summary": "A test copy that keeps formats, check digits and joins, and a filter that checks outputs before they leave",
             "outcomes": [
-              "Generate a synthetic extract by sequential modelling",
-              "Measure its utility against the real table",
-              "Test it for record copying and membership inference"
+              "Mask identifiers with a keyed, deterministic replacement that keeps format, check digit and joins",
+              "Verify a masked copy: validators pass, joins hold, no original value remains",
+              "Measure an output filter's recall and precision on seeded outputs, and choose to block or redact"
             ],
             "lo": [
               "LO4"
@@ -447,33 +451,33 @@
             "minutes": 50,
             "lab": {
               "id": "2.4",
-              "title": "Test a synthetic extract",
-              "summary": "Generate a synthetic extract and test it with distance-to-closest-record and membership-inference checks.",
+              "title": "A masked test copy and an output filter",
+              "summary": "Mask the applicant table for the developers' test system, verify it, then measure an output filter on 300 seeded draft outputs.",
               "minutes": 25,
-              "href": "../labs/D2_4_generate_synthetic_extract.ipynb",
+              "href": "../labs/D2_4_masking_and_filters.ipynb",
               "steps": [
                 {
-                  "text": "Fit the generator at two settings",
-                  "minutes": 6
-                },
-                {
-                  "text": "Utility: marginals and a model trained on synthetic rows",
-                  "minutes": 6
-                },
-                {
-                  "text": "Distance to the closest record",
-                  "minutes": 6
-                },
-                {
-                  "text": "Membership inference",
-                  "minutes": 4
-                },
-                {
-                  "text": "Release recommendation",
+                  "text": "Read the developers' request and the validators",
                   "minutes": 3
+                },
+                {
+                  "text": "Write keyed, format-preserving replacements for three identifiers",
+                  "minutes": 7
+                },
+                {
+                  "text": "Mask the table and run the validators and the join test",
+                  "minutes": 5
+                },
+                {
+                  "text": "Run the output filter on the seeded outputs and measure it",
+                  "minutes": 6
+                },
+                {
+                  "text": "Choose block or redact for each kind of output",
+                  "minutes": 4
                 }
               ],
-              "stretch": "Plant one rare combination and see whether the generator reproduces it"
+              "stretch": "Find the rare records that stay recognisable after masking and decide what else the test copy needs"
             }
           }
         ]
@@ -485,7 +489,7 @@
         "number": 3,
         "label": "Day 3",
         "title": "Audit for fairness",
-        "subtitle": "Disaggregated errors, conflicting criteria, bias types and mitigation",
+        "subtitle": "Fairness metrics, conflicting criteria, mitigation and oversight after release",
         "shape": "4 sessions · 4 labs",
         "deck": "../slides/day3.html",
         "md": "../slides/day3.md",
@@ -494,12 +498,12 @@
           {
             "n": 1,
             "label": "Session 1",
-            "title": "Disaggregating errors",
-            "summary": "Error rates by group and by intersection, with intervals that say how much a small group can tell",
+            "title": "Fairness metrics by group and intersection",
+            "summary": "From AE-201's errors by slice to selection rate, false negative rate and precision by group and intersection, with intervals and counts",
             "outcomes": [
-              "Compute false negative and false positive rates by group with intervals",
-              "Slice by an intersection of two attributes",
-              "Report a small group without overclaiming"
+              "Compute selection rate, false negative rate, false positive rate and precision by group with intervals",
+              "Slice by an intersection of two attributes and mark the cells too small to read",
+              "Report each criterion's gap with its interval, without overclaiming"
             ],
             "lo": [
               "LO5"
@@ -507,30 +511,30 @@
             "minutes": 50,
             "lab": {
               "id": "3.1",
-              "title": "Error rates with intervals",
-              "summary": "Compute error rates by gender, region and nationality with intervals.",
+              "title": "Fairness metrics with intervals",
+              "summary": "Compute four fairness metrics by gender, region and nationality with intervals, then one intersection and the cells too small to read.",
               "minutes": 25,
               "href": "../labs/D3_1_compute_error_rates.ipynb",
               "steps": [
                 {
                   "text": "Confusion counts by group",
-                  "minutes": 6
+                  "minutes": 5
                 },
                 {
-                  "text": "Rates with Wilson intervals",
-                  "minutes": 7
+                  "text": "Four metrics with Wilson intervals",
+                  "minutes": 8
                 },
                 {
                   "text": "One intersection",
-                  "minutes": 6
+                  "minutes": 5
                 },
                 {
                   "text": "Mark the cells too small to read",
                   "minutes": 3
                 },
                 {
-                  "text": "One sentence per finding",
-                  "minutes": 3
+                  "text": "One sentence per criterion's gap",
+                  "minutes": 4
                 }
               ],
               "stretch": "Rebuild the table with Fairlearn's MetricFrame and compare"
@@ -540,10 +544,10 @@
             "n": 2,
             "label": "Session 2",
             "title": "Criteria that conflict",
-            "summary": "Demographic parity, equal opportunity and predictive parity, why they conflict, and how to choose",
+            "summary": "Why demographic parity, equal opportunity and predictive parity conflict when base rates differ, and choosing by harm",
             "outcomes": [
-              "Compute demographic parity, equal opportunity and predictive parity gaps",
-              "Show why they cannot all hold when base rates differ",
+              "Show why the criteria cannot all hold when base rates differ",
+              "Force one criterion with group thresholds and measure what the others do",
               "Choose a criterion from the harm of each kind of error"
             ],
             "lo": [
@@ -558,7 +562,7 @@
               "href": "../labs/D3_2_show_two_fairness.ipynb",
               "steps": [
                 {
-                  "text": "Three gaps at the current threshold",
+                  "text": "Base rates and the three gaps at one threshold",
                   "minutes": 6
                 },
                 {
@@ -580,12 +584,12 @@
           {
             "n": 3,
             "label": "Session 3",
-            "title": "Bias across the lifecycle",
-            "summary": "Where in the lifecycle a bias enters, its name in the national guide, and the check that tells two apart",
+            "title": "Oversight after release: scheduled output reviews and user training",
+            "summary": "A schedule of output reviews by group, an audit sample drawn by lot, trigger rules with owners, and training for the score's users",
             "outcomes": [
-              "Place a finding in a stage of the AI system lifecycle",
-              "Name its bias type from the national bias guide",
-              "Run the check that separates two neighbouring types"
+              "Set a schedule of output reviews by group, with a trigger that tells a real change from noise",
+              "Size an audit sample drawn by lot so that error rates by group can be read",
+              "Write what the users of a score are trained on: intended use, per-group limits and when not to rely on it"
             ],
             "lo": [
               "LO5"
@@ -593,29 +597,33 @@
             "minutes": 50,
             "lab": {
               "id": "3.3",
-              "title": "Five findings, five types",
-              "summary": "Map five findings to bias types in the national guide.",
+              "title": "A year of output reviews",
+              "summary": "Run a year of monthly output reviews on the screening model's deployment records, find the month a trigger fires, read the audit sample and write the training note.",
               "minutes": 25,
-              "href": "../labs/D3_3_map_five_findings.ipynb",
+              "href": "../labs/D3_3_output_reviews.ipynb",
               "steps": [
                 {
-                  "text": "Read the five findings",
+                  "text": "Read the deployment records and the review schedule",
                   "minutes": 3
                 },
                 {
-                  "text": "Run the evidence check for each",
-                  "minutes": 12
-                },
-                {
-                  "text": "Map each to a type and a stage",
+                  "text": "Monthly selection rates by group with intervals",
                   "minutes": 6
                 },
                 {
-                  "text": "Check the mapping",
-                  "minutes": 4
+                  "text": "Apply two trigger rules and find when each fires",
+                  "minutes": 6
+                },
+                {
+                  "text": "Error rates by group from the audit sample, by quarter",
+                  "minutes": 5
+                },
+                {
+                  "text": "Size the audit sample and write the training note",
+                  "minutes": 5
                 }
               ],
-              "stretch": "Write the sixth finding you would look for next, and its check"
+              "stretch": "Find the smallest monthly audit sample that still detects the change within one quarter"
             }
           },
           {
@@ -668,7 +676,7 @@
         "number": 4,
         "label": "Day 4",
         "title": "Document and assess",
-        "subtitle": "Datasheets, model cards, impact assessment and review by a peer",
+        "subtitle": "Datasheets, intended use and per-group performance, risk scores from evidence, and a fairness claim rerun",
         "shape": "4 sessions · 4 labs",
         "deck": "../slides/day4.html",
         "md": "../slides/day4.md",
@@ -722,12 +730,12 @@
           {
             "n": 2,
             "label": "Session 2",
-            "title": "Model cards",
-            "summary": "A model card with intended use, disaggregated results and the fairness criterion it was held to",
+            "title": "Intended use and per-group performance",
+            "summary": "Starting from AE-201's model card: the intended and out-of-scope uses, performance by group and intersection with counts and intervals, and the fairness criterion with its cost",
             "outcomes": [
-              "Write the intended and out-of-scope uses of a model",
-              "Report disaggregated results with intervals",
-              "State the fairness criterion and what it costs"
+              "Write the intended use as a decision, a population and a threshold, and the out-of-scope uses someone will try",
+              "Report performance by group and intersection with counts and intervals, against the outcome that matters",
+              "State the fairness criterion, the remaining gap and what the mitigation costs"
             ],
             "lo": [
               "LO6"
@@ -735,8 +743,8 @@
             "minutes": 50,
             "lab": {
               "id": "4.2",
-              "title": "The model card of Ahliya",
-              "summary": "Write a model card with disaggregated results and intended use.",
+              "title": "The screening model's intended use and per-group results",
+              "summary": "Write the intended-use and per-group performance sections of the screening model's card, with the fairness criterion and its cost.",
               "minutes": 25,
               "href": "../labs/D4_2_write_model_card.ipynb",
               "steps": [
@@ -767,11 +775,11 @@
           {
             "n": 3,
             "label": "Session 3",
-            "title": "Impact assessment",
-            "summary": "Risks scored on the national framework: likelihood, impact, level, treatment, residual risk and a reviewer",
+            "title": "Risk scores argued from evidence",
+            "summary": "Applying the national framework's scales from FN-106 and the impact assessment from DS-207: each likelihood, impact, treatment and residual risk argued from a measured number",
             "outcomes": [
-              "Score a risk's likelihood and impact on the national framework's scales",
-              "Choose a treatment and score the residual risk",
+              "Argue a risk's likelihood and impact from a measured number: k, epsilon, a measured disparity",
+              "Choose a treatment and score the residual risk from a new measurement",
               "Name a human reviewer for every high risk"
             ],
             "lo": [
@@ -812,12 +820,12 @@
           {
             "n": 4,
             "label": "Session 4",
-            "title": "Review by someone else",
-            "summary": "A colleague's result rerun from their notebook and data, and the documentation gaps that changed it",
+            "title": "Evidence behind a fairness claim",
+            "summary": "A colleague's fairness claim rerun from their notebook and data: what evidence the claim needs, and the undocumented choices that changed it",
             "outcomes": [
-              "Rerun a colleague's result from their notebook and data",
-              "Find the undocumented choices that change a number",
-              "Record documentation gaps that a reviewer can act on"
+              "List the evidence a fairness claim must carry: metric, groups, threshold, rows, labels, interval and seed",
+              "Rerun a colleague's claim and find the undocumented choices that change it",
+              "Record gaps that the author can act on, and state the corrected claim"
             ],
             "lo": [
               "LO6"
@@ -825,8 +833,8 @@
             "minutes": 50,
             "lab": {
               "id": "4.4",
-              "title": "Rerun a peer's result",
-              "summary": "Rerun one result from a peer's day 2 or day 3 notebook and record the documentation gaps.",
+              "title": "Rerun a fairness claim",
+              "summary": "Rerun a peer's fairness claim from their notebook and data, find the choices that move it and state the corrected claim.",
               "minutes": 25,
               "href": "../labs/D4_4_rerun_one_result.ipynb",
               "steps": [
@@ -863,7 +871,7 @@
         "number": null,
         "label": "Capstone",
         "title": "Capstone: the release pack",
-        "subtitle": "Ten-minute reviews of the Sabeel Scholarship Fund release pack, with one disparity recomputed live",
+        "subtitle": "Ten-minute reviews of the scholarship fund's release pack, with one disparity recomputed live",
         "shape": "",
         "deck": "../slides/capstone.html",
         "md": "../slides/capstone.md",
@@ -872,8 +880,8 @@
       }
     ],
     "capstone": {
-      "summary": "A release pack for a second synthetic case (a scholarship allocation model): treated extract, fairness audit, datasheet, model card and impact assessment, in a public repository whose README reports measured risk, utility and disparities, defended in a ten-minute review",
-      "submission": "A link to a public GitHub repository holding the release pack for the Sabeel Scholarship Fund case: the treated extract with its release log, the fairness audit with disaggregated error rates and intervals, the datasheet, the model card and the impact assessment, with a README that reports the measured risk, utility and disparities and how to rerun them. The commit history is part of the evidence. Then a ten-minute review in which the assessor picks a slice and the participant recomputes one disparity live.",
+      "summary": "A release pack for a second synthetic case (a scholarship allocation model): treated extract, public counts with a differencing check, fairness audit with a review schedule, datasheet, intended-use and per-group performance statement and evidence-based risk scores, in a public repository whose README reports measured risk, utility and disparities, defended in a ten-minute review",
+      "submission": "A link to a public GitHub repository holding the release pack for the capstone's scholarship fund case: the treated extract with its release log, the public counts with their differencing check, the fairness audit with disaggregated metrics, intervals and a review schedule, the datasheet, the intended-use and per-group performance statement and the risk scores argued from evidence, with a README that reports the measured risk, utility and disparities and how to rerun them. The commit history is part of the evidence. Then a ten-minute review in which the assessor picks a slice and the participant recomputes one disparity live.",
       "talk_minutes": 10,
       "qa_minutes": null,
       "rubric": [
@@ -919,10 +927,11 @@
         ]
       },
       {
-        "slot": "Synthetic tabular data",
+        "slot": "Personal data detection and masking",
         "examples": [
-          "Synthetic Data Vault",
-          "synthpop"
+          "Presidio",
+          "regular expressions with validation",
+          "keyed format-preserving replacement"
         ]
       },
       {
@@ -970,10 +979,6 @@
             "url": "https://sdaia.gov.sa/en/SDAIA/about/Documents/ai-principles.pdf"
           },
           {
-            "title": "AI Bias Reference Guide, first edition (SDAIA, May 2026)",
-            "url": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/EN-AI-BIAS.pdf"
-          },
-          {
             "title": "National AI Risk Management Framework, full text in Arabic (SDAIA, April 2026)",
             "url": "https://sdaia.gov.sa/ar/MediaCenter/KnowledgeCenter/ResearchLibrary/ExecutiveSummaryAr.pdf"
           },
@@ -995,8 +1000,20 @@
             "url": "https://www.cis.upenn.edu/~aaroth/Papers/privacybook.pdf"
           },
           {
-            "title": "Nowok, Raab and Dibben, synthpop: Bespoke Creation of Synthetic Data in R (Journal of Statistical Software, 2016)",
-            "url": "https://www.jstatsoft.org/article/view/v074i11"
+            "title": "Denning, Denning and Schwartz, The tracker: a threat to statistical database security (ACM Transactions on Database Systems, 1979)",
+            "url": "https://dl.acm.org/doi/10.1145/320064.320069"
+          },
+          {
+            "title": "Desai, Ritchie and Welpton, Five Safes: designing data access for research (UWE Bristol, 2016)",
+            "url": "https://uwe-repository.worktribe.com/output/914745"
+          },
+          {
+            "title": "NIST SP 800-38G Rev. 1, Methods for Format-Preserving Encryption (draft)",
+            "url": "https://csrc.nist.gov/pubs/sp/800/38/g/r1/2pd"
+          },
+          {
+            "title": "Brown, Cai and DasGupta, Interval Estimation for a Binomial Proportion (Statistical Science, 2001)",
+            "url": "https://doi.org/10.1214/ss/1009213286"
           },
           {
             "title": "Kleinberg, Mullainathan and Raghavan, Inherent Trade-Offs in the Fair Determination of Risk Scores",
@@ -1024,6 +1041,10 @@
         "group": "Tools",
         "items": [
           {
+            "title": "Presidio, personal data detection and anonymisation",
+            "url": "https://presidio.dataprivacystack.org/"
+          },
+          {
             "title": "OpenDP library documentation",
             "url": "https://docs.opendp.org/"
           },
@@ -1038,14 +1059,6 @@
           {
             "title": "sdcMicro on CRAN",
             "url": "https://cran.r-project.org/package=sdcMicro"
-          },
-          {
-            "title": "synthpop on CRAN",
-            "url": "https://cran.r-project.org/package=synthpop"
-          },
-          {
-            "title": "Synthetic Data Vault documentation",
-            "url": "https://docs.sdv.dev/sdv"
           },
           {
             "title": "AI Fairness 360",

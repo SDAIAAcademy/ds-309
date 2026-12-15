@@ -1,0 +1,12 @@
+{
+ "validators_pass": {
+  "applicant_id": true,
+  "national_id": true,
+  "case_reference": true
+ },
+ "payments_joined": 8000,
+ "case_serial_matches_applicant": true,
+ "distinct_values_kept": true,
+ "applicant_ids_left": 0,
+ "national_ids_equal_to_a_real_one": 324
+}

@@ -20,18 +20,18 @@
  "R3": {
   "likelihood": 3,
   "impact": 2,
-  "why": "Monthly refreshes are already requested and small districts carry a 3.1% error at epsilon 0.5.",
+  "why": "Small districts carry a 3.1% relative error at epsilon 0.5, about two applicants, and readers compare districts month to month.",
   "treatment": "mitigate",
-  "control": "a yearly budget ledger signed by the data protection officer, and error margins printed on the dashboard",
+  "control": "the expected error printed beside each count, and epsilon 0.5 per release fixed in the release log",
   "residual_likelihood": 2,
   "residual_impact": 2
  },
  "R4": {
-  "likelihood": 2,
+  "likelihood": 3,
   "impact": 3,
-  "why": "Only a regeneration with a different setting copies rows, and the leaf-one setting copied 92.8% of them.",
+  "why": "Two allowed queries recovered the decision of 20 of 20 targets; anyone who knows a neighbour's birth date can do it.",
   "treatment": "mitigate",
-  "control": "the leakage tests of Lab 2.4 as a release gate for every regeneration",
+  "control": "noise at epsilon 0.5 on every answer, the same answer to a repeated query, and no exact free queries",
   "residual_likelihood": 1,
   "residual_impact": 3
  }

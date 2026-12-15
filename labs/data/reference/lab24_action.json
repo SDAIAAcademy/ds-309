@@ -1,0 +1,18 @@
+{
+ "export": [
+  "block",
+  "the rest of the row still describes the person: district, household, employment, decision"
+ ],
+ "report": [
+  "block",
+  "a person in a report means the analysis went wrong; fix the query, not the sentence"
+ ],
+ "label": [
+  "redact",
+  "the identifier is the only personal part; the count stays useful"
+ ],
+ "reply": [
+  "redact",
+  "the reference is the only personal part, and the reply must still go"
+ ]
+}

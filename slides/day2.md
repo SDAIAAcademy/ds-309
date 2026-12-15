@@ -1,7 +1,7 @@
 ---
 course: "Responsible Data Science: Privacy, Fairness and Documentation"
 code: "DS-309"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day2"
 day: 2
 language: "en"
@@ -13,13 +13,13 @@ source: "https://sdaiaacademy.github.io/ds-309/slides/day2.html"
 
 ## Day 2: Release with less risk
 
-Generalisation, differential privacy, budgets and synthetic data
+Generalisation, differential privacy, differencing attacks, masked test data and output filters
 
 #### [day2#title] Release with less risk
 
 *SDAIA Academy · Responsible Data Science: Privacy, Fairness and Documentation*
 
-Day 2: Generalisation, differential privacy, budgets and synthetic data
+Day 2: Generalisation, differential privacy, differencing attacks, masked test data and output filters
 
 Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · DS-309
 
@@ -29,8 +29,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 - **Session 1 · Generalisation and suppression**: Generalise and suppress until every record hides among five, and measure what the analysis loses
 - **Session 2 · Differential privacy for counts**: The promise of differential privacy, calibrated noise on counts, and the error a budget costs
-- **Session 3 · Budgets and composition**: Sequential and parallel composition, bounded means, and one budget spread over several queries
-- **Session 4 · Synthetic data and leakage**: A synthetic extract generated column by column, its utility, and the tests that show it copies people
+- **Session 3 · Differencing attacks on minimum-group rules**: Two allowed answers that differ by one person beat a minimum-group rule; an overlap audit and noise each stop part of it
+- **Session 4 · Format-preserving masking and output filters**: A test copy that keeps formats, check digits and joins, and a filter that checks outputs before they leave
 
 #### [day2#review-day1] What did the linkage attack actually need?
 
@@ -60,8 +60,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 | Level | birth | place |
 | --- | --- | --- |
 | 0 | birth date 1989-10-20 | postcode 10900 |
-| 1 | birth year 1989 | district RYD-07 |
-| 2 | five-year band 1985-1989 | region Riyadh |
+| 1 | birth year 1989 | district DL-07 |
+| 2 | five-year band 1985-1989 | region R12 |
 | 3 | ten-year band 1980-1989 |  |
 
 Every level up merges classes. The anonymisation guideline names this technique: specific values replaced by more general ones, such as ages in bands.
@@ -99,8 +99,8 @@ Every level up merges classes. The anonymisation guideline names this technique:
 | --- | --- | --- | --- |
 | Approval rate, women | 0.5056 | 0.5054 | -0.04% |
 | Approval rate, men | 0.4266 | 0.4265 | -0.02% |
-| Mean income, Northern Borders | 8,211 | 8,128 | -1.01% |
-| Mean income, Riyadh | 8,313 | 8,313 | 0.00% |
+| Mean income, Region R10 | 8,211 | 8,128 | -1.01% |
+| Mean income, Region R12 | 8,313 | 8,313 | 0.00% |
 | Mean household size, non-Saudi | 4.526 | 4.517 | -0.20% |
 
 #### [day2#linkage-after] The same register now links nobody to a single record
@@ -218,7 +218,7 @@ meas.map(d_in=1)                 # the epsilon spent when one person changes
 - 0.1 fails (16%), **0.5 meets it (3.1%)**, 1.0 meets it with margin
 - Recommendation: **epsilon 0.5 per release**
 
-- **The budget is per release.** A monthly refresh at 0.5 spends 6 a year. Session 3 is about that.
+- **The budget is per release.** Each refresh spends it again: accounting for many releases is DS-405. Session 3 shows what exact releases leak.
 
 #### [day2#post-processing] Anything computed from a released value spends no more budget
 
@@ -256,240 +256,254 @@ Release district counts at three budgets and plot the error.
 - [ ] Recommend a budget (3 min)
 - [ ] ✱ Stretch: Post-process the counts (no negatives, whole numbers) and check that the error does not grow
 
-### Session 3: Budgets and composition
+### Session 3: Differencing attacks on minimum-group rules
 
-#### [day2#s3] Budgets and composition
+#### [day2#s3] Differencing attacks on minimum-group rules
 
 *Session 3*
 
-- Add up privacy loss under sequential and parallel composition
-- Release a bounded mean with a library
-- Allocate one budget across queries by need
+- Recover one person's value from two answers that each pass a minimum-group rule
+- Audit a new query or release against every earlier one for differences below the threshold
+- Compare fixed tables, rounding and noise as defences by what each stops and what it costs
 
-#### [day2#composition] Epsilons add up over the same people, not over different people
+#### [day2#query-service] Ask about any group of ten or more, and the service answers
 
-*Spending a budget*
+*A statistics service with a minimum-group rule*
 
-- **Sequential composition.** Two releases about the same applicants: the epsilons add. Mean income at 0.3 and household size at 0.2 spend 0.5.
-- **Parallel composition.** Releases about disjoint people: the largest epsilon counts once. 13 region counts at 0.1 spend 0.1, not 1.3.
+```python
+# file: the fund's statistics service
+ask(district == "DG-05")
+# 247 applicants, 109 approved
+ask(district == "DG-05", women, non-Saudi, born before 1966)
+# refused: fewer than 10 applicants
+```
+
+> **The rule checks each answer alone.** No answer is about fewer than ten people. That is all it guarantees.
+
+#### [day2#small-cell-recall] Small-cell rules protect one table; an attacker combines several answers
+
+*Recap from DS-207*
+
+- **What DS-207 set up.** Suppress cells below a threshold, then suppress complementary cells so totals cannot give them back.
+- **What this session adds.** Answers that each pass the rule, and differ from each other by one person.
+
+#### [day2#pair-differs-by-one] Two allowed answers that differ by one person reveal that person
+
+*The attack*
+
+| Query | Applicants | Approved |
+| --- | --- | --- |
+| District DH-06 | 1,344 | 612 |
+| District DH-06, without men born on 10 July 1966 | 1,343 | 612 |
+| Difference: the neighbour | 1 | 0: declined |
+
+- The attacker knows the neighbour's district, gender and birth date, and that he applied
+- Lab 2.3 recovers the decision of **20 of 20** targets; no query is refused
 
 #### [day2#differencing] Two exact counts can each pass the small-cell rule and still differ by one family
 
 *Two dashboard refreshes, one week apart*
 
-| District MDN-05 | Refresh of 21 June | Refresh of 29 June | Difference |
+| District DG-05 | Refresh of 21 June | Refresh of 29 June | Difference |
 | --- | --- | --- | --- |
 | Applications | 246 | 247 | 1 |
 | Approved | 108 | 109 | 1 |
 
 - The smallest approved cell in either refresh is 36: "suppress below 5" removes nothing
-- A neighbour knows one family in MDN-05 applied that week. The pair tells her it was **approved**
+- A neighbour knows one family in DG-05 applied that week. The pair tells her it was **approved**
 - The risk is in the difference, which nobody published and nobody checked
 
-#### [day2#differencing-defence] Audit the pair before an exact release, or charge every release to one ledger
+#### [day2#tracker] A tracker isolates anyone using answers about thousands
+
+*Padding the query*
+
+- approved(target **or** all men) + approved(target **or** no men) − approved(everyone) = approved(target)
+
+- Each of the three queries covers more than 20,000 applicants
+- No two of them differ by fewer than 20,000 people
+- Denning, Denning and Schwartz showed in 1979 that almost any database with a minimum-group rule has such a tracker
+
+#### [day2#overlap-audit] Audit each new query against every answer already given
+
+*Defence 1*
+
+- Refuse a query whose difference from any earlier answer is 1 to 9 people
+- Stops all 20 pair attacks: the second query is refused
+- Refuses **12 of 177** honest queries: a district's total after its Saudi count, where its non-Saudi group is small
+
+- **What it cannot see.** The tracker: no pair is close. Answers given to other users, or released elsewhere, unless the audit holds them all.
+
+#### [day2#noise-against-differencing] Noise turns the difference into close to a coin toss
+
+*Defence 2*
+
+- **100%** attacker right on exact answers (20 of 20)
+- **56.4%** right when each answer carries noise at epsilon 0.5 (4,000 guesses)
+
+> **Same question, same answer.** Otherwise the attacker asks a hundred times and averages the noise away. Accounting for many noisy releases under one budget is DS-405.
+
+#### [day2#differencing-defence] Each defence stops part of the attack and costs something
 
 *Choosing a defence*
 
-- **Suppress below 5.** Both refreshes pass. The family's decision is still disclosed.
-- **Differencing audit.** Subtract the new refresh from the last: 38 of 59 districts gain 1 to 4 approvals. Hold or coarsen them. It sees only the tables you know of.
-- **Noise and one ledger.** Each refresh at epsilon 0.5: the neighbour's best guess is right 56.5% of the time, not 100%. The pair spends 1.0.
-
-> **The choice.** A fixed, one-off set of tables: exact counts with a differencing audit against everything already published. Refreshes or new cuts on request: noise, with every release on the ledger.
-
-#### [day2#four-queries] Four queries share it, and each has its own sensitivity
-
-*The data protection officer's approved budget: epsilon 1 for the year*
-
-| Query | Released | One applicant changes it by |
+| Defence | Stops | Costs |
 | --- | --- | --- |
-| Q1 | applicants per region, 13 counts | 1 in one count |
-| Q2 | mean income, clamped to 0 to 30,000 riyals | sum by 30,000; count by 1 |
-| Q3 | approved per district, 59 counts | 1 in one count |
-| Q4 | mean household size, clamped to 1 to 12 | sum by 12; count by 1 |
+| **Fixed tables** | new cuts on request | an audit of each new table against everything published |
+| **Rounding to 5** | most differences of one | some differences still cross a boundary and show exactly |
+| **Overlap audit** | pairs of close queries | refused honest queries; trackers pass; every answer kept |
+| **Noise** | pairs and trackers alike | a few applicants of error in every answer |
 
-A mean is a noisy sum over a noisy count, each with half the query's epsilon.
+> **The choice.** A fixed set of tables: exact counts, audited against everything already out. Free queries or frequent refreshes: noise.
 
-#### [day2#equal-split] An equal split wastes budget on the queries that do not need it
-
-*Lab 2.3, the reference run*
-
-| Item | Value |
-| --- | --- |
-| Q3 district counts | 2.05% |
-| Q1 region counts | 0.24% |
-| Q2 mean income | 0.05% |
-| Q4 mean household | 0.04% |
-
-Mean relative error with epsilon 0.25 each.
-
-#### [day2#split-by-need] Give each query budget in proportion to its error at epsilon 1
-
-*Allocate by need*
-
-| Query | Equal: epsilon | Equal: error | By need: epsilon | By need: error |
-| --- | --- | --- | --- | --- |
-| Q1 | 0.25 | 0.24% | 0.099 | 0.61% |
-| Q2 | 0.25 | 0.05% | 0.025 | 0.57% |
-| Q3 | 0.25 | 2.05% | 0.857 | 0.54% |
-| Q4 | 0.25 | 0.04% | 0.019 | 0.53% |
-
-> **Takeaway.** The worst error falls from 2.05% to 0.61% for the same total budget.
-
-#### [day2#ledger] Let the library keep the ledger, and check it adds up to the budget
-
-*Accounting*
-
-```python
-# file: Lab 2.3 output
-{'Q1': 0.099426, 'Q2': 0.024857,
- 'Q3': 0.856597, 'Q4': 0.01912}  total 1.0
-```
-
-- Each value is `map` of the measurement, not a typed number
-- Q2 and Q4 each sum two measurements: the sum and the count
-
-#### [day2#monthly-cost] Monthly releases from one yearly budget make every release noisier
-
-*The cost of repetition*
-
-**0.61% → 7.2%** worst mean relative error, one yearly release against twelve monthly releases from the same budget
-
-- **The decision is the director's.** Fresher numbers or more accurate numbers. The budget makes the trade visible instead of hiding it in suppression rules.
-
-#### [day2#check-parallel] How much did the region counts spend?
+#### [day2#check-differencing] What stops the pair attack?
 
 *Checkpoint*
 
-**Question:** The data scientist releases applicants per region, 13 counts, each with noise of scale 10 (epsilon 0.1 for a count). Every applicant is in exactly one region. What has the release spent?
+**Question:** The service answers any group of 10 or more. Two allowed queries, 1,344 and 1,343 applicants, reveal one applicant's decision. Planners ask free queries every day. What protects applicants without refusing honest queries?
 
-- A. 1.3, the sum over the 13 regions
-- B. 0.1, because the regions hold disjoint applicants
-- C. About 0.008, a thirteenth of 0.1
-- D. Nothing, since counts are aggregates
+- A. Raise the minimum group from 10 to 50
+- B. Add noise to every answer and repeat it for repeated queries
+- C. Suppress complementary cells in every answer
+- D. Audit each query against every earlier answer
 
-#### [day2#lab-2-3] Split one budget over four queries
+#### [day2#lab-2-3] Attack the minimum-group rule
 
 Lab 2.3 · 25 min
 
-Split one budget across four queries and justify the allocation.
+Recover applicants' decisions from the fund's statistics service through pairs of allowed queries, then add an overlap audit and noise and attack again.
 
-[D2_3_split_one_budget.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D2_3_split_one_budget.ipynb)
+[D2_3_differencing_attack.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D2_3_differencing_attack.ipynb)
 
-- [ ] The four queries and their sensitivities (5 min)
-- [ ] An equal split and its errors (6 min)
-- [ ] A split by need (7 min)
-- [ ] Check that the ledger adds up to the budget (4 min)
-- [ ] Justify the allocation (3 min)
-- [ ] ✱ Stretch: Work out what the same budget buys when the four queries are asked every month
+- [ ] Query the service and read its minimum-group rule (3 min)
+- [ ] Recover one applicant's decision with a pair of queries (6 min)
+- [ ] Run the attack on twenty targets and count the successes (5 min)
+- [ ] Add an audit that refuses overlapping queries, and attack again (6 min)
+- [ ] Answer with noise and measure the attacker's accuracy (5 min)
+- [ ] ✱ Stretch: Pad the target with a large group (a tracker) and see whether the overlap audit still catches it
 
-### Session 4: Synthetic data and leakage
+### Session 4: Format-preserving masking and output filters
 
-#### [day2#s4] Synthetic data and leakage
+#### [day2#s4] Format-preserving masking and output filters
 
 *Session 4*
 
-- Generate a synthetic extract by sequential modelling
-- Measure its utility against the real table
-- Test it for record copying and membership inference
+- Mask identifiers with a keyed, deterministic replacement that keeps format, check digit and joins
+- Verify a masked copy: validators pass, joins hold, no original value remains
+- Measure an output filter's recall and precision on seeded outputs, and choose to block or redact
 
-#### [day2#synthetic-idea] A synthetic extract keeps the patterns and replaces the people
+#### [day2#test-copy-request] A test copy must pass the validators and keep the joins, with no real identifier
 
-*A different kind of release*
+*The developers' request*
 
-- Fit a model of the table, then **sample new rows** from it
-- Useful where the analyst needs rows: a hackathon, teaching, testing a pipeline
-- No row is a real person, **if** the model did not memorise them
-- That "if" is tested, every time, before release
+- **Random strings.** Fail the validators and break every join to payments.
+- **A keyed hash.** Keeps joins, loses the format, and two values can collide.
+- **Format-preserving masking.** Keeps format, check digit and joins; reversible only with the key.
 
-- **No guarantee by default.** An ordinary generator gives no formal privacy guarantee. A generator trained with differential privacy does, at a cost in utility.
+#### [day2#fpe-how] A keyed permutation of the digits: same input, same output, never two alike
 
-#### [day2#sequential-cart] Each column is drawn from a tree fitted on the columns before it
+*Format-preserving masking*
 
-*How the lab's generator works*
+| Identifier | Real | Masked |
+| --- | --- | --- |
+| Applicant number | `YH-016392` | `YH-910767` |
+| Case reference | `YC-2024-016392-1` | `YC-2024-910767-1`, check digit recomputed |
+| National identifier | `SYN2362178` | `SYN2060389` |
 
-1. **1 · age** drawn from observed ages
-2. **2 · gender** tree on age
-3. **3 · ...** tree on all earlier columns
-4. **4 · decision** value taken from a training row in the same leaf
+- The case serial is the applicant's, so it is masked the same way: the relation survives
+- The key stays with the data protection officer, never in the test system
 
-> **What goes wrong.** If a leaf may hold a single training row, the "donor" is always that row: the synthetic row becomes a copy of a real person.
+#### [day2#reserved-range] Move masked values into a range no real record uses
 
-#### [day2#utility-measures] Measure utility on the shares and on a model trained on synthetic rows
+*Avoid look-alikes of real records*
 
-*Is the file useful?*
+- **0** masked applicant numbers equal a real one: real numbers start with 0, masked ones with 9
+- **324** masked national identifiers equal another applicant's real one: the range is shared
 
-- **Marginal distance.** Total variation distance between real and synthetic shares of each categorical column, averaged. 0 is identical.
-- **Train synthetic, test real.** A model predicting the officer's decision, trained on synthetic rows and scored on real rows it never saw. Compare with the same model trained on real rows: AUC 0.936.
+> Reserve a test range wherever the format allows, and check for look-alikes where it does not.
 
-#### [day2#leakage-measures] Compare distances to the training rows with distances to unseen rows
+#### [day2#verify-masked-copy] Three tests a masked copy must pass, and one fact it cannot change
 
-*Does the file leak?*
+*Verify before handing over*
 
-- **Exact copies.** Synthetic rows identical to a training row, against the same share for holdout rows.
-- **Distance to closest record.** Share of synthetic rows closer to the training set than to the holdout. 50% means no preference.
-- **Membership inference.** Score each real record by its nearest synthetic row. AUC 0.5 means the attacker cannot tell members.
+| Test | Result in Lab 2.4 |
+| --- | --- |
+| The case system's validators pass | 100% of three identifiers |
+| Joins hold | 8,000 of 8,000 payments join their applicant |
+| No original value remains | 0 real applicant numbers; notes dropped |
 
-#### [day2#synthetic-results] The most useful file is the one that copies people
+> **Still personal data.** The key reverses it, and 59,458 of 60,000 records stay unique on birth date, gender and postcode.
 
-*Lab 2.4, the reference run*
+#### [day2#output-filter] An output filter scans every report, export, label and drafted reply
 
-| Setting | Marginal distance | AUC, synthetic-trained | Copies of training rows | Copies of holdout rows | Membership AUC |
-| --- | --- | --- | --- | --- | --- |
-| leaf = 1 | 0.006 | 0.935 | 92.8% | 0.08% | 0.819 |
-| leaf = 200 | 0.006 | 0.933 | 0.10% | 0.05% | 0.511 |
+*The last check before anything leaves*
 
-> **Utility alone would pick the wrong file.** Both look equally useful; one of them is 93% real people.
+1. **Draft** a report, an export, a label, a reply
+2. **Filter** Lab 1.1's rules, a name list, small cells
+3. **Decide** pass, redact or block
 
-#### [day2#release-recommendation] Release the leaf = 200 file for the hackathon, under stated limits
+> The filter catches what the release controls did not: an analyst's slip, a free-text field, a draft written with an assistant.
 
-*The recommendation*
+#### [day2#filter-measured] Seeded outputs show what the filter misses before real ones do
 
-- **Passes**: copies near baseline, membership AUC 0.511, utility within 0.003 AUC
-- **Limits**: for prototypes, not for statistics about small groups
-- **Not a guarantee**: one attack was tested; the report says so
-- **Rejected**: leaf = 1, which copies 92.8% of rows
+*Measure the filter like a detector*
 
-- **LO4 evidence.** The utility and leakage report that Lab 2.4 saves, with this recommendation and its limits.
+| Filter | Recall | Precision | Missed |
+| --- | --- | --- | --- |
+| Official formats only | 92% | 100% | 8 mobiles with spaces, 3 numbers without a hyphen |
+| Tolerant of typed variants | 100% | 100% | none |
 
-#### [day2#check-synthetic] Which result should block the release?
+300 drafts: 138 seeded with personal data, 49 with look-alikes such as payment batches and office codes.
+
+#### [day2#block-or-redact] Redact only when the identifier is the only personal part
+
+*Block or redact*
+
+| Output | Action | Because |
+| --- | --- | --- |
+| Export row | **block** | the rest of the row still describes the person |
+| Report | **block** | a person in a report means the analysis went wrong |
+| Label | redact | the count stays useful without the identifier |
+| Reply | redact | the reference is the only personal part |
+
+#### [day2#check-masking] Is the masked test copy anonymised?
 
 *Checkpoint*
 
-**Question:** A vendor's synthetic file matches the real one on utility. No row is an exact copy, and 31% of its rows are closer to the training data than to a holdout. What do you conclude?
+**Question:** The masked copy passes every validator, keeps all 8,000 payment joins and holds no real applicant number. The project manager wants to call it anonymised and give a contractor access. What do you answer?
 
-- A. Nothing blocks it on these tests: no copies, and no preference for training rows
-- B. It leaks: 31% of rows sit next to training records
-- C. It is too accurate to be private, so it must be copying
-- D. It is differentially private, since no row is copied
+- A. Yes: no real identifier remains in it
+- B. Yes, once the masking key is deleted
+- C. No: the check digits must fail validation first
+- D. No: the key reverses it, and other fields still single people out
 
-#### [day2#lab-2-4] Test a synthetic extract
+#### [day2#lab-2-4] A masked test copy and an output filter
 
 Lab 2.4 · 25 min
 
-Generate a synthetic extract and test it with distance-to-closest-record and membership-inference checks.
+Mask the applicant table for the developers' test system, verify it, then measure an output filter on 300 seeded draft outputs.
 
-[D2_4_generate_synthetic_extract.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D2_4_generate_synthetic_extract.ipynb)
+[D2_4_masking_and_filters.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D2_4_masking_and_filters.ipynb)
 
-- [ ] Fit the generator at two settings (6 min)
-- [ ] Utility: marginals and a model trained on synthetic rows (6 min)
-- [ ] Distance to the closest record (6 min)
-- [ ] Membership inference (4 min)
-- [ ] Release recommendation (3 min)
-- [ ] ✱ Stretch: Plant one rare combination and see whether the generator reproduces it
+- [ ] Read the developers' request and the validators (3 min)
+- [ ] Write keyed, format-preserving replacements for three identifiers (7 min)
+- [ ] Mask the table and run the validators and the join test (5 min)
+- [ ] Run the output filter on the seeded outputs and measure it (6 min)
+- [ ] Choose block or redact for each kind of output (4 min)
+- [ ] ✱ Stretch: Find the rare records that stay recognisable after masking and decide what else the test copy needs
 
 #### [day2#wrap-up] Every control has a guarantee, a cost and a test
 
 *Day 2 · Three things to keep*
 
 - **k-anonymity.** k of five on the chosen fields; 293 records suppressed, mostly from small groups; no guarantee beyond those fields.
-- **Differential privacy.** A guarantee whatever the attacker knows; error near one over epsilon; a budget that adds up.
-- **Synthetic data.** Rows without people only if tested: copies, distance and membership against a holdout.
+- **Differential privacy.** A guarantee whatever the attacker knows; error near one over epsilon; the defence that stops differencing.
+- **Masking and filters.** A masked copy keeps formats and joins and stays personal data; a filter is trusted once its recall is measured.
 
 #### [day2#next] Audit for fairness
 
 *Tomorrow · Day 3*
 
-- Ahliya's errors by gender, region and nationality, with intervals, and one intersection
+- Fairness metrics for the screening model by gender, region and nationality, with intervals, and one intersection
 - Two fairness criteria that cannot both hold, and how to choose
-- Five findings mapped to the national bias guide, then two mitigations and their cost
-- Before tomorrow: recall how a Wilson interval for a proportion is computed (DS-204)
+- Two mitigations and their cost, then a year of output reviews after release
+- Before tomorrow: recall how AE-201 read a model's errors by slice, with counts and intervals

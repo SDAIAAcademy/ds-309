@@ -1,7 +1,7 @@
 ---
 course: "Responsible Data Science: Privacy, Fairness and Documentation"
 code: "DS-309"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day3"
 day: 3
 language: "en"
@@ -13,13 +13,13 @@ source: "https://sdaiaacademy.github.io/ds-309/slides/day3.html"
 
 ## Day 3: Audit for fairness
 
-Disaggregated errors, conflicting criteria, bias types and mitigation
+Fairness metrics, conflicting criteria, mitigation and oversight after release
 
 #### [day3#title] Audit for fairness
 
 *SDAIA Academy · Responsible Data Science: Privacy, Fairness and Documentation*
 
-Day 3: Disaggregated errors, conflicting criteria, bias types and mitigation
+Day 3: Fairness metrics, conflicting criteria, mitigation and oversight after release
 
 Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · DS-309
 
@@ -27,62 +27,94 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 *Today*
 
-- **Session 1 · Disaggregating errors**: Error rates by group and by intersection, with intervals that say how much a small group can tell
-- **Session 2 · Criteria that conflict**: Demographic parity, equal opportunity and predictive parity, why they conflict, and how to choose
-- **Session 3 · Bias across the lifecycle**: Where in the lifecycle a bias enters, its name in the national guide, and the check that tells two apart
+- **Session 1 · Fairness metrics by group and intersection**: From AE-201's errors by slice to selection rate, false negative rate and precision by group and intersection, with intervals and counts
+- **Session 2 · Criteria that conflict**: Why demographic parity, equal opportunity and predictive parity conflict when base rates differ, and choosing by harm
+- **Session 3 · Oversight after release: scheduled output reviews and user training**: A schedule of output reviews by group, an audit sample drawn by lot, trigger rules with owners, and training for the score's users
 - **Session 4 · Mitigation and its cost**: Reweighting before training, group thresholds after it, and what each costs in accuracy and disparity
 
-#### [day3#review-day2] A monthly dashboard at epsilon 0.5: what is spent in a year?
+#### [day3#review-day2] Why did the minimum-group rule fail?
 
 *Review of Day 2*
 
-**Question:** The director approves the district counts at epsilon 0.5 and asks for them every month. The data protection officer asks what the fund will have spent after a year.
+**Question:** The fund's service answered two queries about 1,344 and 1,343 applicants, and the difference revealed one neighbour's decision. The data protection officer asks what went wrong.
 
-- A. 0.5, because each month is a separate table
-- B. 6, because the same applicants are counted twelve times
-- C. 0.5, because later months are post-processing
-- D. About 0.04, a twelfth of 0.5
+- A. The minimum group of 10 was too small
+- B. Each answer was checked alone; the difference between two was never checked
+- C. The attacker should not have known the birth date
+- D. The counts were rounded the wrong way
 
-### Session 1: Disaggregating errors
+### Session 1: Fairness metrics by group and intersection
 
-#### [day3#s1] Disaggregating errors
+#### [day3#s1] Fairness metrics by group and intersection
 
 *Session 1*
 
-- Compute false negative and false positive rates by group with intervals
-- Slice by an intersection of two attributes
-- Report a small group without overclaiming
+- Compute selection rate, false negative rate, false positive rate and precision by group with intervals
+- Slice by an intersection of two attributes and mark the cells too small to read
+- Report each criterion's gap with its interval, without overclaiming
 
 #### [day3#two-errors] For a support decision, the two errors do different harm
 
 *What an audit counts*
 
-- **False negative.** An eligible applicant declined by Ahliya. The harm the fund exists to prevent. **FNR** = missed eligible / all eligible.
+- **False negative.** An eligible applicant declined by the model. The harm the fund exists to prevent. **FNR** = missed eligible / all eligible.
 - **False positive.** Support passed to someone not eligible. A cost to the fund, caught later by an officer. **FPR** = wrongly passed / all not eligible.
 
-In the reference data: 12,000 reviewed applications, 6,341 eligible, 5,280 passed by Ahliya at a threshold of 0.5.
+In the reference data: 12,000 reviewed applications, 6,341 eligible, 5,280 passed by the model at a threshold of 0.5.
 
-#### [day3#recap-intervals] Every rate gets an interval, and small groups get wide ones
+#### [day3#recap-intervals] AE-201 read a model's errors by slice; here every slice gets the fairness metrics
 
-*Recap from DS-204 and DS-207*
+*Recap from AE-201*
 
-- A rate from 2,413 eligible women is precise
-- A rate from 4 eligible applicants is a guess
-- The **Wilson interval** stays inside 0 to 1 and behaves for small counts
-- Report the count beside every rate
+- Every rate gets an **interval** and its count
+- A rate from 2,413 eligible women is precise; from 4, a guess
+- New today: four metrics per slice, one per fairness criterion, and a gap with its own interval
 
 - **Same 50% rate.** From 200 eligible: 43% to 57%. From 4 eligible: 15% to 85%.
 
-#### [day3#by-gender] By gender alone, Ahliya misses eligible women and men at the same rate
+#### [day3#wilson] For a small group, use the Wilson interval, not the rate ± 2 standard errors
+
+*The interval for a rate*
+
+```python
+# file: python
+def wilson(k, n, z=1.96):
+    p = k / n
+    centre = (p + z*z / (2*n)) / (1 + z*z / n)
+    half = (z / (1 + z*z / n)) * math.sqrt(
+        p * (1 - p) / n + z*z / (4*n*n))
+    return centre - half, centre + half
+```
+
+| Missed of eligible | p ± 1.96 SE | Wilson |
+| --- | --- | --- |
+| 100 of 200 | 43 to 57% | 43 to 57% |
+| 3 of 4 | 33 to 117% | 30 to 95% |
+| 0 of 8 | 0 to 0% | 0 to 32% |
+
+> **Why.** Wilson stays inside 0 to 100%, even for small counts.
+
+#### [day3#three-criteria] Four criteria, each reasonable, each equalising something different
+
+*Four metrics, four criteria*
+
+| Criterion | Metric equal across groups | Plain words |
+| --- | --- | --- |
+| **Demographic parity** | selection rate | pass the same share of each group |
+| **Equal opportunity** | false negative rate | miss eligible people equally often |
+| **Equalised odds** | false negative and false positive rates | both errors equal |
+| **Predictive parity** | precision | a pass is equally reliable for each group |
+
+#### [day3#by-gender] By gender, misses are equal; selection and false positives are not
 
 *Lab 3.1, the reference run*
 
-| Group | Eligible | FNR | 95% interval | FPR |
-| --- | --- | --- | --- | --- |
-| Women | 2,413 | 22.7% | 21.0 to 24.4 | 9.6% |
-| Men | 3,928 | 22.8% | 21.6 to 24.2 | 5.6% |
-| Non-Saudi | 511 | 28.6% | 24.8 to 32.6 | 6.5% |
-| Saudi | 5,830 | 22.3% | 21.2 to 23.4 | 6.8% |
+| Group | n | Selection | FNR (95% interval) | FPR | Precision |
+| --- | --- | --- | --- | --- | --- |
+| Women | 4,040 | 50.0% | 22.7% (21.0 to 24.4) | 9.6% | 92.3% |
+| Men | 7,960 | 40.9% | 22.8% (21.6 to 24.2) | 5.6% | 93.0% |
+| Non-Saudi | 896 | 43.5% | 28.6% (24.8 to 32.6) | 6.5% | 93.6% |
+| Saudi | 11,104 | 44.0% | 22.3% (21.2 to 23.4) | 6.8% | 92.7% |
 
 #### [day3#intersection] Non-Saudi women are missed most, and gender alone hides it
 
@@ -103,23 +135,21 @@ False negative rate. Non-Saudi women: 295 eligible, interval 24.9% to 35.3%.
 
 **23 of 52** region by gender by nationality cells with fewer than 30 eligible applicants
 
-- **Al-Jouf, non-Saudi women.** 4 eligible, 3 missed: FNR 75%, interval 30% to 95%. Report "too few to estimate (4)", not 75%.
+- **Region R02, non-Saudi women.** 4 eligible, 3 missed: FNR 75%, interval 30% to 95%. Report "too few to estimate (4)", not 75%.
 
-> **What goes wrong.** Fifty-two cells, one of them extreme by chance, and a headline about Al-Jouf. Many comparisons produce false alarms; small cells produce loud ones.
+> **What goes wrong.** Fifty-two cells, one of them extreme by chance, and a headline about Region R02. Many comparisons produce false alarms; small cells produce loud ones.
 
-#### [day3#finding-sentence] One sentence: the group, the rate, the interval, the comparison, the limit
+#### [day3#finding-sentence] A gap between two groups gets its own interval, with both counts
 
-*Reporting a finding*
+*Reporting a criterion's gap*
 
-Prompt for Audit report, finding 1:
+| Criterion | Gap | Points | 95% interval |
+| --- | --- | --- | --- |
+| Demographic parity | selection, women minus men (4,040 and 7,960) | +9.1 | +7.2 to +11.0 |
+| Equal opportunity | FNR, non-Saudi women minus everyone else (295 and 6,046 eligible) | +7.4 | +2.4 to +13.0 |
+| Predictive parity | precision, women minus men (2,022 and 3,258 passed) | -0.7 | -2.2 to +0.7 |
 
-```text
-Ahliya declines 30% of eligible non-Saudi women (95% interval 25% to 35%) against 22% of all other eligible applicants; gender alone shows no gap, so the margins understate it.
-```
-
-- **Rate and interval.** Never a bare percentage.
-- **Against whom.** The comparison group is named.
-- **What is not claimed.** No cause yet: that is Session 3.
+> **What is not claimed:** a cause. A metric shows that a gap exists, not why.
 
 #### [day3#calibration-pointer] Calibration by group and explanations are DS-305
 
@@ -131,30 +161,30 @@ Ahliya declines 30% of eligible non-Saudi women (95% interval 25% to 35%) agains
 
 - **Next course.** DS-305 Uncertainty, Interpretability and Model Validation takes both further.
 
-#### [day3#check-interval] What can the audit say about Hail?
+#### [day3#check-interval] What can the audit say about Region R05?
 
 *Checkpoint*
 
-**Question:** Hail has an FNR of 18.2% from 110 eligible applicants, interval 12.1% to 26.4%. The FNR over all 6,341 eligible applicants is 22.8%. The internal auditor asks whether Ahliya treats Hail's applicants better.
+**Question:** Region R05 has an FNR of 18.2% from 110 eligible applicants, interval 12.1% to 26.4%. The FNR over all 6,341 eligible applicants is 22.8%. The internal auditor asks whether the model treats Region R05's applicants better.
 
-- A. Yes: 18.2% is lower than 22.8%, so Hail is treated better
+- A. Yes: 18.2% is lower than 22.8%, so Region R05 is treated better
 - B. Nothing at all, since 110 applicants is too few to compute a rate
 - C. No difference is shown: the interval includes the overall rate
 - D. No: small regions are always disadvantaged by the model
 
-#### [day3#lab-3-1] Error rates with intervals
+#### [day3#lab-3-1] Fairness metrics with intervals
 
 Lab 3.1 · 25 min
 
-Compute error rates by gender, region and nationality with intervals.
+Compute four fairness metrics by gender, region and nationality with intervals, then one intersection and the cells too small to read.
 
 [D3_1_compute_error_rates.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D3_1_compute_error_rates.ipynb)
 
-- [ ] Confusion counts by group (6 min)
-- [ ] Rates with Wilson intervals (7 min)
-- [ ] One intersection (6 min)
+- [ ] Confusion counts by group (5 min)
+- [ ] Four metrics with Wilson intervals (8 min)
+- [ ] One intersection (5 min)
 - [ ] Mark the cells too small to read (3 min)
-- [ ] One sentence per finding (3 min)
+- [ ] One sentence per criterion's gap (4 min)
 - [ ] ✱ Stretch: Rebuild the table with Fairlearn's MetricFrame and compare
 
 ### Session 2: Criteria that conflict
@@ -163,20 +193,9 @@ Compute error rates by gender, region and nationality with intervals.
 
 *Session 2*
 
-- Compute demographic parity, equal opportunity and predictive parity gaps
-- Show why they cannot all hold when base rates differ
+- Show why the criteria cannot all hold when base rates differ
+- Force one criterion with group thresholds and measure what the others do
 - Choose a criterion from the harm of each kind of error
-
-#### [day3#three-criteria] Four criteria, each reasonable, each equalising something different
-
-*What "fair" can mean*
-
-| Criterion | Equal across groups | Plain words |
-| --- | --- | --- |
-| **Demographic parity** | selection rate | pass the same share of each group |
-| **Equal opportunity** | false negative rate | miss eligible people equally often |
-| **Equalised odds** | false negative and false positive rates | both errors equal |
-| **Predictive parity** | precision | a pass is equally reliable for each group |
 
 #### [day3#base-rates-differ] Eligibility is more common among women applicants than among men
 
@@ -197,13 +216,13 @@ Compute error rates by gender, region and nationality with intervals.
 
 | Threshold 0.5 for all | Selection | FNR | Precision |
 | --- | --- | --- | --- |
-| Women | 50.1% | 22.7% | 92.3% |
+| Women | 50.0% | 22.7% | 92.3% |
 | Men | 40.9% | 22.8% | 93.0% |
-| Gap | +9.1 pts | -0.2 pts | -0.8 pts |
+| Gap | +9.1 pts | -0.2 pts | -0.7 pts |
 
 Equal opportunity holds almost exactly; demographic parity does not.
 
-#### [day3#force-parity] Equal selection makes Ahliya miss eligible women far more often
+#### [day3#force-parity] Equal selection makes the model miss eligible women far more often
 
 *Force demographic parity*
 
@@ -220,7 +239,7 @@ Equal opportunity holds almost exactly; demographic parity does not.
 *How to choose*
 
 - SDAIA's AI Ethics Principles ask that fairness metrics be chosen at design time from the kind of decision and the harm and benefit of correct and incorrect predictions
-- Ahliya allocates **support by need**; the harmful error is the **missed eligible applicant**
+- The model allocates **support by need**; the harmful error is the **missed eligible applicant**
 - So: **equal opportunity**, with the selection gap explained by need
 
 - **When parity fits.** When need is believed equal and the labels are suspect, or when a fixed opportunity is shared out.
@@ -229,12 +248,12 @@ Equal opportunity holds almost exactly; demographic parity does not.
 
 *Checkpoint*
 
-**Question:** Ahliya decides who is passed to an officer for housing support. Eligible applicants are more common among women. The director asks which fairness criterion the fund should commit to.
+**Question:** The screening model decides who is passed to an officer for housing support. Eligible applicants are more common among women. The director asks which fairness criterion the fund should commit to.
 
 - A. Equal false negative rates: miss eligible applicants equally in each group
 - B. Equal selection rates: pass the same share of women and men
 - C. All three criteria at once, to be safe
-- D. None: Ahliya does not use gender, so it is fair
+- D. None: the model does not use gender, so it is fair
 
 #### [day3#lab-3-2] Two criteria in conflict
 
@@ -244,116 +263,123 @@ Show two fairness criteria conflicting on the test set and choose one.
 
 [D3_2_show_two_fairness.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D3_2_show_two_fairness.ipynb)
 
-- [ ] Three gaps at the current threshold (6 min)
+- [ ] Base rates and the three gaps at one threshold (6 min)
 - [ ] Equalise selection rates and watch the other gaps (8 min)
 - [ ] Equalise false negative rates instead (6 min)
 - [ ] Choose and justify (5 min)
 - [ ] ✱ Stretch: Find the thresholds that equalise predictive parity and read the other gaps
 
-### Session 3: Bias across the lifecycle
+### Session 3: Oversight after release: scheduled output reviews and user training
 
-#### [day3#s3] Bias across the lifecycle
+#### [day3#s3] Oversight after release: scheduled output reviews and user training
 
 *Session 3*
 
-- Place a finding in a stage of the AI system lifecycle
-- Name its bias type from the national bias guide
-- Run the check that separates two neighbouring types
+- Set a schedule of output reviews by group, with a trigger that tells a real change from noise
+- Size an audit sample drawn by lot so that error rates by group can be read
+- Write what the users of a score are trained on: intended use, per-group limits and when not to rely on it
 
-#### [day3#lifecycle] The AI Ethics Principles name four stages, and bias can enter at each
+#### [day3#audit-is-one-day] The audit was one day; the model decides every day
 
-*Where bias enters*
+*After the audit*
 
-1. **1 · Plan and Design** purpose, target, the fairness metric and its threshold
-2. **2 · Prepare Input Data** collection, recording, labels
-3. **3 · Build and Validate** features, model choice, evaluation
-4. **4 · Deploy and Monitor** use, feedback, retraining
+- **Inputs change.** A new upload form, a new income source, a rule change.
+- **Applicants change.** A new programme brings households the model rarely saw.
+- **Use changes.** A queue order slowly becomes a decision nobody checks.
 
-#### [day3#bias-guide] SDAIA's AI Bias Reference Guide defines more than a hundred bias types
+> An audit finding holds until something changes. A schedule of output reviews finds out when.
 
-*The national vocabulary*
+#### [day3#review-schedule] What is reviewed, how often, from which data, by whom
 
-| Type | In the guide's terms |
+*The schedule the fund agreed*
+
+| Review | How often | Read from | Owner |
+| --- | --- | --- | --- |
+| Selection rate and missing-income share by group | monthly | every scored application | the fund's data scientist |
+| FNR by group | quarterly | an audit sample drawn by lot, reviewed in full | the internal auditor |
+| A trigger fired | within two weeks | the review above | the modelling lead; the director decides |
+
+#### [day3#noise-in-small-groups] In a small group, a month's rate swings by chance alone
+
+*Before choosing a trigger*
+
+- **36% to 59%** monthly selection rate of non-Saudi women in the six months before anything changed (about 90 a month)
+- **49% to 55%** the same months for Saudi women (about 750 a month)
+
+#### [day3#two-trigger-rules] The rule with intervals is a month slower and never fires at noise
+
+*Two trigger rules on one year*
+
+| Rule | Fired | False alarms | First true alarm |
+| --- | --- | --- | --- |
+| A: one month more than 5 points below baseline | 10 | 5 | February 2026 |
+| B: two months pooled, interval below the baseline's | 4 | 0 | March 2026 |
+
+> A trigger that fires at noise is soon ignored, and then it misses the real change.
+
+#### [day3#inputs-beside-outputs] The cause showed in the inputs in the first month
+
+*Read inputs beside outputs*
+
+| Item | Value |
 | --- | --- |
-| **Historical Bias** | training data carries past circumstances that no longer hold |
-| **Measurement Bias** | values systematically over- or under-recorded |
-| **Labeling Bias** | labels shaped by the people who assigned them |
-| **Evaluation Bias** | evaluation data or metrics that do not reflect real use |
-| **Feedback Loop Bias** | the system's outputs become its future inputs |
+| Jul to Jan, highest month | 33% |
+| February 2026 | 51% |
+| March to June, lowest month | 59% |
 
-#### [day3#same-gap-two-causes] The same gap can have two causes that need opposite fixes
+Share of non-Saudi women applicants with no recorded income, by month.
 
-*Why the type matters*
+#### [day3#audit-sample-by-group] An audit sample drawn by lot shows who was wrongly declined
 
-- **Measurement or labelling?** Measurement: a feature is recorded wrongly (fix the recording). Labelling: the outcome used for training is wrong (fix the labels).
-- **Historical or labelling?** Historical: labels followed a rule that has since changed (retrain on the current rule). Labelling: labels were wrong when made (relabel or review).
+*Only reviewed cases measure misses*
 
-#### [day3#evidence-f1-f3] Three findings, three checks, three different types
-
-*Lab 3.3, the reference run*
-
-| Finding | Check | Result | Type |
+| Non-Saudi women, audit sample | Eligible | FNR | 95% interval |
 | --- | --- | --- | --- |
-| Self-employed: FNR 65% | recorded against verified income | median ratio 1.73; others 1.00 | Measurement |
-| Family home: FNR 36% against 17% for renters | officers' approvals before and after the July 2024 rule change | 22% before, 49% after; renters 49% throughout | Historical |
-| Qassim: highest FNR | officers' declines of eligible applicants, by office and gender | women 43% in Qassim, 23% elsewhere; men equal | Labelling |
+| Q1 (Jul to Sep 2025) | 100 | 22.0% | 15.0 to 31.1 |
+| Q2 | 101 | 23.8% | 16.5 to 32.9 |
+| Q3 | 85 | 35.3% | 26.0 to 45.9 |
+| Q4 (Apr to Jun 2026) | 96 | 52.1% | 42.2 to 61.8 |
 
-#### [day3#evidence-f4-f5] Two findings sit outside the data: in validation and in deployment
+50 per group a month gives about ±10 points a quarter; ±5 needs about 190 a month.
 
-*Lab 3.3, the reference run*
+#### [day3#user-training] Officers learn what the score is for, where it is weaker, and when not to rely on it
 
-- **Evaluation Bias · Build and Validate.** The validation report claimed accuracy 0.881 on officers' decisions in Riyadh and Makkah. Against the reviewed outcome: 0.845 there, 0.850 elsewhere.
-- **Feedback Loop Bias · Deploy and Monitor.** 37.4% of applications are auto-declined and never reviewed, so they never get a label; 62.8% of self-employed applicants are auto-declined.
+*Training the people who use the score*
 
-#### [day3#visits-follow-scores] When visits follow the score, the finds follow the visits
+| The note covers | For the screening model |
+| --- | --- |
+| Intended use | it orders the officer's queue; the officer decides every application |
+| Per-group limits | misses eligible non-Saudi women more often; worse when income is missing |
+| Do not rely on it | when income is missing, for household types it rarely saw, after a form or rule change |
+| What to report | any case the officer thinks it got wrong |
 
-*A parallel case: household verification visits*
+DS-207: automation bias is why the officer reviews; this note is what they review with.
 
-| Round | Visits: large · smaller | Finds per 1,000 files | Finds per visit |
-| --- | --- | --- | --- |
-| 1 | 258 · 142 | 2.8 · 1.9 | 2.3% · 8.5% |
-| 2 | 245 · 155 | 5.1 · 1.5 | 4.5% · 5.8% |
-| 3 | 398 · 2 | 5.6 · 0.0 | 3.0% · none found |
-
-Simulated. 400 visits a round go to the highest scores; the score is retrained on "a find", every unvisited file counted as clean.
-
-> **Read it.** Finds per file rise where the score sends visits. Per visit, smaller households misstate more in rounds 1 and 2. By round 3 they get 2 visits, and the next model reads them as clean.
-
-#### [day3#audit-by-lot] Keep visits drawn by lot that the score never chooses
-
-*The independent sample*
-
-**4.3% · 7.7%** misstated, large · smaller households, in 900 files drawn by lot over the same three rounds (intervals 2.3% to 7.9% and 5.9% to 9.9%)
-
-- Drawn by lot from every file, every round, whatever its score
-- Visited with the same checklist; the visitor is not told the score
-- Reported per visit, with an interval
-- The test set of the next model, and the only source of rates for files the score skips
-
-#### [day3#check-bias-type] Measurement or labelling?
+#### [day3#check-trigger] A small group's rate drops one month
 
 *Checkpoint*
 
-**Question:** Self-employed applicants are missed by Ahliya far more often. An income audit shows their recorded income is 1.73 times the verified income; for employees it is 1.00. Which type fits, and what is the first fix?
+**Question:** This month non-Saudi men's selection rate is 9 points below their baseline, from 87 applications. The two-month interval rule has not fired, and their missing-income share is flat. What do you do?
 
-- A. Labeling Bias: retrain on corrected decisions
-- B. Sampling Bias: reweight the self-employed in training
-- C. Historical Bias: retrain on recent applications only
-- D. Measurement Bias: record net income for the self-employed
+- A. Suspend the model for non-Saudi men until the cause is found
+- B. Lower their threshold to restore the baseline rate
+- C. Record it and keep the schedule; look again next month
+- D. Stop the monthly review for groups this small
 
-#### [day3#lab-3-3] Five findings, five types
+#### [day3#lab-3-3] A year of output reviews
 
 Lab 3.3 · 25 min
 
-Map five findings to bias types in the national guide.
+Run a year of monthly output reviews on the screening model's deployment records, find the month a trigger fires, read the audit sample and write the training note.
 
-[D3_3_map_five_findings.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D3_3_map_five_findings.ipynb)
+[D3_3_output_reviews.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D3_3_output_reviews.ipynb)
 
-- [ ] Read the five findings (3 min)
-- [ ] Run the evidence check for each (12 min)
-- [ ] Map each to a type and a stage (6 min)
-- [ ] Check the mapping (4 min)
-- [ ] ✱ Stretch: Write the sixth finding you would look for next, and its check
+- [ ] Read the deployment records and the review schedule (3 min)
+- [ ] Monthly selection rates by group with intervals (6 min)
+- [ ] Apply two trigger rules and find when each fires (6 min)
+- [ ] Error rates by group from the audit sample, by quarter (5 min)
+- [ ] Size the audit sample and write the training note (5 min)
+- [ ] ✱ Stretch: Find the smallest monthly audit sample that still detects the change within one quarter
 
 ### Session 4: Mitigation and its cost
 
@@ -420,7 +446,7 @@ model.fit(X, y, logisticregression__sample_weight=w)
 
 1. **1 · Source** verify or impute income properly; net income for the self-employed
 2. **2 · Interim** group thresholds, if legally approved, with officer review of declines
-3. **3 · Monitor** review a sample of auto-declines, so retraining sees its misses
+3. **3 · Monitor** scheduled output reviews by group, with an audit sample drawn by lot
 
 #### [day3#check-mitigation] Which mitigation would you recommend?
 
@@ -447,19 +473,19 @@ Apply reweighting and a threshold change and compare accuracy and disparity.
 - [ ] One comparison table and a recommendation (6 min)
 - [ ] ✱ Stretch: Repeat the threshold change for the intersection of Day 3 Session 1
 
-#### [day3#wrap-up] Disaggregate, choose the criterion by the harm, diagnose before mitigating
+#### [day3#wrap-up] Measure by group, choose the criterion by the harm, keep checking after release
 
 *Day 3 · Three things to keep*
 
-- **Disaggregate.** Gender alone showed no gap; non-Saudi women are missed at 30%. Intervals and counts beside every rate.
+- **Measure.** Four metrics by group and intersection; non-Saudi women are missed at 30%. A gap gets its own interval.
 - **Choose.** Different base rates make criteria conflict. For support by need: equal false negative rates.
-- **Diagnose.** Five findings, five types. Reweighting failed where the cause was a feature.
+- **Keep checking.** Triggers with intervals, inputs beside outputs, an audit sample by lot, and officers told the limits.
 
 #### [day3#next] Document and assess
 
 *Tomorrow · Day 4*
 
 - The datasheet of the de-identified release, filled from its log
-- The model card of Ahliya with disaggregated results
-- Four risks scored on the national framework's likelihood and impact matrix
-- A peer's result rerun, and the gaps that changed the number
+- The screening model's intended use and its performance by group
+- Four risks scored from measured evidence on the national framework's scales
+- A peer's fairness claim rerun, and the choices that changed it

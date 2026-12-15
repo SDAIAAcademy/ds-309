@@ -1,7 +1,7 @@
 ---
 course: "Responsible Data Science: Privacy, Fairness and Documentation"
 code: "DS-309"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "capstone"
 day: 5
 language: "en"
@@ -13,13 +13,13 @@ source: "https://sdaiaacademy.github.io/ds-309/slides/capstone.html"
 
 ## Capstone: Capstone: the release pack
 
-Ten-minute reviews of the Sabeel Scholarship Fund release pack, with one disparity recomputed live
+Ten-minute reviews of the scholarship fund's release pack, with one disparity recomputed live
 
 #### [capstone#title] Capstone: the release pack
 
 *SDAIA Academy · Responsible Data Science: Privacy, Fairness and Documentation*
 
-Capstone: Ten-minute reviews of the Sabeel Scholarship Fund release pack, with one disparity recomputed live
+Capstone: Ten-minute reviews of the scholarship fund's release pack, with one disparity recomputed live
 
 Data Science Track · 4 teaching days + capstone day · 10 min talk and demo · DS-309
 
@@ -49,8 +49,8 @@ Data Science Track · 4 teaching days + capstone day · 10 min talk and demo · 
 
 *Format of the review*
 
-- **1 · The release · 3 min.** Risk before and after, the treatment, the budget, what remains.
-- **2 · The audit · 3 min.** The largest gap with its interval, its cause, the mitigation and its cost.
+- **1 · The release · 3 min.** Risk before and after, the treatment, the epsilon and its error, what remains.
+- **2 · The audit · 3 min.** The largest gap with its interval, the mitigation and its cost, and how it will be watched.
 - **3 · Live · 4 min.** The assessor picks a slice; you recompute one disparity from your repository, then questions.
 
 > **Peer feedback.** After each review, everyone writes one strength, one question and one suggestion.

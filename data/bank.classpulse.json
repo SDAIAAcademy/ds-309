@@ -6,7 +6,7 @@
     "los": [
       {
         "code": "LO1",
-        "description": "Distinguish pseudonymisation, de-identification, aggregation, synthetic data and differential privacy by the guarantee and cost of each, given five described data releases"
+        "description": "Find the personal data in a table and its free text, including the fund's own identifier formats, and choose a release control by its guarantee and cost, given the applicant table and five described releases"
       },
       {
         "code": "LO2",
@@ -14,32 +14,68 @@
       },
       {
         "code": "LO3",
-        "description": "Compute differentially private counts and means and state the accuracy cost of a privacy budget, given three candidate budgets"
+        "description": "Compute differentially private counts and test a release rule against differencing attacks, stating what each defence costs in accuracy, given three candidate budgets and the fund's minimum-group query service"
       },
       {
         "code": "LO4",
-        "description": "Test a synthetic extract for analytic utility and membership-inference leakage, given a generator trained on the applicant table"
+        "description": "Prepare a masked test copy that keeps formats, check digits and joins, and measure an output filter's recall and precision before outputs leave the fund, given the applicant table and seeded draft outputs"
       },
       {
         "code": "LO5",
-        "description": "Audit a screening model for subgroup disparities, choose fairness criteria that fit the decision and evaluate two mitigations, given a scored test set with protected and intersectional attributes"
+        "description": "Audit a screening model with fairness metrics by group and intersection, choose the criterion that fits the decision, evaluate two mitigations and set the scheduled output reviews that keep the audit running, given a scored test set and a year of deployment records"
       },
       {
         "code": "LO6",
-        "description": "Build the datasheet, model card and impact assessment a reviewer needs to judge and rerun a release, given the participant's capstone release"
+        "description": "Build the datasheet, the intended-use and per-group performance statement and the evidence-based risk scores a reviewer needs, and rerun a fairness claim to test its evidence, given the participant's capstone release"
       }
     ]
   },
   "questions": [
     {
-      "id": "check-hashed-id-q1",
+      "id": "check-detector-q1",
       "type": "single",
-      "prompt": "The data scientist replaces each national identifier with its SHA-256 hash and removes names. Birth date, gender and postcode stay. The researcher says the extract is now anonymous. What do you answer?",
+      "prompt": "Of 309 labelled case references, rule A finds all 309 and flags 432 notes; rule B finds 292 and flags 307. The notes go to an outside researcher. Which rule do you run?",
       "options": [
-        "Yes: a hash cannot be reversed, so nobody can find the person",
-        "No: the hash is a pseudonym and the quasi-identifiers still single people out",
-        "Yes, as long as it stays on the university's servers",
-        "No, but only because names were in the original table"
+        "B: 95% precision means fewer notes are redacted for nothing",
+        "B: a valid check digit proves the number is a case reference",
+        "A, with a person reading the notes that only its shape matched",
+        "Either: each is above 90% on one of the two measures"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO1"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Before data leaves, a miss is a leak: B would release 17 references. A's 432 − 309 = 123 extra flags are a reading load, not a leak.",
+      "misconceptions": [
+        "Optimises the cost of redacting too much when the harm of this release is a leak",
+        "Treats passing the check as the definition of personal data: a mistyped reference still points at one case",
+        "",
+        "Reads one summary figure instead of the error that matters for this release"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797330903000,
+      "updatedAt": 1797330903000,
+      "slide": 15
+    },
+    {
+      "id": "check-control-q1",
+      "type": "single",
+      "prompt": "The director wants applicants per district on a public dashboard, refreshed every month. Some districts have fewer than ten applicants a month. Which control fits best?",
+      "options": [
+        "Pseudonymise the applicant numbers before counting",
+        "Add calibrated noise to every count, at a stated epsilon",
+        "Suppress every count below ten each month",
+        "Publish masked rows and let readers count them"
       ],
       "key": {
         "indices": [
@@ -53,55 +89,19 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "Hashing is pseudonymisation: recomputable by anyone with the identifiers, and it leaves birth date, gender and postcode, which together are unique for almost every applicant.",
-      "misconceptions": [
-        "Treats a one-way function as a missing key: anyone with the list of identifiers recomputes the same hashes",
-        "",
-        "Confuses who holds the data with what the data is: the extract identifies people wherever it sits",
-        "Thinks names are the only identifier: birth date, gender and postcode do the identifying here"
-      ],
-      "liveContext": false,
-      "basis": "best",
-      "confidence": true,
-      "createdAt": 1797268792000,
-      "updatedAt": 1797268792000,
-      "slide": 14
-    },
-    {
-      "id": "check-control-q1",
-      "type": "single",
-      "prompt": "The director wants applicants per district on a public dashboard, refreshed every month. Some districts have fewer than ten applicants a month. Which control fits best?",
-      "options": [
-        "Pseudonymise the applicant numbers before counting",
-        "Suppress every count below ten each month",
-        "Publish a synthetic extract instead of counts",
-        "Add calibrated noise under a stated yearly privacy budget"
-      ],
-      "key": {
-        "indices": [
-          3
-        ]
-      },
-      "lo": [
-        "LO1"
-      ],
-      "weight": 1,
-      "scored": true,
-      "timer": 30,
-      "displayMode": "full",
-      "explanation": "Differential privacy bounds what any one applicant changes in every release, and the budget makes the cost of monthly repetition explicit.",
+      "explanation": "Differential privacy bounds what any one applicant changes in every release, whatever the reader already knows, and its error can be measured before launch.",
       "misconceptions": [
         "Thinks a code protects published numbers: pseudonymisation applies to rows, not to counts",
-        "Assumes suppression is free when repeated: monthly tables with suppressed cells can be differenced against each other",
-        "Uses a row-level control for an aggregate need, and gives up the counts the dashboard is for",
-        ""
+        "",
+        "Assumes suppression holds when repeated: monthly tables with suppressed cells can be differenced against each other",
+        "Uses a test-data control for a public statistic: masked rows are still personal data"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268792000,
-      "updatedAt": 1797268792000,
-      "slide": 22
+      "createdAt": 1797330903000,
+      "updatedAt": 1797330903000,
+      "slide": 24
     },
     {
       "id": "check-which-field-q1",
@@ -135,9 +135,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268792000,
-      "updatedAt": 1797268792000,
-      "slide": 30
+      "createdAt": 1797330903000,
+      "updatedAt": 1797330903000,
+      "slide": 32
     },
     {
       "id": "check-k-q1",
@@ -171,9 +171,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268792000,
-      "updatedAt": 1797268792000,
-      "slide": 38
+      "createdAt": 1797330903000,
+      "updatedAt": 1797330903000,
+      "slide": 40
     },
     {
       "id": "review-day1-q1",
@@ -207,8 +207,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268792000,
-      "updatedAt": 1797268792000,
+      "createdAt": 1797330903000,
+      "updatedAt": 1797330903000,
       "slide": 3
     },
     {
@@ -243,8 +243,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268792000,
-      "updatedAt": 1797268792000,
+      "createdAt": 1797330903000,
+      "updatedAt": 1797330903000,
       "slide": 11
     },
     {
@@ -279,19 +279,19 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268792000,
-      "updatedAt": 1797268792000,
+      "createdAt": 1797330903000,
+      "updatedAt": 1797330903000,
       "slide": 20
     },
     {
-      "id": "check-parallel-q1",
+      "id": "check-differencing-q1",
       "type": "single",
-      "prompt": "The data scientist releases applicants per region, 13 counts, each with noise of scale 10 (epsilon 0.1 for a count). Every applicant is in exactly one region. What has the release spent?",
+      "prompt": "The service answers any group of 10 or more. Two allowed queries, 1,344 and 1,343 applicants, reveal one applicant's decision. Planners ask free queries every day. What protects applicants without refusing honest queries?",
       "options": [
-        "1.3, the sum over the 13 regions",
-        "0.1, because the regions hold disjoint applicants",
-        "About 0.008, a thirteenth of 0.1",
-        "Nothing, since counts are aggregates"
+        "Raise the minimum group from 10 to 50",
+        "Add noise to every answer and repeat it for repeated queries",
+        "Suppress complementary cells in every answer",
+        "Audit each query against every earlier answer"
       ],
       "key": {
         "indices": [
@@ -305,33 +305,33 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "Parallel composition: one applicant affects only one region's count, so the release spends the epsilon of one count.",
+      "explanation": "Noise works on every answer, so pairs and trackers both fail (56.4% right, not 100%), and it refuses nothing.",
       "misconceptions": [
-        "Adds epsilons over disjoint groups: sequential composition applies only to releases about the same people",
+        "Thinks a larger minimum fixes differencing: both queries already cover more than a thousand people",
         "",
-        "Divides the budget instead of adding it: splitting into regions does not make each count cheaper",
-        "Thinks counts are free because they are aggregates: every noisy count spends budget"
+        "Applies a one-table rule to a series of answers: each answer passes it alone",
+        "Ignores the cost just measured: the audit refuses honest queries and misses trackers"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268792000,
-      "updatedAt": 1797268792000,
+      "createdAt": 1797330903000,
+      "updatedAt": 1797330903000,
       "slide": 31
     },
     {
-      "id": "check-synthetic-q1",
+      "id": "check-masking-q1",
       "type": "single",
-      "prompt": "A vendor's synthetic file matches the real one on utility. No row is an exact copy, and 31% of its rows are closer to the training data than to a holdout. What do you conclude?",
+      "prompt": "The masked copy passes every validator, keeps all 8,000 payment joins and holds no real applicant number. The project manager wants to call it anonymised and give a contractor access. What do you answer?",
       "options": [
-        "Nothing blocks it on these tests: no copies, and no preference for training rows",
-        "It leaks: 31% of rows sit next to training records",
-        "It is too accurate to be private, so it must be copying",
-        "It is differentially private, since no row is copied"
+        "Yes: no real identifier remains in it",
+        "Yes, once the masking key is deleted",
+        "No: the check digits must fail validation first",
+        "No: the key reverses it, and other fields still single people out"
       ],
       "key": {
         "indices": [
-          0
+          3
         ]
       },
       "lo": [
@@ -341,29 +341,29 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "Leakage shows as more closeness to training rows than to unseen rows. 31% is below the 50% of no preference, and no row is copied.",
+      "explanation": "Masking is pseudonymisation: reversible with the key, and 59,458 of 60,000 records stay unique on birth date, gender and postcode.",
       "misconceptions": [
-        "",
-        "Reads any share below 100% as leakage: the warning sign is a share well above 50%, not below it",
-        "Treats high utility as a leak in itself: utility is a warning only when copies or membership show memorising",
-        "Thinks no copies means a formal guarantee: these tests are evidence against one attack, not a proof"
+        "Equates replacing identifiers with anonymisation, though the key and the quasi-identifiers remain",
+        "Removes one way back but leaves 59,458 records unique on three ordinary fields",
+        "Confuses breaking the format with protecting people: the copy then fails the developers and still identifies",
+        ""
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268792000,
-      "updatedAt": 1797268792000,
-      "slide": 40
+      "createdAt": 1797330903000,
+      "updatedAt": 1797330903000,
+      "slide": 41
     },
     {
       "id": "review-day2-q1",
       "type": "single",
-      "prompt": "The director approves the district counts at epsilon 0.5 and asks for them every month. The data protection officer asks what the fund will have spent after a year.",
+      "prompt": "The fund's service answered two queries about 1,344 and 1,343 applicants, and the difference revealed one neighbour's decision. The data protection officer asks what went wrong.",
       "options": [
-        "0.5, because each month is a separate table",
-        "6, because the same applicants are counted twelve times",
-        "0.5, because later months are post-processing",
-        "About 0.04, a twelfth of 0.5"
+        "The minimum group of 10 was too small",
+        "Each answer was checked alone; the difference between two was never checked",
+        "The attacker should not have known the birth date",
+        "The counts were rounded the wrong way"
       ],
       "key": {
         "indices": [
@@ -377,26 +377,26 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "Sequential composition: twelve releases about the same people spend twelve times 0.5.",
+      "explanation": "A minimum-group rule checks each answer; differencing uses two that each pass. Noise, or an audit of every answer against the earlier ones, is needed.",
       "misconceptions": [
-        "Applies parallel composition across months: the months are about the same applicants, so the epsilons add",
+        "Thinks the threshold was too low: both answers were about more than a thousand people",
         "",
-        "Thinks post-processing covers new releases: each month is a new measurement on the data, not a computation on last month's output",
-        "Divides instead of adding: splitting a budget into months is a choice, not what happens by default"
+        "Blames the attacker's knowledge: district, gender and birth date are exactly what outsiders know",
+        "Confuses the attack with rounding error: the counts were exact, which is what made the difference exact"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268792000,
-      "updatedAt": 1797268792000,
+      "createdAt": 1797330903000,
+      "updatedAt": 1797330903000,
       "slide": 3
     },
     {
       "id": "check-interval-q1",
       "type": "single",
-      "prompt": "Hail has an FNR of 18.2% from 110 eligible applicants, interval 12.1% to 26.4%. The FNR over all 6,341 eligible applicants is 22.8%. The internal auditor asks whether Ahliya treats Hail's applicants better.",
+      "prompt": "Region R05 has an FNR of 18.2% from 110 eligible applicants, interval 12.1% to 26.4%. The FNR over all 6,341 eligible applicants is 22.8%. The internal auditor asks whether the model treats Region R05's applicants better.",
       "options": [
-        "Yes: 18.2% is lower than 22.8%, so Hail is treated better",
+        "Yes: 18.2% is lower than 22.8%, so Region R05 is treated better",
         "Nothing at all, since 110 applicants is too few to compute a rate",
         "No difference is shown: the interval includes the overall rate",
         "No: small regions are always disadvantaged by the model"
@@ -413,7 +413,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "The interval from 12.1% to 26.4% contains 22.8%, so the data do not show that Hail differs.",
+      "explanation": "The interval from 12.1% to 26.4% contains 22.8%, so the data do not show that Region R05 differs.",
       "misconceptions": [
         "Reads a point estimate without its interval: the interval includes the overall rate",
         "Treats a wide interval as no information: it still rules out very high or very low rates",
@@ -423,19 +423,19 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268792000,
-      "updatedAt": 1797268792000,
-      "slide": 12
+      "createdAt": 1797330903000,
+      "updatedAt": 1797330903000,
+      "slide": 14
     },
     {
       "id": "check-criterion-q1",
       "type": "single",
-      "prompt": "Ahliya decides who is passed to an officer for housing support. Eligible applicants are more common among women. The director asks which fairness criterion the fund should commit to.",
+      "prompt": "The screening model decides who is passed to an officer for housing support. Eligible applicants are more common among women. The director asks which fairness criterion the fund should commit to.",
       "options": [
         "Equal false negative rates: miss eligible applicants equally in each group",
         "Equal selection rates: pass the same share of women and men",
         "All three criteria at once, to be safe",
-        "None: Ahliya does not use gender, so it is fair"
+        "None: the model does not use gender, so it is fair"
       ],
       "key": {
         "indices": [
@@ -459,23 +459,23 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268792000,
-      "updatedAt": 1797268792000,
-      "slide": 20
+      "createdAt": 1797330903000,
+      "updatedAt": 1797330903000,
+      "slide": 21
     },
     {
-      "id": "check-bias-type-q1",
+      "id": "check-trigger-q1",
       "type": "single",
-      "prompt": "Self-employed applicants are missed by Ahliya far more often. An income audit shows their recorded income is 1.73 times the verified income; for employees it is 1.00. Which type fits, and what is the first fix?",
+      "prompt": "This month non-Saudi men's selection rate is 9 points below their baseline, from 87 applications. The two-month interval rule has not fired, and their missing-income share is flat. What do you do?",
       "options": [
-        "Labeling Bias: retrain on corrected decisions",
-        "Sampling Bias: reweight the self-employed in training",
-        "Historical Bias: retrain on recent applications only",
-        "Measurement Bias: record net income for the self-employed"
+        "Suspend the model for non-Saudi men until the cause is found",
+        "Lower their threshold to restore the baseline rate",
+        "Record it and keep the schedule; look again next month",
+        "Stop the monthly review for groups this small"
       ],
       "key": {
         "indices": [
-          3
+          2
         ]
       },
       "lo": [
@@ -485,19 +485,19 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "The feature itself is systematically over-recorded for one group, which is the guide's measurement bias; the fix is at the point of recording.",
+      "explanation": "In Lab 3.3 one-month drops of this size fired five false alarms; with the inputs flat and the interval rule quiet, the evidence of a change is not there yet.",
       "misconceptions": [
-        "Blames the outcome when the evidence points at a feature: the officers applied the rule correctly to the income they were given",
-        "Reaches for a mitigation that cannot repair a wrong input: weights change counts, not recorded incomes",
-        "Treats every old pattern as historical: nothing here changed over time",
-        ""
+        "Acts on noise: one month of about 90 applications crosses five points often by chance",
+        "Treats the selection rate as the target: moving the threshold changes error rates without evidence of a change",
+        "",
+        "Removes the only review that can catch a real change in the groups most at risk"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268792000,
-      "updatedAt": 1797268792000,
-      "slide": 30
+      "createdAt": 1797330903000,
+      "updatedAt": 1797330903000,
+      "slide": 31
     },
     {
       "id": "check-mitigation-q1",
@@ -531,14 +531,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268792000,
-      "updatedAt": 1797268792000,
-      "slide": 38
+      "createdAt": 1797330903000,
+      "updatedAt": 1797330903000,
+      "slide": 39
     },
     {
       "id": "review-day3-q1",
       "type": "single",
-      "prompt": "The modelling lead reports that eligible women and men are missed at 22.7% and 22.8%. He proposes to close the audit.",
+      "prompt": "The modelling lead reports that eligible women and men are missed at 22.7% and 22.8%, and proposes to close the audit.",
       "options": [
         "Not shown: the intersection of gender and nationality must be checked too",
         "Yes: equal false negative rates by gender meet equal opportunity",
@@ -567,8 +567,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268792000,
-      "updatedAt": 1797268792000,
+      "createdAt": 1797330903000,
+      "updatedAt": 1797330903000,
       "slide": 3
     },
     {
@@ -603,8 +603,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268792000,
-      "updatedAt": 1797268792000,
+      "createdAt": 1797330903000,
+      "updatedAt": 1797330903000,
       "slide": 10
     },
     {
@@ -639,14 +639,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268792000,
-      "updatedAt": 1797268792000,
-      "slide": 18
+      "createdAt": 1797330903000,
+      "updatedAt": 1797330903000,
+      "slide": 20
     },
     {
       "id": "check-likelihood-q1",
       "type": "single",
-      "prompt": "The data scientist scores R2's likelihood as 2, \"unlikely\", because officers can overturn Ahliya. The audit measured 1,444 of 6,341 eligible applicants declined by the screen.",
+      "prompt": "The data scientist scores R2's likelihood as 2, \"unlikely\", because officers can overturn the model. The audit measured 1,444 of 6,341 eligible applicants declined by the screen.",
       "options": [
         "2 is right, since officers review every decision",
         "4: the harm is measured now, without an effective control",
@@ -675,9 +675,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268792000,
-      "updatedAt": 1797268792000,
-      "slide": 26
+      "createdAt": 1797330903000,
+      "updatedAt": 1797330903000,
+      "slide": 28
     },
     {
       "id": "check-review-q1",
@@ -701,7 +701,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "At the peer's threshold, keeping the rows gives +0.6; dropping them gives -2.9, because they are mostly women Ahliya misses.",
+      "explanation": "At the peer's threshold, keeping the rows gives +0.6; dropping them gives -2.9, because they are mostly women the model misses.",
       "misconceptions": [
         "",
         "Blames the visible randomness: an unseeded bootstrap moves the interval, not the point estimate",
@@ -711,127 +711,19 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268792000,
-      "updatedAt": 1797268792000,
-      "slide": 34
+      "createdAt": 1797330903000,
+      "updatedAt": 1797330903000,
+      "slide": 36
     },
     {
-      "id": "q-privacy-01",
+      "id": "q-privacy-27",
       "type": "single",
-      "prompt": "Yusr replaces each national identifier in a research extract with a salted hash. The data protection officer keeps the salt. The researcher asks whether the extract is still personal data.",
+      "prompt": "A housing support fund's case references end in a check digit. A data scientist tests two rules that find them in free-text case notes before an extract leaves the fund.\nSample: 1,200 labelled notes; 250 true case references.\nRule S, shape only: 250 true matches; 100 false matches.\nRule C, shape and check digit: 235 true matches; 6 false matches.\nMasking a batch number by mistake breaks payment reconciliation. A reviewer can read about 120 notes a week. No real case reference may leave unmasked. What should the team do?",
       "options": [
-        "No: the recipient cannot reverse a salted hash",
-        "Yes: the fund can relink it, so it is still personal data",
-        "No: once direct identifiers are gone the data are anonymous",
-        "Only if the hash had been computed without a salt"
-      ],
-      "key": {
-        "indices": [
-          1
-        ]
-      },
-      "lo": [
-        "LO1"
-      ],
-      "weight": 1,
-      "scored": true,
-      "timer": 30,
-      "displayMode": "full",
-      "explanation": "Pseudonymised data can be linked back with information the fund holds, so the national anonymisation guideline treats it as personal data.",
-      "misconceptions": [
-        "Treats one-way hashing as anonymisation; the fund can still relink, and other fields still single people out",
-        "",
-        "Ignores both the key the fund keeps and the quasi-identifiers left in the rows",
-        "Thinks the salt changes the legal status; it slows guessing, it does not stop the fund relinking"
-      ],
-      "liveContext": false,
-      "basis": "best",
-      "confidence": true,
-      "createdAt": 1797268792000,
-      "updatedAt": 1797268792000,
-      "slide": 13
-    },
-    {
-      "id": "q-privacy-02",
-      "type": "single",
-      "prompt": "The board wants to publish approved applications per district each quarter, including districts with fewer than ten applicants. Which control fits, and what does it cost?",
-      "options": [
-        "Differential privacy; small districts get noisier figures",
-        "Pseudonymisation of the counts; nothing is lost",
-        "k-anonymity on the published table; rows can still be linked",
-        "A synthetic copy of the table; the counts stay exact"
-      ],
-      "key": {
-        "indices": [
-          0
-        ]
-      },
-      "lo": [
-        "LO1"
-      ],
-      "weight": 1,
-      "scored": true,
-      "timer": 30,
-      "displayMode": "full",
-      "explanation": "Counts are aggregates; differential privacy bounds what one applicant changes, and the price is noise that matters most where counts are small.",
-      "misconceptions": [
-        "",
-        "Applies a record-level control to a table of counts, where there is no identifier to replace",
-        "Applies a microdata control to aggregates, and misstates what it leaves behind",
-        "Expects exact counts from synthetic data, which neither keeps them exact nor bounds the risk"
-      ],
-      "liveContext": false,
-      "basis": "best",
-      "confidence": true,
-      "createdAt": 1797268792000,
-      "updatedAt": 1797268792000,
-      "slide": 21
-    },
-    {
-      "id": "q-privacy-03",
-      "type": "single",
-      "prompt": "A university requests an extract of 40,000 applicants with region, five-year age band, household size and support status, treated to k = 5. Under the Data Classification Policy, at what level does it stay?",
-      "options": [
-        "Public, because k = 5 makes it anonymous",
-        "Secret, because it concerns social support",
-        "No level, because de-identified data are outside the policy",
-        "Restricted, as personal data about individuals"
-      ],
-      "key": {
-        "indices": [
-          3
-        ]
-      },
-      "lo": [
-        "LO1"
-      ],
-      "weight": 1,
-      "scored": true,
-      "timer": 30,
-      "displayMode": "full",
-      "explanation": "The policy lists personal data under Restricted; de-identification lowers the risk but the extract remains personal data.",
-      "misconceptions": [
-        "Thinks a treatment changes the class; it lowers the risk of the data, which are still about people",
-        "Over-classifies: the harm of disclosure does not reach the level the Secret class describes",
-        "Thinks some data escape classification; every data asset gets a level",
-        ""
-      ],
-      "liveContext": false,
-      "basis": "best",
-      "confidence": true,
-      "createdAt": 1797268792000,
-      "updatedAt": 1797268792000,
-      "slide": 18
-    },
-    {
-      "id": "q-privacy-04",
-      "type": "single",
-      "prompt": "A university researcher emails Yusr directly to ask for applicant records for her study. Under the General Rules for Secondary Use of Data, what is missing?",
-      "options": [
-        "Nothing: research is a legitimate purpose, so her email request is enough",
-        "A public release of the records first, so that anyone may use them",
-        "A request via her institution with written approval, for minimum data",
-        "Only encryption of the file when it is sent"
+        "Mask only Rule C's 241 matches, since its precision of 0.975 is far above the 0.714 of Rule S",
+        "Mask all 350 matches of Rule S, since its recall of 1.0 means no case reference is left in the notes",
+        "Mask Rule C's matches and send the 109 matches that only Rule S finds to the reviewer",
+        "Mask Rule C's matches and send all 1,200 notes to the reviewer to look for missed references"
       ],
       "key": {
         "indices": [
@@ -845,29 +737,29 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "The rules route a researcher's request through her institution with written approval, and limit the data to what the purpose needs.",
+      "explanation": "Rule C: recall 235 / 250 = 0.94, precision 235 / 241 = 0.975. Rule S: recall 250 / 250 = 1.0, precision 250 / 350 = 0.714. Rule C alone leaves 15 real references unmasked; Rule S alone masks 100 other numbers and breaks reconciliation. The matches only Rule S finds are 350 - 241 = 109 (15 real, 94 not), within the reviewer's 120 a week, so masking Rule C's matches and reviewing those 109 leaves no reference unmasked and masks only 6 numbers by mistake.",
       "misconceptions": [
-        "Takes a legitimate purpose as the only condition; the route and the minimum data matter too",
-        "Confuses secondary use under conditions with open data",
+        "Chooses by precision alone when the costly error is a missed identifier: 15 real references would leave unmasked",
+        "Chooses by recall alone and ignores the stated cost of false matches: 100 batch or voucher numbers masked",
         "",
-        "Treats a transfer safeguard as the permission to use the data"
+        "Ignores the reviewer's capacity: 1,200 notes is ten weeks of reading to find the 15 references Rule C misses"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268792000,
-      "updatedAt": 1797268792000,
-      "slide": 19
+      "createdAt": 1797330903000,
+      "updatedAt": 1797330903000,
+      "slide": 14
     },
     {
-      "id": "q-privacy-05",
+      "id": "q-privacy-28",
       "type": "single",
-      "prompt": "Release A drops names and national identifiers but keeps birth date, gender and postcode. A public register lists names with the same three fields. A join re-identifies 99.2% of the register's applicants. Why?",
+      "prompt": "Each quarter, a housing support fund's statistics unit publishes approved applications by district, gender and nationality. Last quarter 27,000 applications were approved. A minimum-group rule of 10 suppressed 40 of 230 cells. Those cells held 180 people, and every one of them was non-Saudi. The fund's board wants non-Saudi applicants to stay visible in the figures. Users can also run the same table for any date range they choose. The data protection officer asks for a control whose guarantee does not depend on what other tables or answers an attacker holds. Which control fits these needs best?",
       "options": [
-        "Together the three fields are unique for almost everyone",
-        "The register also holds the applicants' national identifiers",
-        "The postcode alone points to one applicant",
-        "The test must be wrong, since linkage needs exact names"
+        "Differential privacy on every published count, at a stated epsilon, with its expected error",
+        "A minimum-group rule raised from 10 to 20, so that more of the small cells are protected",
+        "Pseudonymised applicant numbers in the table, replaced with new codes before each quarterly release",
+        "Region by nationality only, a coarser table in which no cell falls below the minimum of 10"
       ],
       "key": {
         "indices": [
@@ -875,35 +767,35 @@
         ]
       },
       "lo": [
-        "LO2"
+        "LO1"
       ],
       "weight": 1,
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "Birth date, gender and postcode in combination single out almost everyone, so a join on them finds one match per person.",
+      "explanation": "The cost of suppression falls on one group: 180 of 27,000 people (0.67%), all non-Saudi, so a threshold rule fails the board's need, and a minimum of 20 suppresses more of the same cells. Free date ranges let users subtract two tables that differ by a few people, which defeats any threshold. Differential privacy bounds what any one person changes in every answer, keeps every cell, and its cost is a measured error. Pseudonymisation is a control for row-level data, not counts; a coarser table loses the district detail and can still be differenced by date range.",
       "misconceptions": [
         "",
-        "Assumes the attack needs an identifier; it joined on the quasi-identifiers only",
-        "Credits a single field; it is the combination that is unique",
-        "Denies the result; linkage needs shared fields, not names"
+        "Believes a higher threshold stops differencing; it suppresses more non-Saudi cells and two date ranges still subtract",
+        "Applies a row-level control to a count table, where codes in place of identifiers change nothing",
+        "Buys safety by dropping the detail the board needs, and two date ranges can still be subtracted"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268792000,
-      "updatedAt": 1797268792000,
-      "slide": 25
+      "createdAt": 1797330903000,
+      "updatedAt": 1797330903000,
+      "slide": 23
     },
     {
-      "id": "q-privacy-06",
+      "id": "q-privacy-05",
       "type": "single",
-      "prompt": "In candidate release B, 2,152 records are unique on the quasi-identifiers. What is k for release B, and what does it say?",
+      "prompt": "A housing support fund prepares Release A for a research team. It drops names and national identifiers. It keeps birth date, gender and a five-digit postcode for 60,000 applicants. A public list of award holders prints names with the same three fields. A test join of the two files claims 3,042 matches, and 2,976 of them are correct. Why does the join work so well?",
       "options": [
-        "k = 2,152: the number of records at risk",
-        "k = 1: at least one record can be singled out on these fields",
-        "k is unknown until a linkage test is run",
-        "k = 1, so every single record in release B is unique"
+        "The public list also prints national identifiers, which the join uses to confirm each match",
+        "Birth date, gender and postcode together are unique for almost every person in both files",
+        "The postcode alone points to one household, so it identifies the applicant without the other fields",
+        "Three shared fields agree by chance, so most of the 3,042 claimed matches are likely to be wrong"
       ],
       "key": {
         "indices": [
@@ -917,29 +809,29 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "k is the size of the smallest equivalence class; a unique record is a class of one.",
+      "explanation": "The join's precision is 2,976 / 3,042 = 97.8%. No single field identifies a person, but birth date, gender and postcode together are unique for almost everyone, so the combination works as an identifier once it appears in a public list.",
       "misconceptions": [
-        "Confuses k with a count of unique records",
+        "Assumes re-identification needs a direct identifier; the three quasi-identifiers were enough",
         "",
-        "Thinks k needs an outside file; it is computed from the release alone",
-        "Reads k, a minimum, as a statement about every class"
+        "Credits one field with what the combination does; many households share a postcode",
+        "Ignores the measured precision: 2,976 of 3,042 matches, or 97.8%, are correct"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268792000,
-      "updatedAt": 1797268792000,
-      "slide": 33
+      "createdAt": 1797330903000,
+      "updatedAt": 1797330903000,
+      "slide": 27
     },
     {
-      "id": "q-privacy-07",
+      "id": "q-privacy-06",
       "type": "single",
-      "prompt": "To reach k = 5, node (a) uses five-year birth bands and region and suppresses 293 records; node (b) uses ten-year bands and region and suppresses 84. The study asks how approval varies with age. What do you choose and report?",
+      "prompt": "A data scientist measures disclosure risk for candidate Release B before treatment.\nQuasi-identifiers: birth year, gender, region.\nRecords: 60,000.\nRecords unique on the quasi-identifiers: 2,152.\nRecords in classes of 2 to 4: 5,300.\nRecords in classes of 5 or more: 52,548.\nThe data owner asks for k now, and how many records must change to reach k = 5. What is the correct answer?",
       "options": [
-        "(b), because fewer suppressed records always means more utility",
-        "(a), without mentioning the suppressed records, since k is met",
-        "Neither: k = 5 needs the age field removed entirely",
-        "(a), reporting the suppressed records and the change by age"
+        "k is 2,152, the number of unique records, and those 2,152 records must change to reach k = 5",
+        "k is 1, which means all 60,000 records are unique, so the whole release must change to reach k = 5",
+        "k cannot be stated yet, because it needs a linkage test against a public list before it is known",
+        "k is 1, and the 7,452 records in classes smaller than five must change to reach k = 5"
       ],
       "key": {
         "indices": [
@@ -953,33 +845,69 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "The research question needs age detail, and a release reports both its suppression and its measured utility change.",
+      "explanation": "k is the size of the smallest class: 1, because 2,152 records are unique. Reaching k = 5 means generalising or suppressing every record in a class below five: 2,152 + 5,300 = 7,452 records, 12.4% of 60,000.",
       "misconceptions": [
-        "Counts only one cost; ten-year bands blur the age effect the study needs",
-        "Hides who was removed, which can bias the analysis",
-        "Contradicted by both nodes, which reach k = 5 with age kept",
+        "Confuses k, the smallest class size, with the count of unique records, and forgets the classes of 2 to 4",
+        "Reads k = 1 as every record unique; one unique record is enough to make k = 1",
+        "Confuses k, which is computed from the release alone, with a linkage test against outside data",
         ""
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268792000,
-      "updatedAt": 1797268792000,
+      "createdAt": 1797330903000,
+      "updatedAt": 1797330903000,
+      "slide": 35
+    },
+    {
+      "id": "q-privacy-07",
+      "type": "single",
+      "prompt": "To reach k = 5 on a research extract of 60,000 records, the tool offers two nodes. Node (a) uses five-year birth bands and region, and suppresses 293 records. Node (b) uses ten-year birth bands and region, and suppresses 84 records. The researcher's question is how approval changes across five-year age groups. Mean income in the smallest region moves by 1.0% under node (a). Which node should the data scientist choose, and what belongs in the release log?",
+      "options": [
+        "Node (b), because suppressing 84 records rather than 293 keeps more of the data's analytical value",
+        "Node (a), and leave the 293 suppressed records out of the log because k = 5 is already met by the release",
+        "Node (a), because the question needs five-year bands, and log the 293 records and the 1.0% change",
+        "Neither node, because the birth date field must be removed completely before any extract can reach k = 5"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO2"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Utility is judged against the analysis: ten-year bands cannot answer a question about five-year age groups. Node (a) suppresses 293 / 60,000 = 0.49% of records, a cost the release log states together with the 1.0% change in mean income.",
+      "misconceptions": [
+        "Counts suppressed records as the only cost and ignores whether the result still answers the research question",
+        "Treats meeting k as the end of the job; the suppression cost belongs in the release log",
+        "",
+        "Overcorrects: generalising birth date into bands already reaches k = 5"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797330903000,
+      "updatedAt": 1797330903000,
       "slide": 8
     },
     {
       "id": "q-privacy-08",
       "type": "single",
-      "prompt": "After treatment k = 5, but in one class all five records have disability in household = yes. A recipient knows her neighbour is in that class. What has the treatment failed to prevent?",
+      "prompt": "After treatment, a research extract has k = 5 on birth band, gender and region. In one class of 5 records, all 5 have 'disability in household: yes'. In another class of 8 records, 7 have it. A recipient knows that a neighbour applied and belongs to the first class. What does the treatment fail to prevent?",
       "options": [
-        "Identity disclosure: she can now find her neighbour's exact record",
-        "Nothing, since k = 5 protects every attribute",
-        "Attribute disclosure: she learns the status without the record",
-        "Membership inference, which arises only in synthetic data"
+        "Attribute disclosure: the recipient learns the neighbour's disability status without finding the row",
+        "Identity disclosure: the recipient can point to the neighbour's exact row among the five records",
+        "Nothing, because every class holds at least five records, which is what k = 5 is meant to guarantee",
+        "Membership inference, a risk that belongs to synthetic data rather than to a treated extract"
       ],
       "key": {
         "indices": [
-          2
+          0
         ]
       },
       "lo": [
@@ -989,33 +917,33 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "When a class shares one sensitive value, membership in the class reveals it; k does not prevent this.",
+      "explanation": "k = 5 means the neighbour hides among five rows, so the row itself cannot be singled out. But 5 of 5 rows share the sensitive value, so the recipient learns it with certainty; in the second class 7 of 8 (87.5%) share it. k limits identity disclosure, not attribute disclosure; a check of the diversity of sensitive values is needed as well.",
       "misconceptions": [
-        "Forgets that k = 5 leaves five candidates for one person",
-        "Reads k as a guarantee about attributes, which it does not give",
         "",
-        "Names a different attack from another release type"
+        "Confuses identity and attribute disclosure; k = 5 does stop the row being singled out",
+        "Believes k protects the sensitive columns; it constrains only the quasi-identifiers",
+        "Names the wrong attack: membership is already known here, and the value is what leaks"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268792000,
-      "updatedAt": 1797268792000,
+      "createdAt": 1797330903000,
+      "updatedAt": 1797330903000,
       "slide": 10
     },
     {
       "id": "q-privacy-09",
       "type": "single",
-      "prompt": "Yusr releases district counts with differential privacy at epsilon 0.5. What does this promise each applicant?",
+      "prompt": "A housing support fund releases district counts of applicants with differential privacy at epsilon 0.5. In plain words, what does this promise each applicant?",
       "options": [
-        "Their record is removed from the data before the counts are made",
-        "No count is off by more than 0.5",
-        "No one can learn anything about their district",
-        "The counts are almost as likely with or without their record"
+        "Their own record is removed from the data before any of the district counts are computed",
+        "No published district count differs from the true count by more than half an applicant",
+        "Each published count is almost as likely whether or not their record is in the data",
+        "No statistic about the district where they applied, not even its total, can be learned from the release"
       ],
       "key": {
         "indices": [
-          3
+          2
         ]
       },
       "lo": [
@@ -1025,29 +953,29 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "Differential privacy bounds how much any one record can change the probability of the output.",
+      "explanation": "Differential privacy bounds how much one record can change the chance of any output: at epsilon 0.5, by a factor of at most e^0.5, about 1.65. It does not remove records, cap the error at epsilon, or stop inferences that hold for a whole district.",
       "misconceptions": [
-        "Confuses differential privacy with suppression",
-        "Reads epsilon as a bound on the error",
-        "Expects protection of group facts; the guarantee is about one person's record",
-        ""
+        "Thinks privacy comes from deleting the record; every record is counted, then noise is added",
+        "Reads epsilon as an error bound; at scale 2 the noise is often larger than one applicant",
+        "",
+        "Expects protection from all inference; facts true of the whole district can still be learnt"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268792000,
-      "updatedAt": 1797268792000,
+      "createdAt": 1797330903000,
+      "updatedAt": 1797330903000,
       "slide": 14
     },
     {
       "id": "q-privacy-10",
       "type": "single",
-      "prompt": "A count per district is released with the Laplace mechanism. Each applicant is in exactly one district. At epsilon 0.5, what is the noise scale?",
+      "prompt": "Two tables are released with the Laplace mechanism at epsilon 0.5 each. Table 1 counts applicants by district, and each applicant is in one district. Table 2 counts applications by month, and one applicant can file up to 3 applications. What noise scales should be used?",
       "options": [
-        "0.5: the scale equals epsilon",
-        "2: sensitivity 1 divided by epsilon 0.5",
-        "1: the scale equals the sensitivity",
-        "0.25: sensitivity times epsilon"
+        "Scale 0.5 for both tables, because the noise scale is set equal to the epsilon that was chosen",
+        "Scale 2 for Table 1 and scale 6 for Table 2, because their sensitivities are 1 and 3",
+        "Scale 2 for both tables, because each count changes by one application at a time",
+        "Scale 1 for Table 1 and scale 3 for Table 2, the sensitivities of the two tables"
       ],
       "key": {
         "indices": [
@@ -1061,137 +989,29 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "The Laplace scale is sensitivity divided by epsilon; one applicant changes one count by 1.",
+      "explanation": "Scale = sensitivity / epsilon. Removing one applicant changes Table 1 by at most 1, so 1 / 0.5 = 2; it changes Table 2 by up to 3 in total, so 3 / 0.5 = 6.",
       "misconceptions": [
-        "Uses epsilon as the scale; a smaller epsilon must mean more noise, not less",
+        "Confuses the noise scale with epsilon",
         "",
-        "Leaves epsilon out of the scale",
-        "Multiplies, which would add less noise for stronger privacy"
+        "Takes the sensitivity per application, not per person; one applicant moves Table 2 by up to 3",
+        "Forgets to divide by epsilon: the scale is sensitivity over epsilon"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268792000,
-      "updatedAt": 1797268792000,
+      "createdAt": 1797330903000,
+      "updatedAt": 1797330903000,
       "slide": 15
-    },
-    {
-      "id": "q-privacy-11",
-      "type": "single",
-      "prompt": "Over a year the fund releases four tables about the same applicants at epsilon 0.1, 0.2, 0.2 and 0.5. What is the total privacy loss?",
-      "options": [
-        "1.0: releases about the same people add up",
-        "0.5: the largest of the four",
-        "0.25: their average",
-        "0.1: the smallest, because it protects the most"
-      ],
-      "key": {
-        "indices": [
-          0
-        ]
-      },
-      "lo": [
-        "LO3"
-      ],
-      "weight": 1,
-      "scored": true,
-      "timer": 30,
-      "displayMode": "full",
-      "explanation": "Under sequential composition, releases about the same people spend the sum of their epsilons.",
-      "misconceptions": [
-        "",
-        "Applies the parallel rule, which holds only for disjoint groups of people",
-        "Averages losses that accumulate",
-        "Thinks the strongest release covers the others"
-      ],
-      "liveContext": false,
-      "basis": "best",
-      "confidence": true,
-      "createdAt": 1797268792000,
-      "updatedAt": 1797268792000,
-      "slide": 23
     },
     {
       "id": "q-privacy-12",
       "type": "single",
-      "prompt": "District counts at epsilon 0.1, 0.5 and 1 give a mean error of 9.98, 1.92 and 0.85, and a relative error in the ten smallest districts of 16%, 3.1% and 1.5%. The dashboard must keep small districts within about 5%. Which budget do you recommend?",
+      "prompt": "A data scientist tests district counts released with differential privacy.\nEpsilon 0.1: mean absolute error 9.98 applicants; ten smallest districts 16% relative error.\nEpsilon 0.5: mean absolute error 1.92 applicants; ten smallest districts 3.1% relative error.\nEpsilon 1: mean absolute error 0.85 applicants; ten smallest districts 1.5% relative error.\nThe dashboard's users need small districts within about 5%. Which epsilon should the data scientist recommend?",
       "options": [
-        "0.1, because the smallest budget is always the safest choice",
-        "1, because its error is the lowest",
-        "0.5: the smallest budget that meets the need in small districts",
-        "Any of them, since all mean errors are below 10"
-      ],
-      "key": {
-        "indices": [
-          2
-        ]
-      },
-      "lo": [
-        "LO3"
-      ],
-      "weight": 1,
-      "scored": true,
-      "timer": 30,
-      "displayMode": "full",
-      "explanation": "Choose the smallest epsilon whose error meets the use, measured where the error matters most.",
-      "misconceptions": [
-        "Ignores fitness for use: 16% error in small districts misleads readers",
-        "Spends more privacy than the stated need requires",
-        "",
-        "Judges by the average, which hides the small districts"
-      ],
-      "liveContext": false,
-      "basis": "best",
-      "confidence": true,
-      "createdAt": 1797268792000,
-      "updatedAt": 1797268792000,
-      "slide": 18
-    },
-    {
-      "id": "q-privacy-13",
-      "type": "single",
-      "prompt": "The director says: \"The hackathon file is synthetic, so no applicant can be in it.\" What do you answer?",
-      "options": [
-        "She is right: synthetic rows are invented by definition",
-        "A generator can copy training rows, so leakage is tested first",
-        "She is right if the file has as many rows as the original",
-        "Only a differentially private generator may ever be released at all"
-      ],
-      "key": {
-        "indices": [
-          1
-        ]
-      },
-      "lo": [
-        "LO4"
-      ],
-      "weight": 1,
-      "scored": true,
-      "timer": 30,
-      "displayMode": "full",
-      "explanation": "A flexible generator can memorise its training data, so copying and membership inference are tested before release.",
-      "misconceptions": [
-        "Assumes a generator cannot reproduce its training rows",
-        "",
-        "Links privacy to the number of rows, which says nothing about copying",
-        "Overcorrects: measured leakage tests are another accepted basis for release"
-      ],
-      "liveContext": false,
-      "basis": "best",
-      "confidence": true,
-      "createdAt": 1797268792000,
-      "updatedAt": 1797268792000,
-      "slide": 34
-    },
-    {
-      "id": "q-privacy-14",
-      "type": "single",
-      "prompt": "0.10% of synthetic rows match a training record exactly, and 0.05% match a record from a holdout the generator never saw. What does this suggest?",
-      "options": [
-        "The file leaks, because any exact copy is a leak",
-        "The holdout comparison means nothing, since the generator never saw it",
-        "Utility is too low, because so few rows match real ones",
-        "Copies are close to the rate of chance matches seen on the holdout"
+        "Epsilon 0.1, because the smaller epsilon gives applicants the stronger protection",
+        "Epsilon 1, because its mean absolute error of 0.85 applicants is the lowest of the three",
+        "Any of the three, because every mean absolute error is below ten applicants per district",
+        "Epsilon 0.5, because it is the smallest epsilon that keeps small districts within 5%"
       ],
       "key": {
         "indices": [
@@ -1199,111 +1019,39 @@
         ]
       },
       "lo": [
-        "LO4"
+        "LO3"
       ],
       "weight": 1,
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "Rows the generator never saw are matched almost as often, so most matches are coincidences of common values, not memorisation.",
+      "explanation": "Choose the smallest epsilon that meets the users' need: 16% fails the 5% need, 3.1% meets it. Epsilon 1 doubles the privacy loss, from 0.5 to 1, to cut an error that is already within the need.",
       "misconceptions": [
-        "Ignores matches by coincidence, which the holdout measures",
-        "Misses that the unseen holdout is the baseline for chance matches",
-        "Confuses copying with utility, which is measured on analyses",
+        "Maximises protection without checking the need: 16% error makes the small districts unusable",
+        "Minimises error without pricing privacy: epsilon 1 spends twice as much for no needed gain",
+        "Judges by mean error, which hides the 16% relative error in the smallest districts",
         ""
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268792000,
-      "updatedAt": 1797268792000,
-      "slide": 37
+      "createdAt": 1797330903000,
+      "updatedAt": 1797330903000,
+      "slide": 18
     },
     {
-      "id": "q-privacy-15",
+      "id": "q-privacy-29",
       "type": "single",
-      "prompt": "A membership-inference test gives AUC 0.819 for a generator with leaves of one row, and 0.511 with leaves of 200 rows. What do you conclude?",
+      "prompt": "A housing support fund's statistics service answers count queries over applicant records and refuses any answer below 10. An analyst asks for men in one district: 1,344 applied, 612 approved. The analyst then asks the same, leaving out men born on one date: 1,343 applied, 612 approved. Only a neighbour was born on that date. The team tests defences. An overlap audit blocked 20 of 20 such pairs, refused 12 of 177 honest queries, and missed a tracker that recovered 20 of 20. Noise at epsilon 0.5 per answer left the attacker right 56% of the time. Which defence should the team adopt?",
       "options": [
-        "With leaves of 200, an attacker does little better than chance",
-        "Leaves of one are better, since a higher AUC means more utility",
-        "Neither can be released, since any AUC above 0.5 is leakage",
-        "Nothing, since AUC measures the attack, not the file"
+        "Add noise at epsilon 0.5 to every answer, and give a repeated query the same answer",
+        "Raise the minimum answer from 10 to 20, because small answers are what reveal one person",
+        "Keep the overlap audit, because it blocked all 20 of the pair attacks that the team tested",
+        "Refuse every query that filters on birth date, because only birth dates single out one person"
       ],
       "key": {
         "indices": [
           0
-        ]
-      },
-      "lo": [
-        "LO4"
-      ],
-      "weight": 1,
-      "scored": true,
-      "timer": 30,
-      "displayMode": "full",
-      "explanation": "An AUC near 0.5 means the attacker cannot tell training rows from others; 0.819 means it often can.",
-      "misconceptions": [
-        "",
-        "Reads the attack's AUC as if it were a model's accuracy",
-        "Treats a value within noise of 0.5 as evidence of leakage",
-        "Misses that the attack's success is the measure of the file's leakage"
-      ],
-      "liveContext": false,
-      "basis": "best",
-      "confidence": true,
-      "createdAt": 1797268792000,
-      "updatedAt": 1797268792000,
-      "slide": 38
-    },
-    {
-      "id": "q-privacy-16",
-      "type": "single",
-      "prompt": "The leaf-200 file copies 0.10% of rows (holdout 0.05%), membership AUC 0.511, and a model trained on it reaches AUC 0.933 against 0.936 on real data. The hackathon will train models. What do you recommend?",
-      "options": [
-        "Release the leaf-one file, which reproduces the real data more closely",
-        "Release this file and stop running the tests, since they passed once",
-        "Release this file with its leakage tests and generator settings documented",
-        "Hold it until its utility matches the real data exactly"
-      ],
-      "key": {
-        "indices": [
-          2
-        ]
-      },
-      "lo": [
-        "LO4"
-      ],
-      "weight": 1,
-      "scored": true,
-      "timer": 30,
-      "displayMode": "full",
-      "explanation": "Utility is close to real and leakage is at chance, so release with the evidence documented.",
-      "misconceptions": [
-        "Prefers fidelity over privacy; that file copied 92.8% of rows",
-        "Forgets that every regeneration needs the same release gate",
-        "",
-        "Asks for perfect utility, which only copying achieves"
-      ],
-      "liveContext": false,
-      "basis": "best",
-      "confidence": true,
-      "createdAt": 1797268792000,
-      "updatedAt": 1797268792000,
-      "slide": 39
-    },
-    {
-      "id": "q-privacy-25",
-      "type": "single",
-      "prompt": "Yusr's annual report gives exact approved counts per office. A planning team asks for a second exact table: approved counts per office for applicants who rent. Every cell of both tables is above 20. Which statement is right?",
-      "options": [
-        "Safe, since every cell in both tables is above the suppression threshold",
-        "Safe, provided the second table appears in a later quarter",
-        "Each difference counts non-renters; check those before release",
-        "Unsafe, so no table cut by tenure can ever be published"
-      ],
-      "key": {
-        "indices": [
-          2
         ]
       },
       "lo": [
@@ -1313,137 +1061,102 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "Subtracting the renters' table from the office totals gives approved non-renters per office, a table nobody reviewed. Where that difference is small, it discloses decisions: audit the differences against everything published, or release both tables with noise on one ledger.",
+      "explanation": "The pair reveals that the neighbour applied (1,344 - 1,343 = 1) and was declined (612 - 612 = 0). Both answers are far above 10 or 20, so a higher minimum changes nothing. The overlap audit refuses 12 / 177 = 6.8% of honest queries, and a tracker still recovered 20 of 20. Noise holds for any pair: 56% against 50% for a guess. Giving a repeated query the same answer stops the attacker from averaging the noise away.",
       "misconceptions": [
-        "Checks each cell on its own; the disclosure sits in the difference between two cells",
-        "Thinks time separates releases; a table published later can be subtracted just the same",
         "",
-        "Overreacts: a differencing audit or noise on one ledger lets both tables be released"
+        "Believes small answers are the leak; here both answers are above 1,300",
+        "Trusts a test of the one attack already known; the tracker passed the audit 20 of 20 times",
+        "Blocks one field; any combination that isolates one person, or a tracker, works the same way"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268792000,
-      "updatedAt": 1797268792000,
-      "slide": 25
+      "createdAt": 1797330903000,
+      "updatedAt": 1797330903000,
+      "slide": 28
+    },
+    {
+      "id": "q-privacy-30",
+      "type": "single",
+      "prompt": "Developers need a masked copy of the applicants table to test a new payments system. The data scientist masks it with a keyed, format-preserving method and runs the checks.\nPayments joined to masked applicants: 8,000 of 8,000.\nDistinct applicant numbers before and after: 60,000 and 60,000.\nMasked applicant numbers equal to a real one: 0.\nMasked national identifiers equal to another applicant's real one: 324.\nMasked case references with a valid check digit: 8,000 of 8,000.\nWhich finding should be fixed before the copy is released?",
+      "options": [
+        "The 8,000 joins, because a masked copy should not keep the links between its tables",
+        "The 60,000 distinct values, because keeping values distinct lets anyone reverse the masking",
+        "The 324 look-alike national identifiers, by masking into a range no real number uses",
+        "The 8,000 valid check digits, because a valid check digit marks a number as a real one"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO4"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "A test copy must keep joins, distinct values and valid check digits, or the payments system cannot be tested. The 324 masked national identifiers each equal a real applicant's number (324 / 60,000 = 0.54%), so a tester who looks one up in production finds a real person. Masking into a reserved range, as was done for the applicant numbers, removes the look-alikes.",
+      "misconceptions": [
+        "Forgets the purpose: a test system needs the joins, and format-preserving masking keeps them by design",
+        "Thinks distinct values reveal the mapping; reversing a keyed permutation needs the key",
+        "",
+        "Confuses a valid format with a real record; the test system rejects numbers without a valid check digit"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797330903000,
+      "updatedAt": 1797330903000,
+      "slide": 36
+    },
+    {
+      "id": "q-privacy-31",
+      "type": "multi",
+      "prompt": "Before a housing support fund's analysts send outputs, a filter checks them for identifiers. The data scientist tests two filters on 300 drafts.\nDrafts seeded with one identifier: 140; decoys of the same shape: 50.\nStrict filter: 128 seeded drafts caught; 0 decoys flagged.\nTolerant filter, which allows missing separators: 140 seeded drafts caught; 2 decoys flagged.\nOutputs: exports and reports leave the fund in bulk; labels and replies go to one applicant.\nWhich TWO conclusions are supported? (Choose TWO.)",
+      "options": [
+        "The tolerant filter has recall 1.0 and a precision of about 0.99 on these 300 drafts",
+        "The strict filter is the safer choice, because it flagged none of the 50 decoys",
+        "An export that trips the filter is blocked and returned to its author, not redacted",
+        "Redaction suffices for bulk exports too, because a removed identifier cannot be recovered"
+      ],
+      "key": {
+        "indices": [
+          0,
+          2
+        ]
+      },
+      "lo": [
+        "LO4"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Strict recall 128 / 140 = 0.914, so 12 identifiers would leave. Tolerant recall 140 / 140 = 1.0, precision 140 / (140 + 2) = 0.986. An export row redacted of one identifier still carries the other fields that single people out, so exports and reports are blocked and the cause fixed; labels and replies can be redacted, since the identifier is their only personal part.",
+      "misconceptions": [
+        "",
+        "Judges a filter by false flags alone; it lets 12 of the 140 identifiers through",
+        "",
+        "Ignores the rest of an export row: district, household and decision can still single a person out"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797330903000,
+      "updatedAt": 1797330903000,
+      "slide": 40
     },
     {
       "id": "q-fairness-17",
       "type": "single",
-      "prompt": "In Al-Jouf, 4 non-Saudi women were eligible and the screen declined 3. How should the audit report this cell?",
+      "prompt": "An audit reports a screening model's false negative rates by region, gender and nationality. The audit's rule is at least 30 eligible applicants for any reported rate. In one small district, 4 non-Saudi women were eligible and the screen declined 3. Across all regions, 295 non-Saudi women were eligible and 88 were declined. How should the audit report these figures?",
       "options": [
-        "As a false negative rate of 75%, the highest in the audit",
-        "As too few to estimate, with the count of 4",
-        "Merged with Saudi women in Al-Jouf, without saying so",
-        "Not at all: the region is dropped from the report"
-      ],
-      "key": {
-        "indices": [
-          1
-        ]
-      },
-      "lo": [
-        "LO5"
-      ],
-      "weight": 1,
-      "scored": true,
-      "timer": 30,
-      "displayMode": "full",
-      "explanation": "Below the minimum count the rate is not estimated; the count is reported so the reader sees why.",
-      "misconceptions": [
-        "Reports a rate from four people as if it were precise",
-        "",
-        "Changes the slice silently, which hides a choice from the reader",
-        "Removes evidence instead of stating its limit"
-      ],
-      "liveContext": false,
-      "basis": "best",
-      "confidence": true,
-      "createdAt": 1797268792000,
-      "updatedAt": 1797268792000,
-      "slide": 9
-    },
-    {
-      "id": "q-fairness-18",
-      "type": "single",
-      "prompt": "Forcing equal selection rates for women and men opened a 12.4-point gap in their false negative rates. For a decision on housing support, which criterion fits?",
-      "options": [
-        "Equal false negative rates: the harm is missing eligible people",
-        "Equal selection rates, which is what fairness means",
-        "Equal precision, since every approved applicant must be eligible",
-        "All three at once, by tuning the threshold carefully"
-      ],
-      "key": {
-        "indices": [
-          0
-        ]
-      },
-      "lo": [
-        "LO5"
-      ],
-      "weight": 1,
-      "scored": true,
-      "timer": 30,
-      "displayMode": "full",
-      "explanation": "Equal opportunity fits a support decision: the error that harms is missing an eligible applicant.",
-      "misconceptions": [
-        "",
-        "Treats one criterion as the definition, regardless of the decision",
-        "Puts the fund's cost of wrong approvals before the applicant's harm",
-        "Different base rates make the criteria conflict; no threshold meets all three"
-      ],
-      "liveContext": false,
-      "basis": "best",
-      "confidence": true,
-      "createdAt": 1797268792000,
-      "updatedAt": 1797268792000,
-      "slide": 19
-    },
-    {
-      "id": "q-fairness-19",
-      "type": "single",
-      "prompt": "Self-employed applicants' recorded income is 1.5 to 2 times their verified income, and the screen declines more than half of the eligible self-employed. Which bias type of the national AI Bias Reference Guide does this match?",
-      "options": [
-        "Historical bias",
-        "Sampling bias",
-        "Feedback loop bias",
-        "Measurement bias"
-      ],
-      "key": {
-        "indices": [
-          3
-        ]
-      },
-      "lo": [
-        "LO5"
-      ],
-      "weight": 1,
-      "scored": true,
-      "timer": 30,
-      "displayMode": "full",
-      "explanation": "A feature that records the quantity wrongly for one group is measurement bias.",
-      "misconceptions": [
-        "The past rule is a different finding; here the field itself is wrong",
-        "The self-employed are in the data; it is their values that are off",
-        "Describes retraining on the model's own outcomes, not a recorded value",
-        ""
-      ],
-      "liveContext": false,
-      "basis": "best",
-      "confidence": true,
-      "createdAt": 1797268792000,
-      "updatedAt": 1797268792000,
-      "slide": 24
-    },
-    {
-      "id": "q-fairness-20",
-      "type": "single",
-      "prompt": "Group thresholds narrow the false negative gap from 12.9 to 10.0 points at the same accuracy. What must accompany them before deployment?",
-      "options": [
-        "Nothing, since accuracy did not fall",
-        "Reweighting first, since post-processing is not allowed",
-        "Approval to use gender and nationality, and an income fix",
-        "Removing gender and nationality, so the rule cannot be challenged"
+        "Report the district's rate of 75%, from 3 of 4, as the highest rate found in the audit",
+        "Merge the district's 4 women into the district's Saudi women, without saying so in the report",
+        "Report 29.8%, from 88 of 295, and list the district cell as too few to estimate",
+        "Drop both figures, because any rate for non-Saudi women rests on too few applicants"
       ],
       "key": {
         "indices": [
@@ -1457,29 +1170,101 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "The rule uses protected attributes at decision time, which needs approval, and the cause lies in the income feature.",
+      "explanation": "4 is below the minimum of 30, so the cell is reported with its count as too few to estimate; its Wilson interval would run from about 30% to 95%. The figure for all regions is 88 / 295 = 29.8%, from 295 eligible, well above the minimum.",
       "misconceptions": [
-        "Treats unchanged accuracy as the only cost",
-        "Invents a rule; reweighting barely helped here because the cause is a feature",
+        "Reports a rate from 4 people as a finding; its interval runs from about 30% to 95%",
+        "Hides a merge that changes the group being described",
         "",
-        "Contradicts itself: the thresholds need those attributes"
+        "Overcorrects: 295 eligible applicants is well above the minimum of 30"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268792000,
-      "updatedAt": 1797268792000,
-      "slide": 35
+      "createdAt": 1797330903000,
+      "updatedAt": 1797330903000,
+      "slide": 11
     },
     {
-      "id": "q-fairness-26",
+      "id": "q-fairness-32",
       "type": "single",
-      "prompt": "Yusr's payments team checks the 300 payments a month that a model scores highest. After a year, 92% of confirmed overpayments come from one region, and the team proposes to raise that region's weight in the model. What should come first?",
+      "prompt": "An audit of a screening model at threshold 0.5 uses 12,000 reviewed applications.\nWomen: eligible 59.7%; selection rate 50.0%; false negative rate 22.7%; precision 92.3%.\nMen: eligible 49.3%; selection rate 40.9%; false negative rate 22.8%; precision 93.0%.\nGap, women minus men: selection +9.1 points (95% interval +7.2 to +11.0); precision -0.7 points (-2.2 to +0.7).\nWhich sentence is best supported for the audit report?",
       "options": [
-        "Raise the weight, since 92% of confirmed overpayments is strong evidence",
-        "Check a sample of payments drawn by lot and compare rates per check",
-        "Retrain on the year's confirmed cases, counting the rest as clean",
-        "Check more of that region's highest scores to confirm the pattern"
+        "Eligible women and men are missed equally; more women are selected mainly because more are eligible",
+        "The model favours women, because their selection rate is 9.1 points higher than the rate for men",
+        "Approved women are less often truly eligible, since their precision is 0.7 points lower than men's",
+        "Equal false negative rates show that the model meets the other fairness criteria for both groups too"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO5"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "False negative rates are 22.7% and 22.8%, so eligible women and men are missed equally. Women's base rate is 10.4 points higher (59.7% - 49.3%), which drives the selection gap. The precision gap's interval, -2.2 to +0.7, includes zero, so no difference is shown. The selection rates still differ by 9.1 points, so not every criterion is met.",
+      "misconceptions": [
+        "",
+        "Reads a selection gap as favour without checking base rates, which differ by 10.4 points",
+        "Reports a gap whose interval, -2.2 to +0.7, includes zero",
+        "Takes one criterion met for all of them; the selection rates still differ by 9.1 points"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797330903000,
+      "updatedAt": 1797330903000,
+      "slide": 12
+    },
+    {
+      "id": "q-fairness-18",
+      "type": "single",
+      "prompt": "A public fund's housing support goes to every eligible applicant; there is no fixed budget. An officer reviews every application the screen passes. Eligibility is 59.7% among women and 49.3% among men. Forcing equal selection rates for women and men would open a 12.4-point gap in their false negative rates. Which fairness criterion should the audit hold the screen to?",
+      "options": [
+        "Equal selection rates, because fairness means that each group is approved at the same rate",
+        "Equal precision, because every applicant that the screen passes must be truly eligible",
+        "All three criteria at once, by tuning a separate threshold for each group with care",
+        "Equal false negative rates, because the harm is an eligible applicant who is declined"
+      ],
+      "key": {
+        "indices": [
+          3
+        ]
+      },
+      "lo": [
+        "LO5"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "With base rates of 59.7% and 49.3%, equal selection forces errors: a 12.4-point gap in false negative rates. Passed applications are reviewed by an officer, so a false positive costs a review; a false negative costs an eligible family its support. When base rates differ, selection, false negative rate and precision cannot all be equal.",
+      "misconceptions": [
+        "Equates fairness with equal outcomes when base rates differ by 10.4 points",
+        "Guards against the cheaper error: an officer already reviews every pass",
+        "Ignores that the criteria conflict when base rates differ",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797330903000,
+      "updatedAt": 1797330903000,
+      "slide": 20
+    },
+    {
+      "id": "q-fairness-33",
+      "type": "single",
+      "prompt": "A year of monthly output reviews for one small group of applicants.\nBaseline selection rate: 49% to 55% (95% interval, six months pooled).\nSingle month: about 150 applications; interval about plus or minus 8 points.\nRule A, one month more than 5 points below baseline: fired 10 times; 5 false alarms; first true alarm in month 8.\nRule B, two months pooled with an interval below the baseline: fired 4 times; 0 false alarms; first true alarm in month 9.\nWhich rule should the review schedule use?",
+      "options": [
+        "Rule A, because it caught the real change in month 8, one month before Rule B did",
+        "Rule B, because it is one month slower but none of its alarms fired at noise",
+        "Rule A with a 2-point limit instead of 5, so that it catches the change even earlier",
+        "Neither rule, because only the yearly audit can confirm a change in the selection rate"
       ],
       "key": {
         "indices": [
@@ -1493,33 +1278,106 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "Confirmed cases come only from payments the model chose to check, so their share follows the checks. A sample drawn by lot, checked the same way, gives a rate per check for every region that the model's choices cannot shape.",
+      "explanation": "A single month's interval is about plus or minus 8 points, wider than Rule A's 5-point limit, so Rule A fires at noise: 5 of its 10 alarms (50%) were false, and an alarm that is often false is soon ignored. Rule B pools two months, which narrows the interval, and fired 4 times with no false alarm, one month later. A 2-point limit sits even deeper inside the noise.",
       "misconceptions": [
-        "Reads finds that follow the checks as the rate in the population",
+        "Values speed over trust: half of Rule A's alarms were false",
         "",
-        "Counts unchecked payments as clean, which feeds the loop that made the pattern",
-        "Confirms the pattern with the same selection that produced it"
+        "Tightens a limit that is already inside the monthly noise of about plus or minus 8 points",
+        "Waits a year for a change that the monthly reviews confirm within two months"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268792000,
-      "updatedAt": 1797268792000,
+      "createdAt": 1797330903000,
+      "updatedAt": 1797330903000,
+      "slide": 27
+    },
+    {
+      "id": "q-fairness-34",
+      "type": "multi",
+      "prompt": "A screening model scores 2,500 applications a month. Non-Saudi women are about 4% of them, and about two in three of them are eligible. Their false negative rate is near 25%. The review schedule must estimate that rate each quarter within about plus or minus 10 points. A team proposes an audit sample of 200 applications a month, drawn from the applications the screen passed, in proportion to group size. Which TWO changes should the team make? (Choose TWO.)",
+      "options": [
+        "Draw the audit sample per group, about 50 applications a month for each group, small ones too",
+        "Keep the sample proportional to group size, so that the overall rate stays unbiased for the fund",
+        "Sample only in the months when an alarm fires, so that reviewers spend their time where change is",
+        "Draw the audit sample by lot, whatever the score, so declined applications are reviewed as well"
+      ],
+      "key": {
+        "indices": [
+          0,
+          3
+        ]
+      },
+      "lo": [
+        "LO5"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Proportional: 4% x 200 = 8 women a month, 24 a quarter, about 16 eligible; at 25% the interval is about plus or minus 21 points. Per group at 50 a month: 150 a quarter, about 100 eligible, 1.96 x sqrt(0.25 x 0.75 / 100) = about 8.5 points. Misses are among the declined applications, so the sample is drawn whatever the score.",
+      "misconceptions": [
+        "",
+        "Protects the overall rate and starves the small group: 8 a month gives about plus or minus 21 points",
+        "Samples on the alarm, so the sample cannot detect a change that has not yet raised one",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797330903000,
+      "updatedAt": 1797330903000,
       "slide": 29
     },
     {
-      "id": "q-documentation-21",
+      "id": "q-fairness-20",
       "type": "single",
-      "prompt": "The data scientist fills the datasheet's De-identification section from her notebook's last run, which suppressed 290 records. The release log says 293. What should she write?",
+      "prompt": "On the reporting half of the data, a screening model's false negative gap between non-Saudi women and the rest is 12.9 points. Reweighting the training data narrows it to 12.6. Group thresholds narrow it to 10.0, at the same accuracy of 0.845. Group thresholds use gender and nationality when each decision is made. Income is missing for 24% of non-Saudi women applicants, and the model learnt that missing income means decline. The director of eligibility asks what to deploy. What should the data scientist recommend?",
       "options": [
-        "290, since it is the more recent run",
-        "293, the number in the log of the released run",
-        "291.5, the average, with a note on uncertainty",
-        "No number, since a difference of three does not matter"
+        "Group thresholds now, since the gap falls by 2.9 points and accuracy stays at 0.845",
+        "Group thresholds only with approval to use gender and nationality, plus a fix for missing income",
+        "Reweighting, since it changes only the training data and so needs no approval or other work",
+        "Neither; remove gender and nationality from the data, so that no group rule can be challenged"
       ],
       "key": {
         "indices": [
           1
+        ]
+      },
+      "lo": [
+        "LO5"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Group thresholds cut the gap by 12.9 - 10.0 = 2.9 points; reweighting by only 0.3. Using protected attributes at decision time needs an explicit, documented approval. Neither mitigation removes the cause: 24% of non-Saudi women applicants lack an income value, which the model reads as a decline, so the lasting fix is at the data source.",
+      "misconceptions": [
+        "Deploys a group rule without the approval that its use of protected attributes needs, and leaves the cause",
+        "",
+        "Chooses the mitigation that barely works: it narrows the gap by 0.3 points",
+        "Relies on leaving the attributes out; missing income still carries the gap"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797330903000,
+      "updatedAt": 1797330903000,
+      "slide": 36
+    },
+    {
+      "id": "q-documentation-21",
+      "type": "single",
+      "prompt": "A data scientist fills the de-identification section of the release's datasheet. The notebook's latest run, made after the release, suppressed 290 records at k = 5. The release log of the approved run records 293 records suppressed at k = 5. The researcher received the file from the approved run. What should the datasheet state?",
+      "options": [
+        "290 records, because the notebook's latest run gives the most recent figure available",
+        "About 291 records, the average of the two runs, with a note that the two runs differ",
+        "No count, because a difference of 3 records in 60,000 is too small to matter to anyone",
+        "293 records, from the release log of the run whose file the researcher received"
+      ],
+      "key": {
+        "indices": [
+          3
         ]
       },
       "lo": [
@@ -1529,29 +1387,65 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "The datasheet describes the release that left the fund, which the log recorded.",
+      "explanation": "A datasheet describes the released file, so its numbers come from the log of the approved run: 293. The later run describes a file nobody received. The difference, 3 of 60,000 (0.005%), is small, but it shows that the notebook is not the release.",
       "misconceptions": [
-        "Documents a run that was not the one approved and released",
-        "",
-        "Invents a number that no run produced",
-        "Drops a fact the reviewer needs to check the release"
+        "Documents the latest code instead of the released file",
+        "Averages two facts into a number that describes no file",
+        "Drops the number because it is small; the reader needs the released file's figure",
+        ""
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268792000,
-      "updatedAt": 1797268792000,
+      "createdAt": 1797330903000,
+      "updatedAt": 1797330903000,
       "slide": 7
     },
     {
       "id": "q-documentation-22",
       "type": "single",
-      "prompt": "The vendor reports 88.1% accuracy against officers' decisions in two regions; against the reviewed outcome of 12,000 applications it is 84.8%. What goes in the model card?",
+      "prompt": "Two accuracy figures exist for a screening model.\nValidation report: accuracy 88.1%; labels are officers' decisions; 6,117 applications from two regions.\nAudit: accuracy 84.8%; labels are reviewed outcomes; 12,000 applications from all regions.\nIntended use: applicants to the programme in all regions.\nWhich figure belongs in the performance section of the model card?",
       "options": [
-        "88.1%, since it is the figure the model was approved on",
-        "Both, without comment, so readers choose",
-        "Neither, since accuracy says nothing about fairness",
-        "84.8%, and why the vendor's 88.1% is not used"
+        "88.1%, because it is the figure on which the model was first approved for use",
+        "84.8%, with a note saying why the validation report's 88.1% is not used",
+        "Both figures without comment, so that each reader can choose the one that suits them",
+        "86.5%, the average of the two figures, since two measurements are better than one"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO6"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "The card reports performance on the intended population against the outcome that matters. The audit covers all regions and reviewed outcomes; the report measured agreement with officers in two regions. (88.1 + 84.8) / 2 = 86.45 describes neither.",
+      "misconceptions": [
+        "Reuses an approval figure measured on the wrong labels in two regions",
+        "",
+        "Leaves the reader to choose between a valid and an invalid figure",
+        "Averages a valid and an invalid measurement"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797330903000,
+      "updatedAt": 1797330903000,
+      "slide": 15
+    },
+    {
+      "id": "q-documentation-35",
+      "type": "single",
+      "prompt": "A team writes the intended-use section of a screening model's card. The model scores housing support applications from 0 to 1. Officers review applications in score order, and 0.5 marks likely eligible. Last year 37% of applications scored below 0.2 and were declined with no review. The programme's rules now require an officer's review before any decline. Which statement lets a reviewer test whether a new use is in scope?",
+      "options": [
+        "Supports fair and efficient eligibility decisions across all of the fund's support programmes",
+        "Declines applications that score below 0.2 and sends the rest to officers in score order",
+        "Predicts eligibility with 84.8% accuracy for every applicant group, region and year",
+        "Orders officers' reviews for this programme's applicants; scores below 0.5 never decline alone"
       ],
       "key": {
         "indices": [
@@ -1565,65 +1459,29 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "Accuracy belongs against the reviewed outcome; naming the other figure prevents confusion.",
+      "explanation": "A testable intended use names the decision (the order of officers' reviews), the population (this programme's applicants) and the threshold (0.5, never a decline on its own). The first statement fits any use; the second writes the 37% of declines without review into scope; the third is a performance claim, not a use.",
       "misconceptions": [
-        "Repeats an evaluation the audit found biased",
-        "Leaves the reader to resolve a difference the author understands",
-        "Drops a metric the reviewer needs alongside the group results",
+        "Writes a purpose, not a decision, so every later use fits it",
+        "Writes today's misuse into the intended use",
+        "Puts a performance claim where the use belongs",
         ""
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268792000,
-      "updatedAt": 1797268792000,
+      "createdAt": 1797330903000,
+      "updatedAt": 1797330903000,
       "slide": 14
     },
     {
       "id": "q-documentation-23",
       "type": "single",
-      "prompt": "Risk R2 (wrongful declines) scores likelihood 4 and impact 3. After adding officer review of every decline, the modelling lead rescores it as likelihood 2 and impact 1. The internal auditor rejects the new impact. Why?",
+      "prompt": "Risk R2, wrongful declines, scores likelihood 4 and impact 3, level 12, which is high. The treatment adds an officer's review of every decline. The modelling lead rescores the residual as likelihood 2 and impact 1, level 2, low, so no human reviewer is needed. The internal auditor rejects the new impact score. Why?",
       "options": [
-        "Review lowers the chance of a wrong decision, not the harm when one happens",
-        "A residual cannot be scored until the treatment has run for a year",
-        "A high risk can only be avoided, never mitigated",
-        "Likelihood can never fall after a measured harm"
-      ],
-      "key": {
-        "indices": [
-          0
-        ]
-      },
-      "lo": [
-        "LO6"
-      ],
-      "weight": 1,
-      "scored": true,
-      "timer": 30,
-      "displayMode": "full",
-      "explanation": "Treatment here acts on likelihood; an applicant still wrongly declined is harmed as before.",
-      "misconceptions": [
-        "",
-        "Invents a waiting rule; residual risk is scored when the treatment is chosen",
-        "Forgets that mitigate is one of the framework's four treatments",
-        "Denies that a control changes how probable the harm is"
-      ],
-      "liveContext": false,
-      "basis": "best",
-      "confidence": true,
-      "createdAt": 1797268792000,
-      "updatedAt": 1797268792000,
-      "slide": 24
-    },
-    {
-      "id": "q-documentation-24",
-      "type": "single",
-      "prompt": "A peer's script reproduces their claimed gap exactly. Your review finds it drops 633 rows with missing income, 65% of them women, and the README does not say so. What do you record?",
-      "options": [
-        "Nothing: a result that reproduces is confirmed",
-        "Only that the result is not reproducible",
-        "The filter, its place, its effect on the gap, and the fix",
-        "That missing values should be dropped in every analysis they run"
+        "A residual score cannot be given until the treatment has run in production for a full year",
+        "A risk scored high before treatment can only be avoided, and mitigating it is not allowed",
+        "Review lowers how often a wrong decline happens, not the harm to an applicant still declined",
+        "Likelihood cannot fall after a harm has been measured, so the residual must stay at 4"
       ],
       "key": {
         "indices": [
@@ -1637,19 +1495,127 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "A useful gap names the choice, its place in the code, its effect on the number and the fix.",
+      "explanation": "Review is a control on likelihood: fewer wrong scores become wrong decisions. For an eligible applicant who is still declined, support is delayed or lost as before, so impact stays at 3. Residual = 2 x 3 = 6, medium.",
       "misconceptions": [
-        "Takes reproduction as validity; the undocumented choice changes the answer",
-        "States a verdict the author cannot act on, and it is not even true here",
+        "Thinks residual risk needs a year of operation; it is scored from the treatment's expected effect and checked later",
+        "Misreads the treatments: a high risk may be mitigated, with a human reviewer",
         "",
-        "Turns one choice into a rule, when dropping them is what biased this result"
+        "Treats a measured harm as fixed; controls can lower how likely it is"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268792000,
-      "updatedAt": 1797268792000,
-      "slide": 32
+      "createdAt": 1797330903000,
+      "updatedAt": 1797330903000,
+      "slide": 26
+    },
+    {
+      "id": "q-documentation-36",
+      "type": "single",
+      "prompt": "A draft risk register entry for a fund's statistics service.\nRisk: two allowed queries reveal one applicant's decision.\nEvidence: pair attacks recovered 20 of 20 decisions under a minimum-group rule of 10.\nScores: likelihood 3; impact 3.\nTreatment: noise at epsilon 0.5 on every answer; a repeated query gets the same answer.\nAfter treatment: attacker right on 56% of 4,000 guesses; likelihood 1.\nScales: level = likelihood x impact; 1 to 2 is low; 3 to 6 is medium; 8 to 12 is high and needs a human reviewer.\nWhat are the level and the residual?",
+      "options": [
+        "Level 6, medium, so no reviewer is needed; residual 1, low, once the noise is added",
+        "Level 9, high, with a human reviewer; residual 3, medium, since impact stays at 3",
+        "Level 9, high, with a human reviewer; residual 1, low, since the noise lowers impact too",
+        "Level 9, high, with a human reviewer; residual 9, since 56% means the attack still works"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO6"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Level = 3 x 3 = 9, in the high band, so a human reviewer signs it. The treatment lowers likelihood to 1 and leaves the harm of a disclosed decision at impact 3: residual 1 x 3 = 3, medium. 56% against 50% for a coin toss is close to guessing, so the likelihood does fall, though not to zero.",
+      "misconceptions": [
+        "Adds the scores instead of multiplying them",
+        "",
+        "Lowers impact for a control that changes only how likely the harm is",
+        "Ignores the 50% that a coin toss gets: 56% is close to chance"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797330903000,
+      "updatedAt": 1797330903000,
+      "slide": 25
+    },
+    {
+      "id": "q-documentation-24",
+      "type": "single",
+      "prompt": "A peer's audit claims: 'The screening model misses eligible men more often than eligible women, 18.6% against 15.7%.' The peer's script reproduces this exactly from the shared data. Your rerun finds two choices that the README never states. The script drops 633 rows with missing income, 65% of them women. It also uses a threshold of 0.45, not the deployed 0.5. With all rows at 0.5, the rates are 22.8% for men and 22.7% for women, and the interval for the gap runs from -1.8 to +2.0 points. What should your review record?",
+      "options": [
+        "Both unstated choices, how much each one moves the gap, and the corrected result with its interval",
+        "Nothing to fix, because a result that reproduces exactly from the author's own code is confirmed",
+        "That the result does not reproduce, so the author should withdraw the whole claim from the audit",
+        "That rows with missing income must be kept in the author's later analyses as well"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO6"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "The claim reproduces, so reproduction is not the issue; its conclusion rests on two unstated choices. Dropping 633 rows, about 411 of them women (65%), removes the applicants the model misses most, and the 0.45 threshold moves the rates again. With all rows at 0.5, the gap's interval, -1.8 to +2.0, includes zero, so no difference is shown. The review records each choice, its effect and the fix.",
+      "misconceptions": [
+        "",
+        "Equates a result that reproduces with a result that is right",
+        "Calls a reproducible result irreproducible; the problem is the unstated choices",
+        "Turns one finding into a blanket rule; the issue is that the choice was not stated"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797330903000,
+      "updatedAt": 1797330903000,
+      "slide": 34
+    },
+    {
+      "id": "q-documentation-37",
+      "type": "single",
+      "prompt": "A team's audit says: 'The screening model treats men and women equally: false negative rates 22.8% and 22.7%.' A reviewer must be able to rerun and check this claim. What must the claim add?",
+      "options": [
+        "The threshold, the rows and labels counted, and the counts with an interval for the gap",
+        "The model's overall accuracy of 84.8%, to show that the screen performs well for everyone",
+        "The selection rates by gender, to confirm that equal error rates mean equal selection rates",
+        "A second run of the team's own notebook, showing that it gives 22.8% and 22.7% again"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO6"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "A fairness claim depends on its metric, groups, threshold, rows and labels, and its uncertainty. Without the threshold and the rows counted, a rerun can match the number and still answer a different question; without counts and an interval, a 0.1-point difference cannot be read as equal. Accuracy and selection rates are other measures, and a rerun by the same team on the same choices checks none of them.",
+      "misconceptions": [
+        "",
+        "Offers an overall figure that says nothing about the groups",
+        "Assumes equal error rates imply equal selection; the base rates differ",
+        "Mistakes repetition for evidence: the same choices give the same number"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797330903000,
+      "updatedAt": 1797330903000,
+      "slide": 31
     }
   ]
 }

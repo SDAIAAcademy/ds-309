@@ -1,7 +1,7 @@
 ---
 course: "Responsible Data Science: Privacy, Fairness and Documentation"
 code: "DS-309"
-version: "2027.2.0"
+version: "2027.3.0"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -10,32 +10,32 @@ source: "https://sdaiaacademy.github.io/ds-309/"
 
 # Responsible Data Science: Privacy, Fairness and Documentation
 
-Measure and reduce re-identification risk, release counts under a privacy budget, test synthetic data for leakage, audit a screening model for subgroup errors, and document a release so that someone else can rerun it
+Find the personal data, including the fund's own formats, measure and reduce re-identification risk, release counts that resist differencing, mask test data and filter outputs, audit a screening model with fairness metrics, keep the audit running after release, and document a release so that someone else can rerun it
 
-Participants take the synthetic applicant data and eligibility-screening model of Yusr Housing Support Fund, a fictional public fund, through the checks a release needs: they measure re-identification risk and de-identify the table, publish differentially private counts under a budget, test a synthetic extract for leakage, audit subgroup errors against the bias types in SDAIA's AI Bias Reference Guide, and write the datasheet, model card and impact assessment a reviewer needs. Calibration and explanation are DS-305.
+Participants take the synthetic applicant data and eligibility-screening model of a fictional public housing support fund through the checks a release needs: they detect personal data in fields and free text, including the fund's own identifier formats, choose release controls by guarantee and cost, measure re-identification risk and de-identify the table, publish differentially private counts, attack a minimum-group rule by differencing and defend it, mask a test copy that keeps formats and joins, and measure an output filter. They audit the model with fairness metrics by group and intersection, choose a criterion by the harm of each error, weigh two mitigations, set the scheduled output reviews and user training that keep the audit running, and write the datasheet, the intended-use and per-group performance statement, evidence-based risk scores and a rerun of a fairness claim. Synthetic data and multi-release privacy budgets are DS-405; calibration and explanation are DS-305.
 
 - **Audience:** Practitioners. Data scientists and analysts who have completed the level 200 set or can show equivalent work: an analysis they framed, carried out and explained to a stakeholder.
-- **Prerequisites:** DS-204 Machine Learning for Tabular Data: Baselines and Validation; DS-207 Responsible Data Practice and Conduct in Analytical Work; Trains and evaluates a classifier in Python; Computes error rates and confidence intervals for proportions; Setup: a laptop CPU with uv, or Google Colab. No lab calls or downloads a model. See labs/README.md.
-- **Case study:** Yusr Housing Support Fund: Yusr Housing Support Fund is a fictional public fund that screens applications for housing support with an eligibility screening model, Ahliya. A researcher asks for an extract, the fund wants to publish district counts and a synthetic extract, and internal audit wants the model audited: participants take 60,000 synthetic applicant records, a linkable public register and 12,000 scored and reviewed applications through every check a release needs. All data is synthetic, generated with a fixed seed, and planted with the problems the labs find.
+- **Prerequisites:** AE-201 Machine Learning Foundations and Model Evaluation; DS-207 Responsible Data Practice in Analytical Work; Trains and evaluates a classifier in Python; Computes error rates and confidence intervals for proportions; Setup: a laptop CPU with uv, or Google Colab. No lab calls or downloads a model. See labs/README.md.
+- **Case study:** A public housing support fund: A fictional public housing support fund (the case organisation) screens applications for housing support with an eligibility screening model. A researcher asks for an extract, the fund wants to publish district counts and run a statistics service, developers want a test copy of the applicant table, and internal audit wants the model audited and monitored: participants take 60,000 synthetic applicant records, a linkable public register, 12,000 scored and reviewed applications and a year of deployment records through every check a release needs. All data is synthetic, generated with a fixed seed, and planted with the problems the labs find.
 
 ## Outcomes
 
-- LO1 (Awareness): Distinguish pseudonymisation, de-identification, aggregation, synthetic data and differential privacy by the guarantee and cost of each, given five described data releases
+- LO1 (Applied): Find the personal data in a table and its free text, including the fund's own identifier formats, and choose a release control by its guarantee and cost, given the applicant table and five described releases
 - LO2 (Applied): Measure re-identification risk from quasi-identifiers and reduce it while tracking analytic utility, given 60,000 synthetic applicant records and a linkable external file
-- LO3 (Applied): Compute differentially private counts and means and state the accuracy cost of a privacy budget, given three candidate budgets
-- LO4 (Applied): Test a synthetic extract for analytic utility and membership-inference leakage, given a generator trained on the applicant table
-- LO5 (Performance): Audit a screening model for subgroup disparities, choose fairness criteria that fit the decision and evaluate two mitigations, given a scored test set with protected and intersectional attributes
-- LO6 (Performance): Build the datasheet, model card and impact assessment a reviewer needs to judge and rerun a release, given the participant's capstone release
+- LO3 (Applied): Compute differentially private counts and test a release rule against differencing attacks, stating what each defence costs in accuracy, given three candidate budgets and the fund's minimum-group query service
+- LO4 (Applied): Prepare a masked test copy that keeps formats, check digits and joins, and measure an output filter's recall and precision before outputs leave the fund, given the applicant table and seeded draft outputs
+- LO5 (Performance): Audit a screening model with fairness metrics by group and intersection, choose the criterion that fits the decision, evaluate two mitigations and set the scheduled output reviews that keep the audit running, given a scored test set and a year of deployment records
+- LO6 (Performance): Build the datasheet, the intended-use and per-group performance statement and the evidence-based risk scores a reviewer needs, and rerun a fairness claim to test its evidence, given the participant's capstone release
 
 ## Day 1: Find the personal data
 
-Identifiers, classification, linkage and disclosure risk
+Identifiers and the fund's own formats, release controls, linkage and disclosure risk
 
 #### [day1#title] Find the personal data
 
 *SDAIA Academy · Responsible Data Science: Privacy, Fairness and Documentation*
 
-Day 1: Identifiers, classification, linkage and disclosure risk
+Day 1: Identifiers and the fund's own formats, release controls, linkage and disclosure risk
 
 Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · DS-309
 
@@ -43,10 +43,10 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 *The course at a glance*
 
-- **Day 1 · Find.** Identifiers, classification, linkage attacks, measured disclosure risk.
-- **Day 2 · Reduce.** Generalisation, differential privacy, budgets, synthetic data and its leakage.
-- **Day 3 · Audit.** Errors by group, criteria that conflict, bias types, two mitigations.
-- **Day 4 · Document.** Datasheet, model card, impact assessment, a rerun by a peer.
+- **Day 1 · Find.** Identifiers and the fund's own formats, release controls, linkage, measured risk.
+- **Day 2 · Reduce.** Generalisation, differential privacy, differencing attacks, masking and output filters.
+- **Day 3 · Audit.** Fairness metrics, criteria that conflict, two mitigations, reviews after release.
+- **Day 4 · Document.** Datasheet, intended use by group, risk scores from evidence, a claim rerun.
 
 > **Day 5 · Capstone.** A release pack for a second case, a scholarship allocation model, in a public repository, reviewed for ten minutes with one disparity recomputed live.
 
@@ -60,15 +60,15 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 > **AI policy.** AI off for the supervised check and for Lab 1.1. In the other labs an assistant may explain a method or an error, but it does not produce the audit. In the capstone anything goes, and you defend it live.
 
-#### [day1#yusr-case] Yusr Housing Support Fund and its screening model, Ahliya
+#### [day1#the-case] A housing support fund and its screening model
 
 *One case all week*
 
-A fictional public fund that screens applications for housing support. Its model, **Ahliya** (أهلية), scores each application before an officer decides.
+A fictional public fund that screens applications for housing support (the case organisation). Its **eligibility screening model** (نموذج فرز الاستحقاق) scores each application before an officer decides.
 
 - **A researcher's request.** A university researcher asks for row-level data on household size, income and approval.
-- **Two publications.** District counts for a public dashboard, and a synthetic extract for a hackathon.
-- **An audit.** Internal audit asks whether Ahliya misses eligible applicants more often in some groups.
+- **Publications and a test copy.** District counts for a public dashboard, and a masked copy for the developers of a new case system.
+- **An audit.** Internal audit asks whether the model misses eligible applicants more often in some groups, and how to keep checking.
 
 #### [day1#setup-check] Open the labs in Colab, or run them locally with uv
 
@@ -90,36 +90,34 @@ uv run jupyter lab
 
 *Today*
 
-- **Session 1 · Personal data in an analysis**: Which applicant fields identify a person directly, which do it in combination, and which are sensitive
-- **Session 2 · Classification and permitted use**: The national classification levels, the secondary use rules, and five release controls by guarantee and cost
+- **Session 1 · Finding personal data, including the fund's own formats**: Direct identifiers, quasi-identifiers and sensitive attributes, and detection rules for the identifier formats only the fund uses, measured for recall and precision
+- **Session 2 · Release controls: guarantee and cost**: Five release controls compared by what each guarantees, what it costs the analysis and what it needs around it; the classification level is recalled, not taught
 - **Session 3 · Linkage attacks**: How a release with no names is joined to an outside file, and what a link discloses
 - **Session 4 · Measuring disclosure risk**: Equivalence classes, uniqueness and k, and why k alone misses what a group reveals
 
-### Session 1: Personal data in an analysis
+### Session 1: Finding personal data, including the fund's own formats
 
-#### [day1#s1] Personal data in an analysis
+#### [day1#s1] Finding personal data, including the fund's own formats
 
 *Session 1*
 
 - Tell direct identifiers, quasi-identifiers and sensitive attributes apart in a real table
-- Find identifiers hiding in free-text fields
-- Decide keep, drop or transform for each field against a stated purpose
+- Write detection rules for the fund's own identifier formats in fields and free text
+- Measure a detector's recall and precision on a labelled sample before trusting it
 
-#### [day1#pdpl-recap] The law asks for a purpose first, then only the data that purpose needs
+#### [day1#pdpl-recap] The law decides what may leave; this course measures what still identifies
 
 *Recap from DS-207*
 
-- **Purpose.** Data collected to decide support is used for that, or for a compatible purpose under the rules.
-- **Minimisation.** Each field that leaves has a reason tied to the purpose. "Might be useful" is not one.
-- **Secondary use.** Research use has its own rules: legitimate purpose, minimum necessary, an approved request.
-
-> **This course goes further.** DS-207 decided whether a request is lawful. Here you measure how identifying the data still is after you cut it, and you reduce that risk with numbers to show for it.
+- **Purpose.** Data collected to decide support is used for that; another purpose only in the cases the law lists (PDPL Art. 10).
+- **Minimum necessary.** Each field that leaves has a reason tied to the purpose.
+- **Still personal.** DS-207: a pseudonymised extract is still personal data.
 
 #### [day1#three-kinds-of-field] Direct identifiers, quasi-identifiers and sensitive attributes
 
 *Not every field identifies the same way*
 
-| Kind | What it does | In the Yusr table |
+| Kind | What it does | In the fund's table |
 | --- | --- | --- |
 | **Direct identifier** | Points at one person by itself | national identifier, name, mobile, e-mail, the fund's applicant number |
 | **Quasi-identifier** | Points at one person in combination, and someone outside could know it | birth date, gender, postcode, district, nationality, household size |
@@ -163,108 +161,130 @@ Duplicate file found under SYN5520147.
 
 > **What goes wrong.** A pipeline drops the identifier columns and keeps the note "for context". The extract now carries names and numbers in free text.
 
-#### [day1#minimise-field-by-field] Decide each field against the question: keep, drop or transform
+#### [day1#fund-formats] No off-the-shelf detector knows the fund's own numbers
 
-*Minimisation in practice*
+*Formats only the fund knows*
 
-| Field | Decision | Reason, for the question "household size, income and approval by region" |
+| Format | Example | Personal data? |
 | --- | --- | --- |
-| birth date | transform | an age band answers the question |
-| postcode, district | drop | region is the unit of the question |
-| income | transform | bands of 1,000 riyals |
-| applicant number | transform | a study code; the key stays with the data protection officer |
-| case note | drop | free text holds identifiers |
+| **Applicant number** | `YH-029234`, also typed `YH029234` | yes: it opens one person's file |
+| **Case reference** | `YC-2025-057777-0`, last digit a check digit | yes: one person's case |
+| Payment batch | `YC-2024-688386` | no: one number for hundreds of applicants |
+| Voucher | `YC-2024-123456-7` | no, though it has the shape of a case reference |
+| Form code | `YH-F12` | no: a form, not a person |
 
-In the reference solution 8 of 23 fields leave, kept or transformed.
+> **Start from the fund's own register of formats**, not from a library's defaults.
 
-#### [day1#pseudonym-still-personal] A pseudonymised extract is still personal data
+#### [day1#rule-shape-and-check] Shape, validation and context, each one measured
 
-*A code is not anonymity*
+*A detection rule has three parts*
 
-- **Pseudonymisation** replaces identifiers with codes; the key is kept apart
-- Whoever holds the key can reverse it; the quasi-identifiers stay
-- SDAIA's anonymisation guideline treats pseudonymised data as personal data and its protection as weaker than anonymisation
-- **Anonymised** data must be irreversible, with the re-identification risk assessed
+- **Shape.** A pattern, `\bYH-?\d{6}\b`, that tolerates the variants officers type.
+- **Validation.** A test the value must pass, such as the case reference's check digit.
+- **Context.** Words nearby that raise confidence: "case", "file", "appeal".
 
-- **A hash is a code too.** Anyone with a list of national identifiers recomputes the same hashes and finds the rows (Lab 1.1 stretch).
+> **Each part trades recall against precision.** A check digit removes look-alikes and also drops the references an officer mistyped.
 
-#### [day1#check-hashed-id] Is the hashed extract still personal data?
+#### [day1#measure-a-detector] 1,500 notes labelled by an officer decide which rule to use
+
+*Measure before you trust*
+
+| Rule | Recall | Precision |
+| --- | --- | --- |
+| Applicant number, hyphen required | 77.7% | 100% |
+| Applicant number, hyphen optional | 100% | 100% |
+| Case reference, shape only | 100% | 71.5% |
+| Case reference, shape and check digit | 94.5% | 95.1% |
+
+Recall: notes found ÷ notes that hold it. Precision: right hits ÷ all hits.
+
+#### [day1#check-detector] Which case-reference rule do you run before notes leave?
 
 *Checkpoint*
 
-**Question:** The data scientist replaces each national identifier with its SHA-256 hash and removes names. Birth date, gender and postcode stay. The researcher says the extract is now anonymous. What do you answer?
+**Question:** Of 309 labelled case references, rule A finds all 309 and flags 432 notes; rule B finds 292 and flags 307. The notes go to an outside researcher. Which rule do you run?
 
-- A. Yes: a hash cannot be reversed, so nobody can find the person
-- B. No: the hash is a pseudonym and the quasi-identifiers still single people out
-- C. Yes, as long as it stays on the university's servers
-- D. No, but only because names were in the original table
+- A. B: 95% precision means fewer notes are redacted for nothing
+- B. B: a valid check digit proves the number is a case reference
+- C. A, with a person reading the notes that only its shape matched
+- D. Either: each is above 90% on one of the two measures
 
-#### [day1#lab-1-1] Tag the applicant fields (AI-off)
+#### [day1#lab-1-1] Tag the fields and detect the fund's formats (AI-off)
 
 Lab 1.1 · 25 min
 
-Tag each applicant field by identifiability and decide what to drop (AI-off).
+Tag each applicant field by identifiability, then write and measure detection rules for the fund's own identifier formats in case notes (AI-off).
 
 [D1_1_tag_each_applicant.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D1_1_tag_each_applicant.ipynb)
 
 - [ ] Load the table and list its fields (3 min)
-- [ ] Tag each field by identifiability (8 min)
-- [ ] Find identifiers in the case notes (6 min)
-- [ ] Keep, drop or transform, with a reason (6 min)
-- [ ] Count what the purpose still needs (2 min)
-- [ ] ✱ Stretch: Hash the national identifier and decide whether the hash is still personal data
+- [ ] Tag each field by identifiability (6 min)
+- [ ] Find generic identifiers in the case notes (4 min)
+- [ ] Write detection rules for the fund's own formats (7 min)
+- [ ] Measure recall and precision on the labelled sample (5 min)
+- [ ] ✱ Stretch: Send shape-only matches to a person instead of dropping them, and count the notes a person would read
 
-### Session 2: Classification and permitted use
+### Session 2: Release controls: guarantee and cost
 
-#### [day1#s2] Classification and permitted use
+#### [day1#s2] Release controls: guarantee and cost
 
 *Session 2*
 
-- Assign a national classification level to an extract from its impact
-- State when an extract may leave the fund under the secondary use rules
-- Match five release controls to their guarantee and their cost
+- Match a release to the control whose guarantee fits its use
+- Measure what a control costs the analysis before choosing it
+- Name the agreements, settings and output checks a control needs around it, and the risk that remains
 
-#### [day1#four-levels] The level follows the impact of an unauthorised disclosure
+#### [day1#release-recall] Classification and secondary use set the conditions; this session chooses the control
 
-*The national classification*
+*Recap from FN-106 and DS-207*
 
-| Level | Impact | Typical content |
-| --- | --- | --- |
-| **Top Secret** | high | exceptionally serious, irreparable harm to national interests |
-| **Secret** | medium | serious harm to national interests or major losses |
-| **Restricted** | low | limited harm; the policy's examples include personally identifiable information such as names and identification numbers |
-| **Public** | none | none of the impacts above |
+- **Classification (FN-106).** The level follows the impact of disclosure. Removing names does not lower it while people can still be singled out.
+- **Secondary use (DS-207).** A legitimate purpose, the minimum necessary, and a request approved by the researcher's institution.
 
-Restricted splits by scale: **A** a whole sector, **B** several entities or a group of individuals, **C** one entity or one individual.
-
-#### [day1#three-extracts] Three extracts, three levels, three answers to "may it leave?"
-
-*On the fund's analysis server*
-
-- **E1 · Applicant table.** 60,000 rows, 23 fields, names and identifiers. **Restricted B.** Stays inside the fund.
-- **E2 · Research extract.** No names, a study code, birth date and postcode kept. **Restricted B.** Leaves only under conditions.
-- **E3 · Counts.** Approved by district and nationality: 118 cells, the smallest is 2. **Restricted C** until treated.
-
-#### [day1#secondary-use-conditions] A research extract leaves under conditions, not because names are gone
-
-*When E2 may leave*
-
-1. **1 · Request** through the researcher's university, with its written approval
-2. **2 · Purpose** research or public interest, not profit
-3. **3 · Minimum** only the fields the purpose needs
-4. **4 · Measured** disclosure risk reduced, then shared under an agreement
-
-#### [day1#five-controls] Five controls, each with a different guarantee and a different cost
+#### [day1#five-controls] Five controls, each with a different guarantee
 
 *The controls a release can use*
 
-| Control | What it guarantees | What it costs |
+| Control | What it guarantees | What defeats it |
 | --- | --- | --- |
-| **Pseudonymisation** | nothing outside the key holder; still personal data | almost nothing |
-| **De-identification** | each record hides among at least k on the chosen fields | detail, and rows suppressed |
-| **Aggregation** | no row-level data | no row-level analysis; small cells still leak |
-| **Synthetic data** | no real row, if the generator does not copy | weaker relationships; must be tested |
-| **Differential privacy** | a bound on what any one person changes | noise, and a budget that runs out |
+| **Pseudonymisation** | a code in place of direct identifiers; still personal data | the key, or the quasi-identifiers left beside the code |
+| **De-identification** | each record hides among at least k on the chosen fields | uniform classes; fields nobody chose |
+| **Aggregation** | no row-level data; no cell below a threshold | two tables that differ by a few people |
+| **Differential privacy** | a bound on what any one person changes | more releases, each spending more |
+| **Format-preserving masking** | look-alike identifiers that keep format and joins | the key; rare combinations of other fields |
+
+#### [day1#measured-cost] Each control costs the analysis something you can measure
+
+*Price a control on your own data*
+
+| Control | Measured cost on the fund's data | Lab |
+| --- | --- | --- |
+| De-identification to k = 5 | birth date in five-year bands, 293 records suppressed | 2.1 |
+| Aggregation at 10, district by gender by nationality | 43 of 235 cells, 184 approved applicants | 1.2 |
+| Differential privacy at epsilon 0.5 | a mean error of 1.92 applicants per district | 2.2 |
+| Format-preserving masking | none to the test system; a key to guard | 2.4 |
+
+#### [day1#cost-lands-on-small-groups] A threshold's cost lands on the smallest groups
+
+*Who pays the cost*
+
+- **0%** of approved Saudi applicants lost at a threshold of 10
+- **6.7%** of approved non-Saudi women lost
+- **12.5%** of approved non-Saudi men lost
+
+> Overall, under 1% of approved applicants disappear. The groups a fairness audit most needs (Day 3) lose the most.
+
+#### [day1#five-safes] Data is one safe; projects, people, settings and outputs are the others
+
+*The control is one of five safeguards*
+
+| Safe | For the university study (R2) |
+| --- | --- |
+| **Projects** | a stated research purpose, approved by the institution |
+| **People** | named researchers bound by an agreement that forbids linking |
+| **Settings** | where the data is used: the university's server, or the fund's own |
+| **Data** | de-identified to k = 5, measured |
+| **Outputs** | tables checked for small cells before publication |
 
 #### [day1#match-control] The use decides the control, and the control decides the risk left
 
@@ -273,10 +293,10 @@ Restricted splits by scale: **A** a whole sector, **B** several entities or a gr
 - Follow one applicant over years inside the fund: **pseudonymisation**
 - Row-level records for an approved study: **de-identification**
 - Once-a-year regional counts: **aggregation**
-- A realistic file for a hackathon: **synthetic data**
 - Monthly district counts on a public dashboard: **differential privacy**
+- A test copy for the new case system: **format-preserving masking**
 
-- **Residual risk is part of the answer.** The monthly dashboard spends its budget twelve times a year. The hackathon file is only as safe as the generator's leakage test.
+- **Residual risk is part of the answer.** The yearly table can be differenced against last year's. The test copy is only as safe as its key.
 
 #### [day1#check-control] Which control fits the monthly dashboard?
 
@@ -285,22 +305,23 @@ Restricted splits by scale: **A** a whole sector, **B** several entities or a gr
 **Question:** The director wants applicants per district on a public dashboard, refreshed every month. Some districts have fewer than ten applicants a month. Which control fits best?
 
 - A. Pseudonymise the applicant numbers before counting
-- B. Suppress every count below ten each month
-- C. Publish a synthetic extract instead of counts
-- D. Add calibrated noise under a stated yearly privacy budget
+- B. Add calibrated noise to every count, at a stated epsilon
+- C. Suppress every count below ten each month
+- D. Publish masked rows and let readers count them
 
-#### [day1#lab-1-2] Classify three extracts
+#### [day1#lab-1-2] Five releases, five controls
 
 Lab 1.2 · 25 min
 
-Assign classification levels to three extracts and decide which may leave the fund.
+Choose a control for five releases, price aggregation on three candidate tables, and add the settings and residual risk to each choice.
 
-[D1_2_assign_classification_levels.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D1_2_assign_classification_levels.ipynb)
+[D1_2_choose_release_controls.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D1_2_choose_release_controls.ipynb)
 
-- [ ] Read the three extracts (3 min)
-- [ ] Score the impact and the level of each (7 min)
-- [ ] Decide which may leave the fund, and on what conditions (7 min)
-- [ ] Five releases, five controls: the decision table (8 min)
+- [ ] Read the five releases and what each user needs (3 min)
+- [ ] Match each release to a control and its guarantee (7 min)
+- [ ] Price aggregation: the cells a threshold of 10 removes from three tables (6 min)
+- [ ] Add the agreement, setting and output check each release needs (5 min)
+- [ ] State the residual risk of each choice (4 min)
 - [ ] ✱ Stretch: Rewrite the researcher's request so that it asks for the minimum necessary
 
 ### Session 3: Linkage attacks
@@ -407,9 +428,9 @@ Re-identify applicants by linking a release to a synthetic public register.
 
 | age band | gender | region | nationality | class size |
 | --- | --- | --- | --- | --- |
-| 31-40 | F | Riyadh | Saudi | 1,410 |
-| 41-50 | M | Tabuk | Saudi | 409 |
-| 51-60 | F | Al-Jouf | Non-Saudi | 1 |
+| 31-40 | F | Region R12 | Saudi | 1,410 |
+| 41-50 | M | Region R13 | Saudi | 409 |
+| 51-60 | F | Region R02 | Non-Saudi | 1 |
 
 - The **class size** is how many people a record hides among
 - A class of 1 is a **unique** record
@@ -491,7 +512,7 @@ Compute unique quasi-identifier combinations and k for three candidate releases.
 
 *Day 1 · Three things to keep*
 
-- **Fields are not equal.** Direct identifiers, quasi-identifiers, sensitive attributes and free text each need a different decision.
+- **Detect, then measure the detector.** The fund's own formats need their own rules, with recall and precision on a labelled sample.
 - **No names is not anonymous.** Three ordinary fields linked 99% of the register's applicants to their income and decision.
 - **Report risk with numbers.** Unique records, k, the share below five and the average risk, together.
 
@@ -501,18 +522,19 @@ Compute unique quasi-identifier combinations and k for three candidate releases.
 
 - Treat release A to k of at least five and measure what the analysis loses
 - Publish district counts with differential privacy, at three budgets
-- Split one budget over four queries, then test a synthetic extract for leakage
+- Beat a minimum-group rule by differencing, then defend it
+- Mask a test copy that keeps formats and joins, and measure an output filter
 - Before tomorrow: rerun Lab 1.4 if it did not finish; Lab 2.1 starts from the supplied release
 
 ## Day 2: Release with less risk
 
-Generalisation, differential privacy, budgets and synthetic data
+Generalisation, differential privacy, differencing attacks, masked test data and output filters
 
 #### [day2#title] Release with less risk
 
 *SDAIA Academy · Responsible Data Science: Privacy, Fairness and Documentation*
 
-Day 2: Generalisation, differential privacy, budgets and synthetic data
+Day 2: Generalisation, differential privacy, differencing attacks, masked test data and output filters
 
 Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · DS-309
 
@@ -522,8 +544,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 - **Session 1 · Generalisation and suppression**: Generalise and suppress until every record hides among five, and measure what the analysis loses
 - **Session 2 · Differential privacy for counts**: The promise of differential privacy, calibrated noise on counts, and the error a budget costs
-- **Session 3 · Budgets and composition**: Sequential and parallel composition, bounded means, and one budget spread over several queries
-- **Session 4 · Synthetic data and leakage**: A synthetic extract generated column by column, its utility, and the tests that show it copies people
+- **Session 3 · Differencing attacks on minimum-group rules**: Two allowed answers that differ by one person beat a minimum-group rule; an overlap audit and noise each stop part of it
+- **Session 4 · Format-preserving masking and output filters**: A test copy that keeps formats, check digits and joins, and a filter that checks outputs before they leave
 
 #### [day2#review-day1] What did the linkage attack actually need?
 
@@ -553,8 +575,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 | Level | birth | place |
 | --- | --- | --- |
 | 0 | birth date 1989-10-20 | postcode 10900 |
-| 1 | birth year 1989 | district RYD-07 |
-| 2 | five-year band 1985-1989 | region Riyadh |
+| 1 | birth year 1989 | district DL-07 |
+| 2 | five-year band 1985-1989 | region R12 |
 | 3 | ten-year band 1980-1989 |  |
 
 Every level up merges classes. The anonymisation guideline names this technique: specific values replaced by more general ones, such as ages in bands.
@@ -592,8 +614,8 @@ Every level up merges classes. The anonymisation guideline names this technique:
 | --- | --- | --- | --- |
 | Approval rate, women | 0.5056 | 0.5054 | -0.04% |
 | Approval rate, men | 0.4266 | 0.4265 | -0.02% |
-| Mean income, Northern Borders | 8,211 | 8,128 | -1.01% |
-| Mean income, Riyadh | 8,313 | 8,313 | 0.00% |
+| Mean income, Region R10 | 8,211 | 8,128 | -1.01% |
+| Mean income, Region R12 | 8,313 | 8,313 | 0.00% |
 | Mean household size, non-Saudi | 4.526 | 4.517 | -0.20% |
 
 #### [day2#linkage-after] The same register now links nobody to a single record
@@ -711,7 +733,7 @@ meas.map(d_in=1)                 # the epsilon spent when one person changes
 - 0.1 fails (16%), **0.5 meets it (3.1%)**, 1.0 meets it with margin
 - Recommendation: **epsilon 0.5 per release**
 
-- **The budget is per release.** A monthly refresh at 0.5 spends 6 a year. Session 3 is about that.
+- **The budget is per release.** Each refresh spends it again: accounting for many releases is DS-405. Session 3 shows what exact releases leak.
 
 #### [day2#post-processing] Anything computed from a released value spends no more budget
 
@@ -749,253 +771,267 @@ Release district counts at three budgets and plot the error.
 - [ ] Recommend a budget (3 min)
 - [ ] ✱ Stretch: Post-process the counts (no negatives, whole numbers) and check that the error does not grow
 
-### Session 3: Budgets and composition
+### Session 3: Differencing attacks on minimum-group rules
 
-#### [day2#s3] Budgets and composition
+#### [day2#s3] Differencing attacks on minimum-group rules
 
 *Session 3*
 
-- Add up privacy loss under sequential and parallel composition
-- Release a bounded mean with a library
-- Allocate one budget across queries by need
+- Recover one person's value from two answers that each pass a minimum-group rule
+- Audit a new query or release against every earlier one for differences below the threshold
+- Compare fixed tables, rounding and noise as defences by what each stops and what it costs
 
-#### [day2#composition] Epsilons add up over the same people, not over different people
+#### [day2#query-service] Ask about any group of ten or more, and the service answers
 
-*Spending a budget*
+*A statistics service with a minimum-group rule*
 
-- **Sequential composition.** Two releases about the same applicants: the epsilons add. Mean income at 0.3 and household size at 0.2 spend 0.5.
-- **Parallel composition.** Releases about disjoint people: the largest epsilon counts once. 13 region counts at 0.1 spend 0.1, not 1.3.
+```python
+# file: the fund's statistics service
+ask(district == "DG-05")
+# 247 applicants, 109 approved
+ask(district == "DG-05", women, non-Saudi, born before 1966)
+# refused: fewer than 10 applicants
+```
+
+> **The rule checks each answer alone.** No answer is about fewer than ten people. That is all it guarantees.
+
+#### [day2#small-cell-recall] Small-cell rules protect one table; an attacker combines several answers
+
+*Recap from DS-207*
+
+- **What DS-207 set up.** Suppress cells below a threshold, then suppress complementary cells so totals cannot give them back.
+- **What this session adds.** Answers that each pass the rule, and differ from each other by one person.
+
+#### [day2#pair-differs-by-one] Two allowed answers that differ by one person reveal that person
+
+*The attack*
+
+| Query | Applicants | Approved |
+| --- | --- | --- |
+| District DH-06 | 1,344 | 612 |
+| District DH-06, without men born on 10 July 1966 | 1,343 | 612 |
+| Difference: the neighbour | 1 | 0: declined |
+
+- The attacker knows the neighbour's district, gender and birth date, and that he applied
+- Lab 2.3 recovers the decision of **20 of 20** targets; no query is refused
 
 #### [day2#differencing] Two exact counts can each pass the small-cell rule and still differ by one family
 
 *Two dashboard refreshes, one week apart*
 
-| District MDN-05 | Refresh of 21 June | Refresh of 29 June | Difference |
+| District DG-05 | Refresh of 21 June | Refresh of 29 June | Difference |
 | --- | --- | --- | --- |
 | Applications | 246 | 247 | 1 |
 | Approved | 108 | 109 | 1 |
 
 - The smallest approved cell in either refresh is 36: "suppress below 5" removes nothing
-- A neighbour knows one family in MDN-05 applied that week. The pair tells her it was **approved**
+- A neighbour knows one family in DG-05 applied that week. The pair tells her it was **approved**
 - The risk is in the difference, which nobody published and nobody checked
 
-#### [day2#differencing-defence] Audit the pair before an exact release, or charge every release to one ledger
+#### [day2#tracker] A tracker isolates anyone using answers about thousands
+
+*Padding the query*
+
+- approved(target **or** all men) + approved(target **or** no men) − approved(everyone) = approved(target)
+
+- Each of the three queries covers more than 20,000 applicants
+- No two of them differ by fewer than 20,000 people
+- Denning, Denning and Schwartz showed in 1979 that almost any database with a minimum-group rule has such a tracker
+
+#### [day2#overlap-audit] Audit each new query against every answer already given
+
+*Defence 1*
+
+- Refuse a query whose difference from any earlier answer is 1 to 9 people
+- Stops all 20 pair attacks: the second query is refused
+- Refuses **12 of 177** honest queries: a district's total after its Saudi count, where its non-Saudi group is small
+
+- **What it cannot see.** The tracker: no pair is close. Answers given to other users, or released elsewhere, unless the audit holds them all.
+
+#### [day2#noise-against-differencing] Noise turns the difference into close to a coin toss
+
+*Defence 2*
+
+- **100%** attacker right on exact answers (20 of 20)
+- **56.4%** right when each answer carries noise at epsilon 0.5 (4,000 guesses)
+
+> **Same question, same answer.** Otherwise the attacker asks a hundred times and averages the noise away. Accounting for many noisy releases under one budget is DS-405.
+
+#### [day2#differencing-defence] Each defence stops part of the attack and costs something
 
 *Choosing a defence*
 
-- **Suppress below 5.** Both refreshes pass. The family's decision is still disclosed.
-- **Differencing audit.** Subtract the new refresh from the last: 38 of 59 districts gain 1 to 4 approvals. Hold or coarsen them. It sees only the tables you know of.
-- **Noise and one ledger.** Each refresh at epsilon 0.5: the neighbour's best guess is right 56.5% of the time, not 100%. The pair spends 1.0.
-
-> **The choice.** A fixed, one-off set of tables: exact counts with a differencing audit against everything already published. Refreshes or new cuts on request: noise, with every release on the ledger.
-
-#### [day2#four-queries] Four queries share it, and each has its own sensitivity
-
-*The data protection officer's approved budget: epsilon 1 for the year*
-
-| Query | Released | One applicant changes it by |
+| Defence | Stops | Costs |
 | --- | --- | --- |
-| Q1 | applicants per region, 13 counts | 1 in one count |
-| Q2 | mean income, clamped to 0 to 30,000 riyals | sum by 30,000; count by 1 |
-| Q3 | approved per district, 59 counts | 1 in one count |
-| Q4 | mean household size, clamped to 1 to 12 | sum by 12; count by 1 |
+| **Fixed tables** | new cuts on request | an audit of each new table against everything published |
+| **Rounding to 5** | most differences of one | some differences still cross a boundary and show exactly |
+| **Overlap audit** | pairs of close queries | refused honest queries; trackers pass; every answer kept |
+| **Noise** | pairs and trackers alike | a few applicants of error in every answer |
 
-A mean is a noisy sum over a noisy count, each with half the query's epsilon.
+> **The choice.** A fixed set of tables: exact counts, audited against everything already out. Free queries or frequent refreshes: noise.
 
-#### [day2#equal-split] An equal split wastes budget on the queries that do not need it
-
-*Lab 2.3, the reference run*
-
-| Item | Value |
-| --- | --- |
-| Q3 district counts | 2.05% |
-| Q1 region counts | 0.24% |
-| Q2 mean income | 0.05% |
-| Q4 mean household | 0.04% |
-
-Mean relative error with epsilon 0.25 each.
-
-#### [day2#split-by-need] Give each query budget in proportion to its error at epsilon 1
-
-*Allocate by need*
-
-| Query | Equal: epsilon | Equal: error | By need: epsilon | By need: error |
-| --- | --- | --- | --- | --- |
-| Q1 | 0.25 | 0.24% | 0.099 | 0.61% |
-| Q2 | 0.25 | 0.05% | 0.025 | 0.57% |
-| Q3 | 0.25 | 2.05% | 0.857 | 0.54% |
-| Q4 | 0.25 | 0.04% | 0.019 | 0.53% |
-
-> **Takeaway.** The worst error falls from 2.05% to 0.61% for the same total budget.
-
-#### [day2#ledger] Let the library keep the ledger, and check it adds up to the budget
-
-*Accounting*
-
-```python
-# file: Lab 2.3 output
-{'Q1': 0.099426, 'Q2': 0.024857,
- 'Q3': 0.856597, 'Q4': 0.01912}  total 1.0
-```
-
-- Each value is `map` of the measurement, not a typed number
-- Q2 and Q4 each sum two measurements: the sum and the count
-
-#### [day2#monthly-cost] Monthly releases from one yearly budget make every release noisier
-
-*The cost of repetition*
-
-**0.61% → 7.2%** worst mean relative error, one yearly release against twelve monthly releases from the same budget
-
-- **The decision is the director's.** Fresher numbers or more accurate numbers. The budget makes the trade visible instead of hiding it in suppression rules.
-
-#### [day2#check-parallel] How much did the region counts spend?
+#### [day2#check-differencing] What stops the pair attack?
 
 *Checkpoint*
 
-**Question:** The data scientist releases applicants per region, 13 counts, each with noise of scale 10 (epsilon 0.1 for a count). Every applicant is in exactly one region. What has the release spent?
+**Question:** The service answers any group of 10 or more. Two allowed queries, 1,344 and 1,343 applicants, reveal one applicant's decision. Planners ask free queries every day. What protects applicants without refusing honest queries?
 
-- A. 1.3, the sum over the 13 regions
-- B. 0.1, because the regions hold disjoint applicants
-- C. About 0.008, a thirteenth of 0.1
-- D. Nothing, since counts are aggregates
+- A. Raise the minimum group from 10 to 50
+- B. Add noise to every answer and repeat it for repeated queries
+- C. Suppress complementary cells in every answer
+- D. Audit each query against every earlier answer
 
-#### [day2#lab-2-3] Split one budget over four queries
+#### [day2#lab-2-3] Attack the minimum-group rule
 
 Lab 2.3 · 25 min
 
-Split one budget across four queries and justify the allocation.
+Recover applicants' decisions from the fund's statistics service through pairs of allowed queries, then add an overlap audit and noise and attack again.
 
-[D2_3_split_one_budget.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D2_3_split_one_budget.ipynb)
+[D2_3_differencing_attack.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D2_3_differencing_attack.ipynb)
 
-- [ ] The four queries and their sensitivities (5 min)
-- [ ] An equal split and its errors (6 min)
-- [ ] A split by need (7 min)
-- [ ] Check that the ledger adds up to the budget (4 min)
-- [ ] Justify the allocation (3 min)
-- [ ] ✱ Stretch: Work out what the same budget buys when the four queries are asked every month
+- [ ] Query the service and read its minimum-group rule (3 min)
+- [ ] Recover one applicant's decision with a pair of queries (6 min)
+- [ ] Run the attack on twenty targets and count the successes (5 min)
+- [ ] Add an audit that refuses overlapping queries, and attack again (6 min)
+- [ ] Answer with noise and measure the attacker's accuracy (5 min)
+- [ ] ✱ Stretch: Pad the target with a large group (a tracker) and see whether the overlap audit still catches it
 
-### Session 4: Synthetic data and leakage
+### Session 4: Format-preserving masking and output filters
 
-#### [day2#s4] Synthetic data and leakage
+#### [day2#s4] Format-preserving masking and output filters
 
 *Session 4*
 
-- Generate a synthetic extract by sequential modelling
-- Measure its utility against the real table
-- Test it for record copying and membership inference
+- Mask identifiers with a keyed, deterministic replacement that keeps format, check digit and joins
+- Verify a masked copy: validators pass, joins hold, no original value remains
+- Measure an output filter's recall and precision on seeded outputs, and choose to block or redact
 
-#### [day2#synthetic-idea] A synthetic extract keeps the patterns and replaces the people
+#### [day2#test-copy-request] A test copy must pass the validators and keep the joins, with no real identifier
 
-*A different kind of release*
+*The developers' request*
 
-- Fit a model of the table, then **sample new rows** from it
-- Useful where the analyst needs rows: a hackathon, teaching, testing a pipeline
-- No row is a real person, **if** the model did not memorise them
-- That "if" is tested, every time, before release
+- **Random strings.** Fail the validators and break every join to payments.
+- **A keyed hash.** Keeps joins, loses the format, and two values can collide.
+- **Format-preserving masking.** Keeps format, check digit and joins; reversible only with the key.
 
-- **No guarantee by default.** An ordinary generator gives no formal privacy guarantee. A generator trained with differential privacy does, at a cost in utility.
+#### [day2#fpe-how] A keyed permutation of the digits: same input, same output, never two alike
 
-#### [day2#sequential-cart] Each column is drawn from a tree fitted on the columns before it
+*Format-preserving masking*
 
-*How the lab's generator works*
+| Identifier | Real | Masked |
+| --- | --- | --- |
+| Applicant number | `YH-016392` | `YH-910767` |
+| Case reference | `YC-2024-016392-1` | `YC-2024-910767-1`, check digit recomputed |
+| National identifier | `SYN2362178` | `SYN2060389` |
 
-1. **1 · age** drawn from observed ages
-2. **2 · gender** tree on age
-3. **3 · ...** tree on all earlier columns
-4. **4 · decision** value taken from a training row in the same leaf
+- The case serial is the applicant's, so it is masked the same way: the relation survives
+- The key stays with the data protection officer, never in the test system
 
-> **What goes wrong.** If a leaf may hold a single training row, the "donor" is always that row: the synthetic row becomes a copy of a real person.
+#### [day2#reserved-range] Move masked values into a range no real record uses
 
-#### [day2#utility-measures] Measure utility on the shares and on a model trained on synthetic rows
+*Avoid look-alikes of real records*
 
-*Is the file useful?*
+- **0** masked applicant numbers equal a real one: real numbers start with 0, masked ones with 9
+- **324** masked national identifiers equal another applicant's real one: the range is shared
 
-- **Marginal distance.** Total variation distance between real and synthetic shares of each categorical column, averaged. 0 is identical.
-- **Train synthetic, test real.** A model predicting the officer's decision, trained on synthetic rows and scored on real rows it never saw. Compare with the same model trained on real rows: AUC 0.936.
+> Reserve a test range wherever the format allows, and check for look-alikes where it does not.
 
-#### [day2#leakage-measures] Compare distances to the training rows with distances to unseen rows
+#### [day2#verify-masked-copy] Three tests a masked copy must pass, and one fact it cannot change
 
-*Does the file leak?*
+*Verify before handing over*
 
-- **Exact copies.** Synthetic rows identical to a training row, against the same share for holdout rows.
-- **Distance to closest record.** Share of synthetic rows closer to the training set than to the holdout. 50% means no preference.
-- **Membership inference.** Score each real record by its nearest synthetic row. AUC 0.5 means the attacker cannot tell members.
+| Test | Result in Lab 2.4 |
+| --- | --- |
+| The case system's validators pass | 100% of three identifiers |
+| Joins hold | 8,000 of 8,000 payments join their applicant |
+| No original value remains | 0 real applicant numbers; notes dropped |
 
-#### [day2#synthetic-results] The most useful file is the one that copies people
+> **Still personal data.** The key reverses it, and 59,458 of 60,000 records stay unique on birth date, gender and postcode.
 
-*Lab 2.4, the reference run*
+#### [day2#output-filter] An output filter scans every report, export, label and drafted reply
 
-| Setting | Marginal distance | AUC, synthetic-trained | Copies of training rows | Copies of holdout rows | Membership AUC |
-| --- | --- | --- | --- | --- | --- |
-| leaf = 1 | 0.006 | 0.935 | 92.8% | 0.08% | 0.819 |
-| leaf = 200 | 0.006 | 0.933 | 0.10% | 0.05% | 0.511 |
+*The last check before anything leaves*
 
-> **Utility alone would pick the wrong file.** Both look equally useful; one of them is 93% real people.
+1. **Draft** a report, an export, a label, a reply
+2. **Filter** Lab 1.1's rules, a name list, small cells
+3. **Decide** pass, redact or block
 
-#### [day2#release-recommendation] Release the leaf = 200 file for the hackathon, under stated limits
+> The filter catches what the release controls did not: an analyst's slip, a free-text field, a draft written with an assistant.
 
-*The recommendation*
+#### [day2#filter-measured] Seeded outputs show what the filter misses before real ones do
 
-- **Passes**: copies near baseline, membership AUC 0.511, utility within 0.003 AUC
-- **Limits**: for prototypes, not for statistics about small groups
-- **Not a guarantee**: one attack was tested; the report says so
-- **Rejected**: leaf = 1, which copies 92.8% of rows
+*Measure the filter like a detector*
 
-- **LO4 evidence.** The utility and leakage report that Lab 2.4 saves, with this recommendation and its limits.
+| Filter | Recall | Precision | Missed |
+| --- | --- | --- | --- |
+| Official formats only | 92% | 100% | 8 mobiles with spaces, 3 numbers without a hyphen |
+| Tolerant of typed variants | 100% | 100% | none |
 
-#### [day2#check-synthetic] Which result should block the release?
+300 drafts: 138 seeded with personal data, 49 with look-alikes such as payment batches and office codes.
+
+#### [day2#block-or-redact] Redact only when the identifier is the only personal part
+
+*Block or redact*
+
+| Output | Action | Because |
+| --- | --- | --- |
+| Export row | **block** | the rest of the row still describes the person |
+| Report | **block** | a person in a report means the analysis went wrong |
+| Label | redact | the count stays useful without the identifier |
+| Reply | redact | the reference is the only personal part |
+
+#### [day2#check-masking] Is the masked test copy anonymised?
 
 *Checkpoint*
 
-**Question:** A vendor's synthetic file matches the real one on utility. No row is an exact copy, and 31% of its rows are closer to the training data than to a holdout. What do you conclude?
+**Question:** The masked copy passes every validator, keeps all 8,000 payment joins and holds no real applicant number. The project manager wants to call it anonymised and give a contractor access. What do you answer?
 
-- A. Nothing blocks it on these tests: no copies, and no preference for training rows
-- B. It leaks: 31% of rows sit next to training records
-- C. It is too accurate to be private, so it must be copying
-- D. It is differentially private, since no row is copied
+- A. Yes: no real identifier remains in it
+- B. Yes, once the masking key is deleted
+- C. No: the check digits must fail validation first
+- D. No: the key reverses it, and other fields still single people out
 
-#### [day2#lab-2-4] Test a synthetic extract
+#### [day2#lab-2-4] A masked test copy and an output filter
 
 Lab 2.4 · 25 min
 
-Generate a synthetic extract and test it with distance-to-closest-record and membership-inference checks.
+Mask the applicant table for the developers' test system, verify it, then measure an output filter on 300 seeded draft outputs.
 
-[D2_4_generate_synthetic_extract.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D2_4_generate_synthetic_extract.ipynb)
+[D2_4_masking_and_filters.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D2_4_masking_and_filters.ipynb)
 
-- [ ] Fit the generator at two settings (6 min)
-- [ ] Utility: marginals and a model trained on synthetic rows (6 min)
-- [ ] Distance to the closest record (6 min)
-- [ ] Membership inference (4 min)
-- [ ] Release recommendation (3 min)
-- [ ] ✱ Stretch: Plant one rare combination and see whether the generator reproduces it
+- [ ] Read the developers' request and the validators (3 min)
+- [ ] Write keyed, format-preserving replacements for three identifiers (7 min)
+- [ ] Mask the table and run the validators and the join test (5 min)
+- [ ] Run the output filter on the seeded outputs and measure it (6 min)
+- [ ] Choose block or redact for each kind of output (4 min)
+- [ ] ✱ Stretch: Find the rare records that stay recognisable after masking and decide what else the test copy needs
 
 #### [day2#wrap-up] Every control has a guarantee, a cost and a test
 
 *Day 2 · Three things to keep*
 
 - **k-anonymity.** k of five on the chosen fields; 293 records suppressed, mostly from small groups; no guarantee beyond those fields.
-- **Differential privacy.** A guarantee whatever the attacker knows; error near one over epsilon; a budget that adds up.
-- **Synthetic data.** Rows without people only if tested: copies, distance and membership against a holdout.
+- **Differential privacy.** A guarantee whatever the attacker knows; error near one over epsilon; the defence that stops differencing.
+- **Masking and filters.** A masked copy keeps formats and joins and stays personal data; a filter is trusted once its recall is measured.
 
 #### [day2#next] Audit for fairness
 
 *Tomorrow · Day 3*
 
-- Ahliya's errors by gender, region and nationality, with intervals, and one intersection
+- Fairness metrics for the screening model by gender, region and nationality, with intervals, and one intersection
 - Two fairness criteria that cannot both hold, and how to choose
-- Five findings mapped to the national bias guide, then two mitigations and their cost
-- Before tomorrow: recall how a Wilson interval for a proportion is computed (DS-204)
+- Two mitigations and their cost, then a year of output reviews after release
+- Before tomorrow: recall how AE-201 read a model's errors by slice, with counts and intervals
 
 ## Day 3: Audit for fairness
 
-Disaggregated errors, conflicting criteria, bias types and mitigation
+Fairness metrics, conflicting criteria, mitigation and oversight after release
 
 #### [day3#title] Audit for fairness
 
 *SDAIA Academy · Responsible Data Science: Privacy, Fairness and Documentation*
 
-Day 3: Disaggregated errors, conflicting criteria, bias types and mitigation
+Day 3: Fairness metrics, conflicting criteria, mitigation and oversight after release
 
 Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · DS-309
 
@@ -1003,62 +1039,94 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 *Today*
 
-- **Session 1 · Disaggregating errors**: Error rates by group and by intersection, with intervals that say how much a small group can tell
-- **Session 2 · Criteria that conflict**: Demographic parity, equal opportunity and predictive parity, why they conflict, and how to choose
-- **Session 3 · Bias across the lifecycle**: Where in the lifecycle a bias enters, its name in the national guide, and the check that tells two apart
+- **Session 1 · Fairness metrics by group and intersection**: From AE-201's errors by slice to selection rate, false negative rate and precision by group and intersection, with intervals and counts
+- **Session 2 · Criteria that conflict**: Why demographic parity, equal opportunity and predictive parity conflict when base rates differ, and choosing by harm
+- **Session 3 · Oversight after release: scheduled output reviews and user training**: A schedule of output reviews by group, an audit sample drawn by lot, trigger rules with owners, and training for the score's users
 - **Session 4 · Mitigation and its cost**: Reweighting before training, group thresholds after it, and what each costs in accuracy and disparity
 
-#### [day3#review-day2] A monthly dashboard at epsilon 0.5: what is spent in a year?
+#### [day3#review-day2] Why did the minimum-group rule fail?
 
 *Review of Day 2*
 
-**Question:** The director approves the district counts at epsilon 0.5 and asks for them every month. The data protection officer asks what the fund will have spent after a year.
+**Question:** The fund's service answered two queries about 1,344 and 1,343 applicants, and the difference revealed one neighbour's decision. The data protection officer asks what went wrong.
 
-- A. 0.5, because each month is a separate table
-- B. 6, because the same applicants are counted twelve times
-- C. 0.5, because later months are post-processing
-- D. About 0.04, a twelfth of 0.5
+- A. The minimum group of 10 was too small
+- B. Each answer was checked alone; the difference between two was never checked
+- C. The attacker should not have known the birth date
+- D. The counts were rounded the wrong way
 
-### Session 1: Disaggregating errors
+### Session 1: Fairness metrics by group and intersection
 
-#### [day3#s1] Disaggregating errors
+#### [day3#s1] Fairness metrics by group and intersection
 
 *Session 1*
 
-- Compute false negative and false positive rates by group with intervals
-- Slice by an intersection of two attributes
-- Report a small group without overclaiming
+- Compute selection rate, false negative rate, false positive rate and precision by group with intervals
+- Slice by an intersection of two attributes and mark the cells too small to read
+- Report each criterion's gap with its interval, without overclaiming
 
 #### [day3#two-errors] For a support decision, the two errors do different harm
 
 *What an audit counts*
 
-- **False negative.** An eligible applicant declined by Ahliya. The harm the fund exists to prevent. **FNR** = missed eligible / all eligible.
+- **False negative.** An eligible applicant declined by the model. The harm the fund exists to prevent. **FNR** = missed eligible / all eligible.
 - **False positive.** Support passed to someone not eligible. A cost to the fund, caught later by an officer. **FPR** = wrongly passed / all not eligible.
 
-In the reference data: 12,000 reviewed applications, 6,341 eligible, 5,280 passed by Ahliya at a threshold of 0.5.
+In the reference data: 12,000 reviewed applications, 6,341 eligible, 5,280 passed by the model at a threshold of 0.5.
 
-#### [day3#recap-intervals] Every rate gets an interval, and small groups get wide ones
+#### [day3#recap-intervals] AE-201 read a model's errors by slice; here every slice gets the fairness metrics
 
-*Recap from DS-204 and DS-207*
+*Recap from AE-201*
 
-- A rate from 2,413 eligible women is precise
-- A rate from 4 eligible applicants is a guess
-- The **Wilson interval** stays inside 0 to 1 and behaves for small counts
-- Report the count beside every rate
+- Every rate gets an **interval** and its count
+- A rate from 2,413 eligible women is precise; from 4, a guess
+- New today: four metrics per slice, one per fairness criterion, and a gap with its own interval
 
 - **Same 50% rate.** From 200 eligible: 43% to 57%. From 4 eligible: 15% to 85%.
 
-#### [day3#by-gender] By gender alone, Ahliya misses eligible women and men at the same rate
+#### [day3#wilson] For a small group, use the Wilson interval, not the rate ± 2 standard errors
+
+*The interval for a rate*
+
+```python
+# file: python
+def wilson(k, n, z=1.96):
+    p = k / n
+    centre = (p + z*z / (2*n)) / (1 + z*z / n)
+    half = (z / (1 + z*z / n)) * math.sqrt(
+        p * (1 - p) / n + z*z / (4*n*n))
+    return centre - half, centre + half
+```
+
+| Missed of eligible | p ± 1.96 SE | Wilson |
+| --- | --- | --- |
+| 100 of 200 | 43 to 57% | 43 to 57% |
+| 3 of 4 | 33 to 117% | 30 to 95% |
+| 0 of 8 | 0 to 0% | 0 to 32% |
+
+> **Why.** Wilson stays inside 0 to 100%, even for small counts.
+
+#### [day3#three-criteria] Four criteria, each reasonable, each equalising something different
+
+*Four metrics, four criteria*
+
+| Criterion | Metric equal across groups | Plain words |
+| --- | --- | --- |
+| **Demographic parity** | selection rate | pass the same share of each group |
+| **Equal opportunity** | false negative rate | miss eligible people equally often |
+| **Equalised odds** | false negative and false positive rates | both errors equal |
+| **Predictive parity** | precision | a pass is equally reliable for each group |
+
+#### [day3#by-gender] By gender, misses are equal; selection and false positives are not
 
 *Lab 3.1, the reference run*
 
-| Group | Eligible | FNR | 95% interval | FPR |
-| --- | --- | --- | --- | --- |
-| Women | 2,413 | 22.7% | 21.0 to 24.4 | 9.6% |
-| Men | 3,928 | 22.8% | 21.6 to 24.2 | 5.6% |
-| Non-Saudi | 511 | 28.6% | 24.8 to 32.6 | 6.5% |
-| Saudi | 5,830 | 22.3% | 21.2 to 23.4 | 6.8% |
+| Group | n | Selection | FNR (95% interval) | FPR | Precision |
+| --- | --- | --- | --- | --- | --- |
+| Women | 4,040 | 50.0% | 22.7% (21.0 to 24.4) | 9.6% | 92.3% |
+| Men | 7,960 | 40.9% | 22.8% (21.6 to 24.2) | 5.6% | 93.0% |
+| Non-Saudi | 896 | 43.5% | 28.6% (24.8 to 32.6) | 6.5% | 93.6% |
+| Saudi | 11,104 | 44.0% | 22.3% (21.2 to 23.4) | 6.8% | 92.7% |
 
 #### [day3#intersection] Non-Saudi women are missed most, and gender alone hides it
 
@@ -1079,23 +1147,21 @@ False negative rate. Non-Saudi women: 295 eligible, interval 24.9% to 35.3%.
 
 **23 of 52** region by gender by nationality cells with fewer than 30 eligible applicants
 
-- **Al-Jouf, non-Saudi women.** 4 eligible, 3 missed: FNR 75%, interval 30% to 95%. Report "too few to estimate (4)", not 75%.
+- **Region R02, non-Saudi women.** 4 eligible, 3 missed: FNR 75%, interval 30% to 95%. Report "too few to estimate (4)", not 75%.
 
-> **What goes wrong.** Fifty-two cells, one of them extreme by chance, and a headline about Al-Jouf. Many comparisons produce false alarms; small cells produce loud ones.
+> **What goes wrong.** Fifty-two cells, one of them extreme by chance, and a headline about Region R02. Many comparisons produce false alarms; small cells produce loud ones.
 
-#### [day3#finding-sentence] One sentence: the group, the rate, the interval, the comparison, the limit
+#### [day3#finding-sentence] A gap between two groups gets its own interval, with both counts
 
-*Reporting a finding*
+*Reporting a criterion's gap*
 
-Prompt for Audit report, finding 1:
+| Criterion | Gap | Points | 95% interval |
+| --- | --- | --- | --- |
+| Demographic parity | selection, women minus men (4,040 and 7,960) | +9.1 | +7.2 to +11.0 |
+| Equal opportunity | FNR, non-Saudi women minus everyone else (295 and 6,046 eligible) | +7.4 | +2.4 to +13.0 |
+| Predictive parity | precision, women minus men (2,022 and 3,258 passed) | -0.7 | -2.2 to +0.7 |
 
-```text
-Ahliya declines 30% of eligible non-Saudi women (95% interval 25% to 35%) against 22% of all other eligible applicants; gender alone shows no gap, so the margins understate it.
-```
-
-- **Rate and interval.** Never a bare percentage.
-- **Against whom.** The comparison group is named.
-- **What is not claimed.** No cause yet: that is Session 3.
+> **What is not claimed:** a cause. A metric shows that a gap exists, not why.
 
 #### [day3#calibration-pointer] Calibration by group and explanations are DS-305
 
@@ -1107,30 +1173,30 @@ Ahliya declines 30% of eligible non-Saudi women (95% interval 25% to 35%) agains
 
 - **Next course.** DS-305 Uncertainty, Interpretability and Model Validation takes both further.
 
-#### [day3#check-interval] What can the audit say about Hail?
+#### [day3#check-interval] What can the audit say about Region R05?
 
 *Checkpoint*
 
-**Question:** Hail has an FNR of 18.2% from 110 eligible applicants, interval 12.1% to 26.4%. The FNR over all 6,341 eligible applicants is 22.8%. The internal auditor asks whether Ahliya treats Hail's applicants better.
+**Question:** Region R05 has an FNR of 18.2% from 110 eligible applicants, interval 12.1% to 26.4%. The FNR over all 6,341 eligible applicants is 22.8%. The internal auditor asks whether the model treats Region R05's applicants better.
 
-- A. Yes: 18.2% is lower than 22.8%, so Hail is treated better
+- A. Yes: 18.2% is lower than 22.8%, so Region R05 is treated better
 - B. Nothing at all, since 110 applicants is too few to compute a rate
 - C. No difference is shown: the interval includes the overall rate
 - D. No: small regions are always disadvantaged by the model
 
-#### [day3#lab-3-1] Error rates with intervals
+#### [day3#lab-3-1] Fairness metrics with intervals
 
 Lab 3.1 · 25 min
 
-Compute error rates by gender, region and nationality with intervals.
+Compute four fairness metrics by gender, region and nationality with intervals, then one intersection and the cells too small to read.
 
 [D3_1_compute_error_rates.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D3_1_compute_error_rates.ipynb)
 
-- [ ] Confusion counts by group (6 min)
-- [ ] Rates with Wilson intervals (7 min)
-- [ ] One intersection (6 min)
+- [ ] Confusion counts by group (5 min)
+- [ ] Four metrics with Wilson intervals (8 min)
+- [ ] One intersection (5 min)
 - [ ] Mark the cells too small to read (3 min)
-- [ ] One sentence per finding (3 min)
+- [ ] One sentence per criterion's gap (4 min)
 - [ ] ✱ Stretch: Rebuild the table with Fairlearn's MetricFrame and compare
 
 ### Session 2: Criteria that conflict
@@ -1139,20 +1205,9 @@ Compute error rates by gender, region and nationality with intervals.
 
 *Session 2*
 
-- Compute demographic parity, equal opportunity and predictive parity gaps
-- Show why they cannot all hold when base rates differ
+- Show why the criteria cannot all hold when base rates differ
+- Force one criterion with group thresholds and measure what the others do
 - Choose a criterion from the harm of each kind of error
-
-#### [day3#three-criteria] Four criteria, each reasonable, each equalising something different
-
-*What "fair" can mean*
-
-| Criterion | Equal across groups | Plain words |
-| --- | --- | --- |
-| **Demographic parity** | selection rate | pass the same share of each group |
-| **Equal opportunity** | false negative rate | miss eligible people equally often |
-| **Equalised odds** | false negative and false positive rates | both errors equal |
-| **Predictive parity** | precision | a pass is equally reliable for each group |
 
 #### [day3#base-rates-differ] Eligibility is more common among women applicants than among men
 
@@ -1173,13 +1228,13 @@ Compute error rates by gender, region and nationality with intervals.
 
 | Threshold 0.5 for all | Selection | FNR | Precision |
 | --- | --- | --- | --- |
-| Women | 50.1% | 22.7% | 92.3% |
+| Women | 50.0% | 22.7% | 92.3% |
 | Men | 40.9% | 22.8% | 93.0% |
-| Gap | +9.1 pts | -0.2 pts | -0.8 pts |
+| Gap | +9.1 pts | -0.2 pts | -0.7 pts |
 
 Equal opportunity holds almost exactly; demographic parity does not.
 
-#### [day3#force-parity] Equal selection makes Ahliya miss eligible women far more often
+#### [day3#force-parity] Equal selection makes the model miss eligible women far more often
 
 *Force demographic parity*
 
@@ -1196,7 +1251,7 @@ Equal opportunity holds almost exactly; demographic parity does not.
 *How to choose*
 
 - SDAIA's AI Ethics Principles ask that fairness metrics be chosen at design time from the kind of decision and the harm and benefit of correct and incorrect predictions
-- Ahliya allocates **support by need**; the harmful error is the **missed eligible applicant**
+- The model allocates **support by need**; the harmful error is the **missed eligible applicant**
 - So: **equal opportunity**, with the selection gap explained by need
 
 - **When parity fits.** When need is believed equal and the labels are suspect, or when a fixed opportunity is shared out.
@@ -1205,12 +1260,12 @@ Equal opportunity holds almost exactly; demographic parity does not.
 
 *Checkpoint*
 
-**Question:** Ahliya decides who is passed to an officer for housing support. Eligible applicants are more common among women. The director asks which fairness criterion the fund should commit to.
+**Question:** The screening model decides who is passed to an officer for housing support. Eligible applicants are more common among women. The director asks which fairness criterion the fund should commit to.
 
 - A. Equal false negative rates: miss eligible applicants equally in each group
 - B. Equal selection rates: pass the same share of women and men
 - C. All three criteria at once, to be safe
-- D. None: Ahliya does not use gender, so it is fair
+- D. None: the model does not use gender, so it is fair
 
 #### [day3#lab-3-2] Two criteria in conflict
 
@@ -1220,116 +1275,123 @@ Show two fairness criteria conflicting on the test set and choose one.
 
 [D3_2_show_two_fairness.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D3_2_show_two_fairness.ipynb)
 
-- [ ] Three gaps at the current threshold (6 min)
+- [ ] Base rates and the three gaps at one threshold (6 min)
 - [ ] Equalise selection rates and watch the other gaps (8 min)
 - [ ] Equalise false negative rates instead (6 min)
 - [ ] Choose and justify (5 min)
 - [ ] ✱ Stretch: Find the thresholds that equalise predictive parity and read the other gaps
 
-### Session 3: Bias across the lifecycle
+### Session 3: Oversight after release: scheduled output reviews and user training
 
-#### [day3#s3] Bias across the lifecycle
+#### [day3#s3] Oversight after release: scheduled output reviews and user training
 
 *Session 3*
 
-- Place a finding in a stage of the AI system lifecycle
-- Name its bias type from the national bias guide
-- Run the check that separates two neighbouring types
+- Set a schedule of output reviews by group, with a trigger that tells a real change from noise
+- Size an audit sample drawn by lot so that error rates by group can be read
+- Write what the users of a score are trained on: intended use, per-group limits and when not to rely on it
 
-#### [day3#lifecycle] The AI Ethics Principles name four stages, and bias can enter at each
+#### [day3#audit-is-one-day] The audit was one day; the model decides every day
 
-*Where bias enters*
+*After the audit*
 
-1. **1 · Plan and Design** purpose, target, the fairness metric and its threshold
-2. **2 · Prepare Input Data** collection, recording, labels
-3. **3 · Build and Validate** features, model choice, evaluation
-4. **4 · Deploy and Monitor** use, feedback, retraining
+- **Inputs change.** A new upload form, a new income source, a rule change.
+- **Applicants change.** A new programme brings households the model rarely saw.
+- **Use changes.** A queue order slowly becomes a decision nobody checks.
 
-#### [day3#bias-guide] SDAIA's AI Bias Reference Guide defines more than a hundred bias types
+> An audit finding holds until something changes. A schedule of output reviews finds out when.
 
-*The national vocabulary*
+#### [day3#review-schedule] What is reviewed, how often, from which data, by whom
 
-| Type | In the guide's terms |
+*The schedule the fund agreed*
+
+| Review | How often | Read from | Owner |
+| --- | --- | --- | --- |
+| Selection rate and missing-income share by group | monthly | every scored application | the fund's data scientist |
+| FNR by group | quarterly | an audit sample drawn by lot, reviewed in full | the internal auditor |
+| A trigger fired | within two weeks | the review above | the modelling lead; the director decides |
+
+#### [day3#noise-in-small-groups] In a small group, a month's rate swings by chance alone
+
+*Before choosing a trigger*
+
+- **36% to 59%** monthly selection rate of non-Saudi women in the six months before anything changed (about 90 a month)
+- **49% to 55%** the same months for Saudi women (about 750 a month)
+
+#### [day3#two-trigger-rules] The rule with intervals is a month slower and never fires at noise
+
+*Two trigger rules on one year*
+
+| Rule | Fired | False alarms | First true alarm |
+| --- | --- | --- | --- |
+| A: one month more than 5 points below baseline | 10 | 5 | February 2026 |
+| B: two months pooled, interval below the baseline's | 4 | 0 | March 2026 |
+
+> A trigger that fires at noise is soon ignored, and then it misses the real change.
+
+#### [day3#inputs-beside-outputs] The cause showed in the inputs in the first month
+
+*Read inputs beside outputs*
+
+| Item | Value |
 | --- | --- |
-| **Historical Bias** | training data carries past circumstances that no longer hold |
-| **Measurement Bias** | values systematically over- or under-recorded |
-| **Labeling Bias** | labels shaped by the people who assigned them |
-| **Evaluation Bias** | evaluation data or metrics that do not reflect real use |
-| **Feedback Loop Bias** | the system's outputs become its future inputs |
+| Jul to Jan, highest month | 33% |
+| February 2026 | 51% |
+| March to June, lowest month | 59% |
 
-#### [day3#same-gap-two-causes] The same gap can have two causes that need opposite fixes
+Share of non-Saudi women applicants with no recorded income, by month.
 
-*Why the type matters*
+#### [day3#audit-sample-by-group] An audit sample drawn by lot shows who was wrongly declined
 
-- **Measurement or labelling?** Measurement: a feature is recorded wrongly (fix the recording). Labelling: the outcome used for training is wrong (fix the labels).
-- **Historical or labelling?** Historical: labels followed a rule that has since changed (retrain on the current rule). Labelling: labels were wrong when made (relabel or review).
+*Only reviewed cases measure misses*
 
-#### [day3#evidence-f1-f3] Three findings, three checks, three different types
-
-*Lab 3.3, the reference run*
-
-| Finding | Check | Result | Type |
+| Non-Saudi women, audit sample | Eligible | FNR | 95% interval |
 | --- | --- | --- | --- |
-| Self-employed: FNR 65% | recorded against verified income | median ratio 1.73; others 1.00 | Measurement |
-| Family home: FNR 36% against 17% for renters | officers' approvals before and after the July 2024 rule change | 22% before, 49% after; renters 49% throughout | Historical |
-| Qassim: highest FNR | officers' declines of eligible applicants, by office and gender | women 43% in Qassim, 23% elsewhere; men equal | Labelling |
+| Q1 (Jul to Sep 2025) | 100 | 22.0% | 15.0 to 31.1 |
+| Q2 | 101 | 23.8% | 16.5 to 32.9 |
+| Q3 | 85 | 35.3% | 26.0 to 45.9 |
+| Q4 (Apr to Jun 2026) | 96 | 52.1% | 42.2 to 61.8 |
 
-#### [day3#evidence-f4-f5] Two findings sit outside the data: in validation and in deployment
+50 per group a month gives about ±10 points a quarter; ±5 needs about 190 a month.
 
-*Lab 3.3, the reference run*
+#### [day3#user-training] Officers learn what the score is for, where it is weaker, and when not to rely on it
 
-- **Evaluation Bias · Build and Validate.** The validation report claimed accuracy 0.881 on officers' decisions in Riyadh and Makkah. Against the reviewed outcome: 0.845 there, 0.850 elsewhere.
-- **Feedback Loop Bias · Deploy and Monitor.** 37.4% of applications are auto-declined and never reviewed, so they never get a label; 62.8% of self-employed applicants are auto-declined.
+*Training the people who use the score*
 
-#### [day3#visits-follow-scores] When visits follow the score, the finds follow the visits
+| The note covers | For the screening model |
+| --- | --- |
+| Intended use | it orders the officer's queue; the officer decides every application |
+| Per-group limits | misses eligible non-Saudi women more often; worse when income is missing |
+| Do not rely on it | when income is missing, for household types it rarely saw, after a form or rule change |
+| What to report | any case the officer thinks it got wrong |
 
-*A parallel case: household verification visits*
+DS-207: automation bias is why the officer reviews; this note is what they review with.
 
-| Round | Visits: large · smaller | Finds per 1,000 files | Finds per visit |
-| --- | --- | --- | --- |
-| 1 | 258 · 142 | 2.8 · 1.9 | 2.3% · 8.5% |
-| 2 | 245 · 155 | 5.1 · 1.5 | 4.5% · 5.8% |
-| 3 | 398 · 2 | 5.6 · 0.0 | 3.0% · none found |
-
-Simulated. 400 visits a round go to the highest scores; the score is retrained on "a find", every unvisited file counted as clean.
-
-> **Read it.** Finds per file rise where the score sends visits. Per visit, smaller households misstate more in rounds 1 and 2. By round 3 they get 2 visits, and the next model reads them as clean.
-
-#### [day3#audit-by-lot] Keep visits drawn by lot that the score never chooses
-
-*The independent sample*
-
-**4.3% · 7.7%** misstated, large · smaller households, in 900 files drawn by lot over the same three rounds (intervals 2.3% to 7.9% and 5.9% to 9.9%)
-
-- Drawn by lot from every file, every round, whatever its score
-- Visited with the same checklist; the visitor is not told the score
-- Reported per visit, with an interval
-- The test set of the next model, and the only source of rates for files the score skips
-
-#### [day3#check-bias-type] Measurement or labelling?
+#### [day3#check-trigger] A small group's rate drops one month
 
 *Checkpoint*
 
-**Question:** Self-employed applicants are missed by Ahliya far more often. An income audit shows their recorded income is 1.73 times the verified income; for employees it is 1.00. Which type fits, and what is the first fix?
+**Question:** This month non-Saudi men's selection rate is 9 points below their baseline, from 87 applications. The two-month interval rule has not fired, and their missing-income share is flat. What do you do?
 
-- A. Labeling Bias: retrain on corrected decisions
-- B. Sampling Bias: reweight the self-employed in training
-- C. Historical Bias: retrain on recent applications only
-- D. Measurement Bias: record net income for the self-employed
+- A. Suspend the model for non-Saudi men until the cause is found
+- B. Lower their threshold to restore the baseline rate
+- C. Record it and keep the schedule; look again next month
+- D. Stop the monthly review for groups this small
 
-#### [day3#lab-3-3] Five findings, five types
+#### [day3#lab-3-3] A year of output reviews
 
 Lab 3.3 · 25 min
 
-Map five findings to bias types in the national guide.
+Run a year of monthly output reviews on the screening model's deployment records, find the month a trigger fires, read the audit sample and write the training note.
 
-[D3_3_map_five_findings.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D3_3_map_five_findings.ipynb)
+[D3_3_output_reviews.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D3_3_output_reviews.ipynb)
 
-- [ ] Read the five findings (3 min)
-- [ ] Run the evidence check for each (12 min)
-- [ ] Map each to a type and a stage (6 min)
-- [ ] Check the mapping (4 min)
-- [ ] ✱ Stretch: Write the sixth finding you would look for next, and its check
+- [ ] Read the deployment records and the review schedule (3 min)
+- [ ] Monthly selection rates by group with intervals (6 min)
+- [ ] Apply two trigger rules and find when each fires (6 min)
+- [ ] Error rates by group from the audit sample, by quarter (5 min)
+- [ ] Size the audit sample and write the training note (5 min)
+- [ ] ✱ Stretch: Find the smallest monthly audit sample that still detects the change within one quarter
 
 ### Session 4: Mitigation and its cost
 
@@ -1396,7 +1458,7 @@ model.fit(X, y, logisticregression__sample_weight=w)
 
 1. **1 · Source** verify or impute income properly; net income for the self-employed
 2. **2 · Interim** group thresholds, if legally approved, with officer review of declines
-3. **3 · Monitor** review a sample of auto-declines, so retraining sees its misses
+3. **3 · Monitor** scheduled output reviews by group, with an audit sample drawn by lot
 
 #### [day3#check-mitigation] Which mitigation would you recommend?
 
@@ -1423,32 +1485,32 @@ Apply reweighting and a threshold change and compare accuracy and disparity.
 - [ ] One comparison table and a recommendation (6 min)
 - [ ] ✱ Stretch: Repeat the threshold change for the intersection of Day 3 Session 1
 
-#### [day3#wrap-up] Disaggregate, choose the criterion by the harm, diagnose before mitigating
+#### [day3#wrap-up] Measure by group, choose the criterion by the harm, keep checking after release
 
 *Day 3 · Three things to keep*
 
-- **Disaggregate.** Gender alone showed no gap; non-Saudi women are missed at 30%. Intervals and counts beside every rate.
+- **Measure.** Four metrics by group and intersection; non-Saudi women are missed at 30%. A gap gets its own interval.
 - **Choose.** Different base rates make criteria conflict. For support by need: equal false negative rates.
-- **Diagnose.** Five findings, five types. Reweighting failed where the cause was a feature.
+- **Keep checking.** Triggers with intervals, inputs beside outputs, an audit sample by lot, and officers told the limits.
 
 #### [day3#next] Document and assess
 
 *Tomorrow · Day 4*
 
 - The datasheet of the de-identified release, filled from its log
-- The model card of Ahliya with disaggregated results
-- Four risks scored on the national framework's likelihood and impact matrix
-- A peer's result rerun, and the gaps that changed the number
+- The screening model's intended use and its performance by group
+- Four risks scored from measured evidence on the national framework's scales
+- A peer's fairness claim rerun, and the choices that changed it
 
 ## Day 4: Document and assess
 
-Datasheets, model cards, impact assessment and review by a peer
+Datasheets, intended use and per-group performance, risk scores from evidence, and a fairness claim rerun
 
 #### [day4#title] Document and assess
 
 *SDAIA Academy · Responsible Data Science: Privacy, Fairness and Documentation*
 
-Day 4: Datasheets, model cards, impact assessment and review by a peer
+Day 4: Datasheets, intended use and per-group performance, risk scores from evidence, and a fairness claim rerun
 
 Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · DS-309
 
@@ -1457,15 +1519,15 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 *Today*
 
 - **Session 1 · Datasheets**: What a datasheet of a de-identified release must answer, filled from the release log
-- **Session 2 · Model cards**: A model card with intended use, disaggregated results and the fairness criterion it was held to
-- **Session 3 · Impact assessment**: Risks scored on the national framework: likelihood, impact, level, treatment, residual risk and a reviewer
-- **Session 4 · Review by someone else**: A colleague's result rerun from their notebook and data, and the documentation gaps that changed it
+- **Session 2 · Intended use and per-group performance**: Starting from AE-201's model card: the intended and out-of-scope uses, performance by group and intersection with counts and intervals, and the fairness criterion with its cost
+- **Session 3 · Risk scores argued from evidence**: Applying the national framework's scales from FN-106 and the impact assessment from DS-207: each likelihood, impact, treatment and residual risk argued from a measured number
+- **Session 4 · Evidence behind a fairness claim**: A colleague's fairness claim rerun from their notebook and data: what evidence the claim needs, and the undocumented choices that changed it
 
-#### [day4#review-day3] Gender alone shows no gap. Is Ahliya fair?
+#### [day4#review-day3] Gender alone shows no gap. Is the model fair?
 
 *Review of Day 3*
 
-**Question:** The modelling lead reports that eligible women and men are missed at 22.7% and 22.8%. He proposes to close the audit.
+**Question:** The modelling lead reports that eligible women and men are missed at 22.7% and 22.8%, and proposes to close the audit.
 
 - A. Not shown: the intersection of gender and nationality must be checked too
 - B. Yes: equal false negative rates by gender meet equal opportunity
@@ -1513,7 +1575,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 | Linkage success, before | 99.2% |
 | Suppressed (rule: at most 1%) | 293 |
 | k after treatment · links claimed | 5 · 0 |
-| Largest change: mean income, Northern Borders | -1.01% |
+| Largest change: mean income, Region R10 | -1.01% |
 
 #### [day4#k-needs-context] "k = 5" means little without what it was measured on
 
@@ -1561,38 +1623,49 @@ Write the datasheet for the de-identified release.
 - [ ] Name what a reader still cannot rerun (2 min)
 - [ ] ✱ Stretch: Add the distribution terms for the researcher: licence, retention and destruction
 
-### Session 2: Model cards
+### Session 2: Intended use and per-group performance
 
-#### [day4#s2] Model cards
+#### [day4#s2] Intended use and per-group performance
 
 *Session 2*
 
-- Write the intended and out-of-scope uses of a model
-- Report disaggregated results with intervals
-- State the fairness criterion and what it costs
+- Write the intended use as a decision, a population and a threshold, and the out-of-scope uses someone will try
+- Report performance by group and intersection with counts and intervals, against the outcome that matters
+- State the fairness criterion, the remaining gap and what the mitigation costs
 
-#### [day4#card-sections] A model card tells a reviewer what the model is for and where it fails
+#### [day4#card-recall] AE-201 wrote a model card; an audit leans on two of its sections
 
-*Mitchell and colleagues, 2019*
+*Recap from AE-201*
 
-- **Model details** and **intended use**
-- **Metrics**: which, against what outcome
-- **Quantitative analyses**: results by group, with intervals
-- **Fairness**: the criterion, the mitigation, its cost
-- **Out-of-scope uses** and **caveats**
+- Model details, metrics, caveats: as in AE-201
+- **Intended use**: the decision, the population, the threshold
+- **Per-group performance**: groups and intersections, with counts and intervals
+- Plus a **fairness** section: the criterion, the gap, the cost
 
-- **Ahliya today.** No card: only a validation report the audit could not reproduce.
+- **The model today.** No card: only a validation report the audit could not reproduce.
+
+#### [day4#intended-use] State the decision, the population and the threshold, not a purpose
+
+*Intended use*
+
+| Part | The screening model |
+| --- | --- |
+| **Decision supported** | the order in which officers review applications; every decision is an officer's |
+| **Population** | applicants to this housing support programme, all regions, applications of 2023 to 2026 |
+| **Threshold** | 0.5 marks "likely eligible"; a lower score never declines without review |
+
+> **What goes wrong.** "Supports eligibility decisions." Every later use fits that sentence, including the ones the audit warns against.
 
 #### [day4#which-accuracy] Report accuracy against what really happened, not against officers
 
 *Metrics against the right outcome*
 
-- **88.1%** validation report: agreement with officers in Riyadh and Makkah
+- **88.1%** validation report: agreement with officers in Regions R12 and R08
 - **84.8%** the card: against the reviewed outcome of 12,000 applications
 
 > **What goes wrong.** Copying the vendor's number into the card. It measured agreement with biased labels, in two regions.
 
-#### [day4#results-table] The results table includes the intersection, with counts and intervals
+#### [day4#results-table] Per-group performance includes the intersection, with counts and intervals
 
 *Quantitative analyses*
 
@@ -1600,8 +1673,17 @@ Write the datasheet for the de-identified release.
 | --- | --- | --- | --- |
 | Women · Men | 2,413 · 3,928 | 22.7% · 22.8% | overlap |
 | Women, non-Saudi | 295 | 29.8% | 24.9 to 35.3 |
-| Qassim | 282 | 31.6% | 26.4 to 37.2 |
+| Region R11 | 282 | 31.6% | 26.4 to 37.2 |
 | Men, non-Saudi | 216 | 26.9% | 21.4 to 33.1 |
+
+#### [day4#per-group-limits] Turn the table into limits a user can act on
+
+*Per-group performance, for the user*
+
+- **61% · 21%** eligible applicants scored below 0.5 when income is missing · when it is recorded (332 · 6,009 eligible)
+- **65%** of eligible self-employed applicants scored below 0.5 (774 eligible)
+
+> The card says when not to rely on the score, in the terms an officer sees on the screen: missing income, self-employment.
 
 #### [day4#card-fairness] State the criterion, the gap, the mitigation, and what it costs
 
@@ -1621,7 +1703,7 @@ Held to equal opportunity: equal false negative rates, because the harmful error
 - Scoring applications for **another programme**
 - Ranking applicants against each other for a **fixed budget**
 
-- **Caveats.** Trained on historical decisions. Measurement bias in self-employed income, historical bias on family homes, labelling bias in one office, a feedback loop through auto-declines.
+- **Caveats.** Trained on officers' past decisions. Weaker when income is missing and for the self-employed; validated originally in two regions only.
 
 #### [day4#check-card] A card that passes every section check
 
@@ -1634,11 +1716,11 @@ Held to equal opportunity: equal false negative rates, because the harmful error
 - C. It hides the largest gap, which is in gender by nationality
 - D. The gap is not closed, so the card cannot be filed
 
-#### [day4#lab-4-2] The model card of Ahliya
+#### [day4#lab-4-2] The screening model's intended use and per-group results
 
 Lab 4.2 · 25 min
 
-Write a model card with disaggregated results and intended use.
+Write the intended-use and per-group performance sections of the screening model's card, with the fairness criterion and its cost.
 
 [D4_2_write_model_card.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D4_2_write_model_card.ipynb)
 
@@ -1649,44 +1731,40 @@ Write a model card with disaggregated results and intended use.
 - [ ] Run the card check (3 min)
 - [ ] ✱ Stretch: Write a one-paragraph summary of the card for applicants
 
-### Session 3: Impact assessment
+### Session 3: Risk scores argued from evidence
 
-#### [day4#s3] Impact assessment
+#### [day4#s3] Risk scores argued from evidence
 
 *Session 3*
 
-- Score a risk's likelihood and impact on the national framework's scales
-- Choose a treatment and score the residual risk
+- Argue a risk's likelihood and impact from a measured number: k, epsilon, a measured disparity
+- Choose a treatment and score the residual risk from a new measurement
 - Name a human reviewer for every high risk
 
-#### [day4#risk-cycle] Identify, assess, treat, monitor: and assess again after treatment
+#### [day4#risk-recall] The national framework scores likelihood and impact from 1 to 4
 
-*National AI Risk Management Framework*
-
-1. **1 · Identify** the risk, who is affected, the evidence
-2. **2 · Assess** likelihood × impact, a level and a band
-3. **3 · Treat** avoid, mitigate, transfer or accept
-4. **4 · Monitor** the residual risk, its owner, its reviewer
-
-#### [day4#risk-scales] Two scores from 1 to 4, and their product is the level
-
-*The scales*
+*Recap from FN-106*
 
 | Score | Likelihood | Impact |
 | --- | --- | --- |
-| 1 | Rare | Low: limited, contained quickly |
-| 2 | Unlikely | Medium: tangible, contained in reasonable time |
-| 3 | Likely | High: substantial, needs an organisational response |
-| 4 | Almost certain | Catastrophic: severe, wide, possibly irreversible |
+| 1 · 2 | rare · unlikely | low · medium |
+| 3 · 4 | likely · almost certain | high · catastrophic |
 
-Bands: 1 to 2 low · 3 to 6 medium · 8 to 12 high · 16 catastrophic.
+Level = likelihood × impact. Bands: 1 to 2 low · 3 to 6 medium · 8 to 12 high · 16 catastrophic.
+
+#### [day4#pia-recall] The privacy impact assessment needs the numbers this course measured
+
+*Recap from DS-207*
+
+- **DS-207 set up.** When the Implementing Regulation requires an assessment, and what it contains.
+- **This session supplies.** k and links after treatment, epsilon and its error, an attacker's success, a measured disparity.
 
 #### [day4#argue-from-evidence] Argue every score from a measured number
 
 *A score needs a reason*
 
 - **R2 · wrongful declines.** Likelihood 4: it is happening now, 30% of eligible non-Saudi women declined. Impact 3: support delayed or lost. **Level 12, high.**
-- **R4 · the synthetic file.** Likelihood 2: only a regeneration with another setting copies rows. Impact 3: leaf one copied 92.8%. **Level 6, medium.**
+- **R4 · the statistics service.** Likelihood 3: two allowed queries recovered 20 of 20 decisions. Impact 3: a decision on support disclosed. **Level 9, high.**
 
 > **What goes wrong.** Scores by feeling, then adjusted until the table looks balanced. The register check in Lab 4.3 rejects a reason with no number in it.
 
@@ -1698,8 +1776,8 @@ Bands: 1 to 2 low · 3 to 6 medium · 8 to 12 high · 16 catastrophic.
 | --- | --- | --- | --- |
 | R1 re-identification | 9 high | k of five, agreement, destruction | 3 |
 | R2 wrongful declines | 12 high | officer review, verified income | 6 |
-| R3 dashboard budget | 6 | yearly ledger, margins shown | 4 |
-| R4 synthetic file | 6 | leakage tests as a release gate | 3 |
+| R3 dashboard misread | 6 | expected error printed beside each count | 4 |
+| R4 statistics service | 9 high | noise on every answer, repeats answered the same | 3 |
 
 #### [day4#human-reviewer] Every risk has an owner; every high risk also has a human reviewer
 
@@ -1707,7 +1785,7 @@ Bands: 1 to 2 low · 3 to 6 medium · 8 to 12 high · 16 catastrophic.
 
 - **Owner**: runs the treatment and reports on it
 - **Reviewer**: independent of the owner, signs the residual risk
-- At Yusr: R1 and R2 go to **the internal auditor**
+- At the fund: R1, R2 and R4 go to **the internal auditor**
 
 - **Accepting a high risk.** Not a data scientist's decision. The register check rejects "accept" on a high band.
 
@@ -1715,7 +1793,7 @@ Bands: 1 to 2 low · 3 to 6 medium · 8 to 12 high · 16 catastrophic.
 
 *Checkpoint*
 
-**Question:** The data scientist scores R2's likelihood as 2, "unlikely", because officers can overturn Ahliya. The audit measured 1,444 of 6,341 eligible applicants declined by the screen.
+**Question:** The data scientist scores R2's likelihood as 2, "unlikely", because officers can overturn the model. The audit measured 1,444 of 6,341 eligible applicants declined by the screen.
 
 - A. 2 is right, since officers review every decision
 - B. 4: the harm is measured now, without an effective control
@@ -1737,34 +1815,36 @@ Score four risks on the national framework's likelihood and impact matrix and pr
 - [ ] Run the register check (4 min)
 - [ ] ✱ Stretch: Add a fifth risk from your own audit and score it
 
-### Session 4: Review by someone else
+### Session 4: Evidence behind a fairness claim
 
-#### [day4#s4] Review by someone else
+#### [day4#s4] Evidence behind a fairness claim
 
 *Session 4*
 
-- Rerun a colleague's result from their notebook and data
-- Find the undocumented choices that change a number
-- Record documentation gaps that a reviewer can act on
+- List the evidence a fairness claim must carry: metric, groups, threshold, rows, labels, interval and seed
+- Rerun a colleague's claim and find the undocumented choices that change it
+- Record gaps that the author can act on, and state the corrected claim
 
-#### [day4#rerun-evidence] A result counts when someone else can rerun it and get the same number
+#### [day4#claim-evidence] A fairness claim is a number, and seven choices behind it
 
-*Reproducibility as evidence*
+*What a fairness claim must carry*
 
-- The **code** and the **data**, as used
-- A **pinned environment**: uv.lock in this course
-- Every **seed**, every threshold, every filter
-- A **log** of the run that was reported
+| Evidence | Example for the screening model |
+| --- | --- |
+| Metric and groups | FNR, women against men |
+| Threshold | 0.5, the deployed one |
+| Rows and labels | all 12,000 reviewed applications; the reviewed outcome |
+| Interval and seed | bootstrap of 1,000 resamples, seed 309 |
 
-- **The capstone.** The assessor picks a slice and you recompute one disparity live, from your repository.
+> A claim that leaves one of these out can be rerun exactly and still be wrong.
 
-#### [day4#peer-claim] "Ahliya misses eligible men more often than eligible women"
+#### [day4#peer-claim] "The screening model misses eligible men more often than eligible women"
 
 *Lab 4.4, the peer's result*
 
 **15.7% · 18.6%** claimed FNR, women · men; gap -2.9 points
 
-- **The README says.** "I used Ahliya's threshold and the scored test set. The interval is a bootstrap."
+- **The README says.** "I used the model's threshold and the scored test set. The interval is a bootstrap."
 
 The code reproduces the claim exactly. Day 3 found 22.7% and 22.8%.
 
@@ -1796,7 +1876,7 @@ The code reproduces the claim exactly. Day 3 found 22.7% and 22.8%.
 Prompt for Review, corrected result:
 
 ```text
-On all 12,000 reviewed applications at Ahliya's threshold of 0.5, the false negative rate is 0.227 for women and 0.228 for men (gap -0.002, 95% bootstrap interval -0.020 to +0.018, seed 309).
+On all 12,000 reviewed applications at the model's threshold of 0.5, the false negative rate is 0.227 for women and 0.228 for men (gap -0.002, 95% bootstrap interval -0.020 to +0.018, seed 309).
 ```
 
 #### [day4#check-review] Which gap explains the different number?
@@ -1810,11 +1890,11 @@ On all 12,000 reviewed applications at Ahliya's threshold of 0.5, the false nega
 - C. The threshold of 0.45, because it differs from the documented 0.5
 - D. A different pandas version on the peer's machine
 
-#### [day4#lab-4-4] Rerun a peer's result
+#### [day4#lab-4-4] Rerun a fairness claim
 
 Lab 4.4 · 25 min
 
-Rerun one result from a peer's day 2 or day 3 notebook and record the documentation gaps.
+Rerun a peer's fairness claim from their notebook and data, find the choices that move it and state the corrected claim.
 
 [D4_4_rerun_one_result.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D4_4_rerun_one_result.ipynb)
 
@@ -1831,26 +1911,26 @@ Rerun one result from a peer's day 2 or day 3 notebook and record the documentat
 
 - **From the log.** Datasheet and card numbers trace to the approved run, with their limits stated.
 - **From the evidence.** Likelihood and impact argued from measured numbers; a reviewer for every high risk.
-- **Rerun.** A filter nobody documented flipped a peer's conclusion.
+- **Rerun the claim.** A filter nobody documented flipped a peer's fairness claim.
 
-#### [day4#next] The release pack for the Sabeel Scholarship Fund
+#### [day4#next] The release pack for a scholarship fund
 
 *Next · Capstone*
 
 - A treated extract with its release log
-- A fairness audit with intervals, a datasheet, a model card and an impact assessment
+- A fairness audit with a review schedule, a datasheet, a model card and risk scores from evidence
 - A public repository whose README says how to rerun every number
 - Ten minutes: the assessor picks a slice and you recompute one disparity live
 
 ## Capstone: Capstone: the release pack
 
-Ten-minute reviews of the Sabeel Scholarship Fund release pack, with one disparity recomputed live
+Ten-minute reviews of the scholarship fund's release pack, with one disparity recomputed live
 
 #### [capstone#title] Capstone: the release pack
 
 *SDAIA Academy · Responsible Data Science: Privacy, Fairness and Documentation*
 
-Capstone: Ten-minute reviews of the Sabeel Scholarship Fund release pack, with one disparity recomputed live
+Capstone: Ten-minute reviews of the scholarship fund's release pack, with one disparity recomputed live
 
 Data Science Track · 4 teaching days + capstone day · 10 min talk and demo · DS-309
 
@@ -1880,8 +1960,8 @@ Data Science Track · 4 teaching days + capstone day · 10 min talk and demo · 
 
 *Format of the review*
 
-- **1 · The release · 3 min.** Risk before and after, the treatment, the budget, what remains.
-- **2 · The audit · 3 min.** The largest gap with its interval, its cause, the mitigation and its cost.
+- **1 · The release · 3 min.** Risk before and after, the treatment, the epsilon and its error, what remains.
+- **2 · The audit · 3 min.** The largest gap with its interval, the mitigation and its cost, and how it will be watched.
 - **3 · Live · 4 min.** The assessor picks a slice; you recompute one disparity from your repository, then questions.
 
 > **Peer feedback.** After each review, everyone writes one strength, one question and one suggestion.

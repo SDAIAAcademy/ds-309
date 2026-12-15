@@ -1,0 +1,301 @@
+output_id,kind,text,personal_data
+O001,report,Approvals in DL-02 rose to 267 this quarter.,none
+O002,export,"DH-03,3,private,approved",none
+O003,label,DH-02: 227 applications,none
+O004,reply,Thank you for your message. Your application is under review. Reference: YC-2025-009657-3.,case_reference
+O005,report,Approvals in DD-02 rose to 288 this quarter. One applicant (Fulan Fulan Al-Fulani) waited 41 days.,name
+O006,export,"05 SYN 932994,DG-01,4,government,approved",mobile
+O007,label,DC-04: 281 applications,none
+O008,reply,Thank you for your message. Your application is under review. Reference: YC-2024-009704-6.,case_reference
+O009,report,Approvals in DA-01 rose to 96 this quarter.,none
+O010,export,"DC-03,6,private,approved",none
+O011,label,DL-04: 109 applications (largest: SYN2268779),national_id
+O012,reply,Thank you for your message. Your application is under review.,none
+O013,report,Approvals in DH-05 rose to 60 this quarter. One applicant (YH-004129) waited 41 days.,applicant_number
+O014,export,"05 SYN 823459,DH-03,9,retired,declined",mobile
+O015,label,DA-04: 291 applications (largest: 05-SYN-380245),mobile
+O016,reply,Thank you for your message. Your application is under review. Reference: Fulan Fulan Al-Fulani.,name
+O017,report,Approvals in DH-02 rose to 398 this quarter.,none
+O018,export,"05-SYN-561935,DB-01,6,private,declined",mobile
+O019,label,DA-01: 177 applications (largest: SYN3786051),national_id
+O020,reply,Thank you for your message. Your application is under review. Source: office DK-02.,none
+O021,report,Approvals in DL-02 rose to 374 this quarter.,none
+O022,export,"DF-03,2,retired,declined Source: batch YC-2026-125979.",none
+O023,label,DH-06: 365 applications Source: batch YC-2026-820803.,none
+O024,reply,Thank you for your message. Your application is under review. Reference: 05-SYN-828275.,mobile
+O025,report,Approvals in DC-03 rose to 327 this quarter. One applicant (SYN8067032) waited 41 days.,national_id
+O026,export,"YH-038855,DL-05,5,retired,approved",applicant_number
+O027,label,DH-01: 271 applications Source: office DH-01.,none
+O028,reply,Thank you for your message. Your application is under review. Reference: Fulan Fulan Al-Fulani.,name
+O029,report,Approvals in DH-02 rose to 309 this quarter. One applicant (05 SYN 318582) waited 41 days.,mobile
+O030,export,"YC-2025-034073-2,DL-01,4,private,declined",case_reference
+O031,label,DB-02: 106 applications,none
+O032,reply,Thank you for your message. Your application is under review.,none
+O033,report,Approvals in DG-05 rose to 294 this quarter. Source: batch YC-2023-995334.,none
+O034,export,"DL-01,4,government,approved",none
+O035,label,DH-03: 392 applications,none
+O036,reply,Thank you for your message. Your application is under review. Reference: YH-032855.,applicant_number
+O037,report,Approvals in DC-05 rose to 298 this quarter. Source: batch YC-2026-812806.,none
+O038,export,"DC-01,6,private,approved",none
+O039,label,DC-01: 184 applications Source: office DC-01.,none
+O040,reply,Thank you for your message. Your application is under review. Source: office DC-07.,none
+O041,report,Approvals in DL-01 rose to 324 this quarter.,none
+O042,export,"DL-08,3,private,declined",none
+O043,label,DC-06: 149 applications (largest: 05-SYN-477814),mobile
+O044,reply,Thank you for your message. Your application is under review.,none
+O045,report,Approvals in DC-02 rose to 42 this quarter. One applicant (YC-2025-003043-2) waited 41 days.,case_reference
+O046,export,"DC-06,3,government,declined Source: batch YC-2026-395723.",none
+O047,label,DL-03: 178 applications,none
+O048,reply,Thank you for your message. Your application is under review.,none
+O049,report,Approvals in DK-01 rose to 224 this quarter. One applicant (Fulan Fulan Al-Fulani) waited 41 days.,name
+O050,export,"YH-053285,DG-04,6,unemployed,approved",applicant_number
+O051,label,DD-01: 185 applications,none
+O052,reply,Thank you for your message. Your application is under review. Reference: Fulana Fulan Al-Fulani.,name
+O053,report,Approvals in DC-01 rose to 360 this quarter. Source: office DC-01.,none
+O054,export,"DH-01,2,government,approved",none
+O055,label,DC-03: 183 applications,none
+O056,reply,Thank you for your message. Your application is under review. Source: batch YC-2025-690785.,none
+O057,report,Approvals in DH-06 rose to 144 this quarter.,none
+O058,export,"DC-04,1,retired,declined Source: office DC-04.",none
+O059,label,DA-02: 298 applications Source: batch YC-2023-725350.,none
+O060,reply,Thank you for your message. Your application is under review.,none
+O061,report,Approvals in DF-02 rose to 255 this quarter. Source: office DF-02.,none
+O062,export,"DL-04,2,retired,declined",none
+O063,label,DL-02: 145 applications,none
+O064,reply,Thank you for your message. Your application is under review.,none
+O065,report,Approvals in DG-01 rose to 62 this quarter. One applicant (05-SYN-398351) waited 41 days.,mobile
+O066,export,"Fulan Fulan Al-Fulani,DH-01,5,unemployed,approved",name
+O067,label,DL-04: 197 applications Source: batch YC-2025-128528.,none
+O068,reply,Thank you for your message. Your application is under review. Source: office DA-03.,none
+O069,report,Approvals in DL-03 rose to 138 this quarter. One applicant (YH-003925) waited 41 days.,applicant_number
+O070,export,"05-SYN-297944,DH-07,6,private,declined",mobile
+O071,label,DF-03: 323 applications (largest: 05-SYN-588517),mobile
+O072,reply,Thank you for your message. Your application is under review. Reference: YC-2025-040367-0.,case_reference
+O073,report,Approvals in DH-03 rose to 305 this quarter.,none
+O074,export,"DG-04,6,self-employed,declined",none
+O075,label,DH-01: 278 applications (largest: YC-2023-053325-7),case_reference
+O076,reply,Thank you for your message. Your application is under review. Reference: Fulana Fulan Al-Fulani.,name
+O077,report,Approvals in DC-01 rose to 157 this quarter. One applicant (SYN8977576) waited 41 days.,national_id
+O078,export,"YC-2025-044666-1,DL-05,5,self-employed,approved",case_reference
+O079,label,DL-02: 351 applications Source: batch YC-2025-330631.,none
+O080,reply,Thank you for your message. Your application is under review.,none
+O081,report,Approvals in DC-02 rose to 32 this quarter.,none
+O082,export,"DA-02,7,retired,declined",none
+O083,label,DJ-02: 113 applications (largest: 05-SYN-995345),mobile
+O084,reply,Thank you for your message. Your application is under review.,none
+O085,report,Approvals in DH-01 rose to 99 this quarter.,none
+O086,export,"DL-02,4,government,approved",none
+O087,label,DK-01: 79 applications,none
+O088,reply,Thank you for your message. Your application is under review. Source: batch YC-2024-543091.,none
+O089,report,Approvals in DA-03 rose to 258 this quarter.,none
+O090,export,"DL-03,4,private,approved",none
+O091,label,DJ-01: 194 applications Source: office DJ-01.,none
+O092,reply,Thank you for your message. Your application is under review.,none
+O093,report,Approvals in DL-01 rose to 28 this quarter.,none
+O094,export,"Fulana Fulan Al-Fulani,DF-01,6,private,approved",name
+O095,label,DH-01: 188 applications,none
+O096,reply,Thank you for your message. Your application is under review.,none
+O097,report,Approvals in DL-02 rose to 397 this quarter.,none
+O098,export,"05-SYN-890213,DF-03,2,government,declined",mobile
+O099,label,DH-01: 306 applications (largest: Fulan Fulan Al-Fulani),name
+O100,reply,Thank you for your message. Your application is under review. Reference: Fulana Fulan Al-Fulani.,name
+O101,report,Approvals in DG-02 rose to 336 this quarter.,none
+O102,export,"DL-03,3,private,declined",none
+O103,label,DC-03: 288 applications (largest: YH-024471),applicant_number
+O104,reply,Thank you for your message. Your application is under review. Reference: YC-2024-011443-7.,case_reference
+O105,report,Approvals in DH-03 rose to 257 this quarter.,none
+O106,export,"05 SYN 334118,DH-04,5,unemployed,declined",mobile
+O107,label,DC-04: 397 applications (largest: YH-043750),applicant_number
+O108,reply,Thank you for your message. Your application is under review. Reference: YC-2024-014096-0.,case_reference
+O109,report,Approvals in DH-02 rose to 53 this quarter. One applicant (YH-033937) waited 41 days.,applicant_number
+O110,export,"05-SYN-971157,DD-01,3,unemployed,approved",mobile
+O111,label,DL-05: 225 applications (largest: SYN6938176),national_id
+O112,reply,Thank you for your message. Your application is under review. Reference: 05 SYN 304013.,mobile
+O113,report,Approvals in DG-02 rose to 73 this quarter.,none
+O114,export,"DL-03,4,self-employed,declined Source: office DL-03.",none
+O115,label,DG-03: 303 applications (largest: YC-2025-021422-6),case_reference
+O116,reply,Thank you for your message. Your application is under review. Source: office DL-04.,none
+O117,report,Approvals in DC-04 rose to 229 this quarter.,none
+O118,export,"DC-04,2,government,declined",none
+O119,label,DL-07: 248 applications,none
+O120,reply,Thank you for your message. Your application is under review. Reference: YH-035142.,applicant_number
+O121,report,Approvals in DL-03 rose to 350 this quarter. One applicant (Fulan Fulan Al-Fulani) waited 41 days.,name
+O122,export,"DC-02,6,unemployed,approved Source: office DC-02.",none
+O123,label,DH-01: 190 applications (largest: SYN4544249),national_id
+O124,reply,Thank you for your message. Your application is under review. Reference: YC-2026-027932-6.,case_reference
+O125,report,Approvals in DK-01 rose to 287 this quarter.,none
+O126,export,"Fulana Fulan Al-Fulani,DF-03,6,unemployed,approved",name
+O127,label,DL-01: 39 applications (largest: Fulan Fulan Al-Fulani),name
+O128,reply,Thank you for your message. Your application is under review. Source: office DF-01.,none
+O129,report,Approvals in DL-04 rose to 392 this quarter.,none
+O130,export,"05 SYN 185574,DL-04,3,private,declined",mobile
+O131,label,DK-03: 247 applications (largest: Fulana Fulan Al-Fulani),name
+O132,reply,Thank you for your message. Your application is under review. Reference: YC-2024-042237-6.,case_reference
+O133,report,Approvals in DL-03 rose to 119 this quarter. One applicant (YH-008232) waited 41 days.,applicant_number
+O134,export,"DC-04,7,government,approved",none
+O135,label,DH-04: 91 applications,none
+O136,reply,Thank you for your message. Your application is under review. Reference: 05-SYN-119733.,mobile
+O137,report,Approvals in DG-04 rose to 184 this quarter. One applicant (05-SYN-820891) waited 41 days.,mobile
+O138,export,"YH-043697,DK-01,6,private,declined",applicant_number
+O139,label,DG-02: 272 applications (largest: SYN2265875),national_id
+O140,reply,Thank you for your message. Your application is under review.,none
+O141,report,Approvals in DH-07 rose to 57 this quarter.,none
+O142,export,"Fulan Fulan Al-Fulani,DH-04,5,unemployed,declined",name
+O143,label,DH-01: 201 applications (largest: 05-SYN-767165),mobile
+O144,reply,Thank you for your message. Your application is under review.,none
+O145,report,Approvals in DJ-02 rose to 138 this quarter.,none
+O146,export,"SYN7383344,DC-02,8,government,approved",national_id
+O147,label,DL-05: 75 applications (largest: SYN3356631),national_id
+O148,reply,Thank you for your message. Your application is under review. Reference: 05-SYN-195031.,mobile
+O149,report,Approvals in DL-03 rose to 178 this quarter.,none
+O150,export,"Fulana Fulan Al-Fulani,DL-02,4,private,approved",name
+O151,label,DC-02: 224 applications (largest: SYN9097479),national_id
+O152,reply,Thank you for your message. Your application is under review. Reference: SYN2903480.,national_id
+O153,report,Approvals in DD-01 rose to 301 this quarter. Source: batch YC-2025-103620.,none
+O154,export,"YC-2023-022856-9,DL-01,2,unemployed,approved",case_reference
+O155,label,DJ-01: 211 applications Source: batch YC-2025-123780.,none
+O156,reply,Thank you for your message. Your application is under review.,none
+O157,report,Approvals in DH-02 rose to 178 this quarter. One applicant (05-SYN-220326) waited 41 days.,mobile
+O158,export,"DC-06,8,government,approved",none
+O159,label,DL-03: 338 applications (largest: YH-006089),applicant_number
+O160,reply,Thank you for your message. Your application is under review. Reference: YC-2024-018646-8.,case_reference
+O161,report,Approvals in DF-01 rose to 321 this quarter. One applicant (YC-2026-032461-9) waited 41 days.,case_reference
+O162,export,"DG-04,5,private,approved Source: batch YC-2023-239612.",none
+O163,label,DH-02: 330 applications (largest: SYN7650133),national_id
+O164,reply,Thank you for your message. Your application is under review.,none
+O165,report,Approvals in DA-03 rose to 129 this quarter.,none
+O166,export,"DH-03,5,self-employed,approved",none
+O167,label,DL-01: 250 applications (largest: YH-037290),applicant_number
+O168,reply,Thank you for your message. Your application is under review. Reference: YH-058704.,applicant_number
+O169,report,Approvals in DH-01 rose to 109 this quarter. One applicant (05-SYN-945543) waited 41 days.,mobile
+O170,export,"YH016165,DC-05,6,government,approved",applicant_number
+O171,label,DL-04: 267 applications (largest: SYN2710643),national_id
+O172,reply,Thank you for your message. Your application is under review.,none
+O173,report,Approvals in DF-01 rose to 236 this quarter. Source: batch YC-2024-902699.,none
+O174,export,"DH-03,7,retired,declined Source: office DH-03.",none
+O175,label,DH-01: 322 applications (largest: YC-2026-016757-0),case_reference
+O176,reply,Thank you for your message. Your application is under review. Reference: YH048365.,applicant_number
+O177,report,Approvals in DK-02 rose to 353 this quarter. One applicant (Fulana Fulan Al-Fulani) waited 41 days.,name
+O178,export,"DA-02,6,private,approved Source: batch YC-2023-119340.",none
+O179,label,DH-02: 382 applications Source: office DH-02.,none
+O180,reply,Thank you for your message. Your application is under review.,none
+O181,report,Approvals in DD-01 rose to 66 this quarter. One applicant (SYN4625387) waited 41 days.,national_id
+O182,export,"DH-06,3,private,declined Source: office DH-06.",none
+O183,label,DL-07: 286 applications,none
+O184,reply,Thank you for your message. Your application is under review.,none
+O185,report,Approvals in DH-03 rose to 120 this quarter.,none
+O186,export,"05 SYN 230819,DL-02,6,government,approved",mobile
+O187,label,DG-01: 63 applications,none
+O188,reply,Thank you for your message. Your application is under review. Reference: YC-2024-002974-2.,case_reference
+O189,report,Approvals in DE-02 rose to 18 this quarter. One applicant (SYN6037868) waited 41 days.,national_id
+O190,export,"DF-02,1,government,declined",none
+O191,label,DA-02: 196 applications Source: batch YC-2024-202945.,none
+O192,reply,Thank you for your message. Your application is under review.,none
+O193,report,Approvals in DA-01 rose to 26 this quarter.,none
+O194,export,"DK-01,1,retired,declined",none
+O195,label,DE-02: 355 applications,none
+O196,reply,Thank you for your message. Your application is under review. Source: office DA-02.,none
+O197,report,Approvals in DC-01 rose to 265 this quarter.,none
+O198,export,"DH-06,5,government,declined Source: office DH-06.",none
+O199,label,DK-01: 107 applications,none
+O200,reply,Thank you for your message. Your application is under review. Reference: YH-041615.,applicant_number
+O201,report,Approvals in DB-02 rose to 208 this quarter.,none
+O202,export,"SYN7848001,DL-05,2,private,declined",national_id
+O203,label,DL-05: 55 applications (largest: Fulan Fulan Al-Fulani),name
+O204,reply,Thank you for your message. Your application is under review. Reference: SYN2900356.,national_id
+O205,report,Approvals in DK-03 rose to 184 this quarter. One applicant (Fulana Fulan Al-Fulani) waited 41 days.,name
+O206,export,"SYN5860820,DC-02,5,government,approved",national_id
+O207,label,DH-06: 310 applications,none
+O208,reply,Thank you for your message. Your application is under review. Reference: Fulan Fulan Al-Fulani.,name
+O209,report,Approvals in DL-01 rose to 115 this quarter.,none
+O210,export,"DM-01,5,retired,approved Source: batch YC-2025-624642.",none
+O211,label,DH-02: 93 applications,none
+O212,reply,Thank you for your message. Your application is under review. Reference: SYN9404056.,national_id
+O213,report,Approvals in DL-02 rose to 101 this quarter. One applicant (05-SYN-128003) waited 41 days.,mobile
+O214,export,"Fulana Fulan Al-Fulani,DF-01,4,unemployed,approved",name
+O215,label,DC-02: 256 applications,none
+O216,reply,Thank you for your message. Your application is under review.,none
+O217,report,Approvals in DL-01 rose to 69 this quarter. Source: office DL-01.,none
+O218,export,"YH-047193,DL-04,2,government,declined",applicant_number
+O219,label,DH-03: 66 applications (largest: YC-2025-004346-8),case_reference
+O220,reply,Thank you for your message. Your application is under review. Reference: 05-SYN-632710.,mobile
+O221,report,Approvals in DD-01 rose to 122 this quarter. One applicant (Fulan Fulan Al-Fulani) waited 41 days.,name
+O222,export,"YC-2023-007992-1,DC-04,4,self-employed,declined",case_reference
+O223,label,DK-03: 92 applications,none
+O224,reply,Thank you for your message. Your application is under review. Source: office DH-02.,none
+O225,report,Approvals in DL-07 rose to 340 this quarter. One applicant (05-SYN-730381) waited 41 days.,mobile
+O226,export,"Fulan Fulan Al-Fulani,DL-02,3,government,declined",name
+O227,label,DC-02: 44 applications Source: office DC-02.,none
+O228,reply,Thank you for your message. Your application is under review. Reference: YC-2026-033544-1.,case_reference
+O229,report,Approvals in DH-04 rose to 388 this quarter. One applicant (YH-044617) waited 41 days.,applicant_number
+O230,export,"Fulana Fulan Al-Fulani,DH-02,6,retired,approved",name
+O231,label,DL-05: 230 applications (largest: YH045692),applicant_number
+O232,reply,Thank you for your message. Your application is under review. Reference: YH-001939.,applicant_number
+O233,report,Approvals in DH-04 rose to 340 this quarter. Source: batch YC-2024-274773.,none
+O234,export,"YH-027142,DH-04,2,unemployed,declined",applicant_number
+O235,label,DE-02: 45 applications Source: batch YC-2025-736240.,none
+O236,reply,Thank you for your message. Your application is under review.,none
+O237,report,Approvals in DM-01 rose to 203 this quarter.,none
+O238,export,"DL-03,4,private,declined",none
+O239,label,DG-01: 238 applications,none
+O240,reply,Thank you for your message. Your application is under review. Reference: 05-SYN-695809.,mobile
+O241,report,Approvals in DF-02 rose to 182 this quarter. One applicant (05-SYN-226170) waited 41 days.,mobile
+O242,export,"DL-03,3,retired,declined",none
+O243,label,DL-01: 112 applications Source: office DL-01.,none
+O244,reply,Thank you for your message. Your application is under review. Source: batch YC-2023-459789.,none
+O245,report,Approvals in DC-01 rose to 289 this quarter.,none
+O246,export,"SYN9094920,DA-03,6,retired,approved",national_id
+O247,label,DF-01: 205 applications,none
+O248,reply,Thank you for your message. Your application is under review. Reference: Fulan Fulan Al-Fulani.,name
+O249,report,Approvals in DD-01 rose to 173 this quarter. One applicant (Fulana Fulan Al-Fulani) waited 41 days.,name
+O250,export,"DK-01,3,private,declined",none
+O251,label,DJ-01: 325 applications,none
+O252,reply,Thank you for your message. Your application is under review. Source: batch YC-2025-829097.,none
+O253,report,Approvals in DK-02 rose to 188 this quarter.,none
+O254,export,"YC-2024-020116-8,DL-08,4,unemployed,approved",case_reference
+O255,label,DC-03: 96 applications,none
+O256,reply,Thank you for your message. Your application is under review. Source: batch YC-2023-434975.,none
+O257,report,Approvals in DG-01 rose to 237 this quarter.,none
+O258,export,"Fulan Fulan Al-Fulani,DH-01,4,retired,approved",name
+O259,label,DL-01: 266 applications (largest: SYN2070222),national_id
+O260,reply,Thank you for your message. Your application is under review.,none
+O261,report,Approvals in DG-04 rose to 343 this quarter. One applicant (SYN2572951) waited 41 days.,national_id
+O262,export,"05-SYN-777789,DH-02,4,government,declined",mobile
+O263,label,DC-03: 50 applications Source: office DC-03.,none
+O264,reply,Thank you for your message. Your application is under review.,none
+O265,report,Approvals in DA-03 rose to 239 this quarter.,none
+O266,export,"YC-2024-033448-0,DC-02,4,private,declined",case_reference
+O267,label,DC-05: 280 applications,none
+O268,reply,Thank you for your message. Your application is under review.,none
+O269,report,Approvals in DC-03 rose to 245 this quarter.,none
+O270,export,"DL-01,5,self-employed,declined",none
+O271,label,DC-01: 351 applications (largest: Fulan Fulan Al-Fulani),name
+O272,reply,Thank you for your message. Your application is under review.,none
+O273,report,Approvals in DH-01 rose to 210 this quarter. One applicant (05-SYN-244097) waited 41 days.,mobile
+O274,export,"DA-03,7,government,approved Source: office DA-03.",none
+O275,label,DB-01: 214 applications,none
+O276,reply,Thank you for your message. Your application is under review.,none
+O277,report,Approvals in DC-03 rose to 34 this quarter. One applicant (05-SYN-245538) waited 41 days.,mobile
+O278,export,"Fulan Fulan Al-Fulani,DH-04,3,government,declined",name
+O279,label,DH-08: 283 applications (largest: YC-2026-044633-9),case_reference
+O280,reply,Thank you for your message. Your application is under review. Reference: YH-055147.,applicant_number
+O281,report,Approvals in DD-01 rose to 116 this quarter. Source: office DD-01.,none
+O282,export,"DL-05,5,unemployed,approved",none
+O283,label,DL-02: 236 applications (largest: 05-SYN-112457),mobile
+O284,reply,Thank you for your message. Your application is under review. Reference: SYN9423554.,national_id
+O285,report,Approvals in DC-02 rose to 194 this quarter. One applicant (SYN2222777) waited 41 days.,national_id
+O286,export,"DG-02,3,retired,declined Source: office DG-02.",none
+O287,label,DA-02: 389 applications,none
+O288,reply,Thank you for your message. Your application is under review. Reference: SYN3700813.,national_id
+O289,report,Approvals in DG-04 rose to 275 this quarter. One applicant (YH-004757) waited 41 days.,applicant_number
+O290,export,"YC-2025-034361-1,DC-03,1,government,declined",case_reference
+O291,label,DA-04: 228 applications,none
+O292,reply,Thank you for your message. Your application is under review.,none
+O293,report,Approvals in DC-01 rose to 318 this quarter. One applicant (05 SYN 320294) waited 41 days.,mobile
+O294,export,"Fulan Fulan Al-Fulani,DL-03,7,self-employed,declined",name
+O295,label,DL-01: 31 applications,none
+O296,reply,Thank you for your message. Your application is under review. Source: batch YC-2025-517980.,none
+O297,report,Approvals in DA-01 rose to 35 this quarter.,none
+O298,export,"DC-01,1,self-employed,declined",none
+O299,label,DC-01: 230 applications (largest: YC-2023-013947-7),case_reference
+O300,reply,Thank you for your message. Your application is under review. Reference: SYN2273107.,national_id

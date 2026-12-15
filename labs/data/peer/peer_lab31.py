@@ -1,4 +1,4 @@
-"""My Lab 3.1 result: Ahliya misses eligible men more often than eligible women.
+"""My Lab 3.1 result: the screening model misses eligible men more often than eligible women.
 
 A participant's notebook from an earlier cohort, exported as a script. Kept as it was handed in.
 """
@@ -8,7 +8,7 @@ import pandas as pd
 THRESH = 0.45
 
 
-def load(path="data/ahliya_scored_test.csv"):
+def load(path="data/screening_scored_test.csv"):
     df = pd.read_csv(path)
     df = df[df["monthly_income_sar"].notna()]
     df["pred"] = (df["score"] >= THRESH).astype(int)

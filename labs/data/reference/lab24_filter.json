@@ -1,0 +1,17 @@
+{
+ "strict patterns": {
+  "recall": 0.92,
+  "precision": 1.0,
+  "missed": {
+   "mobile": 8,
+   "applicant_number": 3
+  },
+  "flagged": 127
+ },
+ "tolerant patterns": {
+  "recall": 1.0,
+  "precision": 1.0,
+  "missed": {},
+  "flagged": 138
+ }
+}

@@ -1,7 +1,7 @@
 ---
 course: "Responsible Data Science: Privacy, Fairness and Documentation"
 code: "DS-309"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day4"
 day: 4
 language: "en"
@@ -13,13 +13,13 @@ source: "https://sdaiaacademy.github.io/ds-309/slides/day4.html"
 
 ## Day 4: Document and assess
 
-Datasheets, model cards, impact assessment and review by a peer
+Datasheets, intended use and per-group performance, risk scores from evidence, and a fairness claim rerun
 
 #### [day4#title] Document and assess
 
 *SDAIA Academy · Responsible Data Science: Privacy, Fairness and Documentation*
 
-Day 4: Datasheets, model cards, impact assessment and review by a peer
+Day 4: Datasheets, intended use and per-group performance, risk scores from evidence, and a fairness claim rerun
 
 Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · DS-309
 
@@ -28,15 +28,15 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 *Today*
 
 - **Session 1 · Datasheets**: What a datasheet of a de-identified release must answer, filled from the release log
-- **Session 2 · Model cards**: A model card with intended use, disaggregated results and the fairness criterion it was held to
-- **Session 3 · Impact assessment**: Risks scored on the national framework: likelihood, impact, level, treatment, residual risk and a reviewer
-- **Session 4 · Review by someone else**: A colleague's result rerun from their notebook and data, and the documentation gaps that changed it
+- **Session 2 · Intended use and per-group performance**: Starting from AE-201's model card: the intended and out-of-scope uses, performance by group and intersection with counts and intervals, and the fairness criterion with its cost
+- **Session 3 · Risk scores argued from evidence**: Applying the national framework's scales from FN-106 and the impact assessment from DS-207: each likelihood, impact, treatment and residual risk argued from a measured number
+- **Session 4 · Evidence behind a fairness claim**: A colleague's fairness claim rerun from their notebook and data: what evidence the claim needs, and the undocumented choices that changed it
 
-#### [day4#review-day3] Gender alone shows no gap. Is Ahliya fair?
+#### [day4#review-day3] Gender alone shows no gap. Is the model fair?
 
 *Review of Day 3*
 
-**Question:** The modelling lead reports that eligible women and men are missed at 22.7% and 22.8%. He proposes to close the audit.
+**Question:** The modelling lead reports that eligible women and men are missed at 22.7% and 22.8%, and proposes to close the audit.
 
 - A. Not shown: the intersection of gender and nationality must be checked too
 - B. Yes: equal false negative rates by gender meet equal opportunity
@@ -84,7 +84,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 | Linkage success, before | 99.2% |
 | Suppressed (rule: at most 1%) | 293 |
 | k after treatment · links claimed | 5 · 0 |
-| Largest change: mean income, Northern Borders | -1.01% |
+| Largest change: mean income, Region R10 | -1.01% |
 
 #### [day4#k-needs-context] "k = 5" means little without what it was measured on
 
@@ -132,38 +132,49 @@ Write the datasheet for the de-identified release.
 - [ ] Name what a reader still cannot rerun (2 min)
 - [ ] ✱ Stretch: Add the distribution terms for the researcher: licence, retention and destruction
 
-### Session 2: Model cards
+### Session 2: Intended use and per-group performance
 
-#### [day4#s2] Model cards
+#### [day4#s2] Intended use and per-group performance
 
 *Session 2*
 
-- Write the intended and out-of-scope uses of a model
-- Report disaggregated results with intervals
-- State the fairness criterion and what it costs
+- Write the intended use as a decision, a population and a threshold, and the out-of-scope uses someone will try
+- Report performance by group and intersection with counts and intervals, against the outcome that matters
+- State the fairness criterion, the remaining gap and what the mitigation costs
 
-#### [day4#card-sections] A model card tells a reviewer what the model is for and where it fails
+#### [day4#card-recall] AE-201 wrote a model card; an audit leans on two of its sections
 
-*Mitchell and colleagues, 2019*
+*Recap from AE-201*
 
-- **Model details** and **intended use**
-- **Metrics**: which, against what outcome
-- **Quantitative analyses**: results by group, with intervals
-- **Fairness**: the criterion, the mitigation, its cost
-- **Out-of-scope uses** and **caveats**
+- Model details, metrics, caveats: as in AE-201
+- **Intended use**: the decision, the population, the threshold
+- **Per-group performance**: groups and intersections, with counts and intervals
+- Plus a **fairness** section: the criterion, the gap, the cost
 
-- **Ahliya today.** No card: only a validation report the audit could not reproduce.
+- **The model today.** No card: only a validation report the audit could not reproduce.
+
+#### [day4#intended-use] State the decision, the population and the threshold, not a purpose
+
+*Intended use*
+
+| Part | The screening model |
+| --- | --- |
+| **Decision supported** | the order in which officers review applications; every decision is an officer's |
+| **Population** | applicants to this housing support programme, all regions, applications of 2023 to 2026 |
+| **Threshold** | 0.5 marks "likely eligible"; a lower score never declines without review |
+
+> **What goes wrong.** "Supports eligibility decisions." Every later use fits that sentence, including the ones the audit warns against.
 
 #### [day4#which-accuracy] Report accuracy against what really happened, not against officers
 
 *Metrics against the right outcome*
 
-- **88.1%** validation report: agreement with officers in Riyadh and Makkah
+- **88.1%** validation report: agreement with officers in Regions R12 and R08
 - **84.8%** the card: against the reviewed outcome of 12,000 applications
 
 > **What goes wrong.** Copying the vendor's number into the card. It measured agreement with biased labels, in two regions.
 
-#### [day4#results-table] The results table includes the intersection, with counts and intervals
+#### [day4#results-table] Per-group performance includes the intersection, with counts and intervals
 
 *Quantitative analyses*
 
@@ -171,8 +182,17 @@ Write the datasheet for the de-identified release.
 | --- | --- | --- | --- |
 | Women · Men | 2,413 · 3,928 | 22.7% · 22.8% | overlap |
 | Women, non-Saudi | 295 | 29.8% | 24.9 to 35.3 |
-| Qassim | 282 | 31.6% | 26.4 to 37.2 |
+| Region R11 | 282 | 31.6% | 26.4 to 37.2 |
 | Men, non-Saudi | 216 | 26.9% | 21.4 to 33.1 |
+
+#### [day4#per-group-limits] Turn the table into limits a user can act on
+
+*Per-group performance, for the user*
+
+- **61% · 21%** eligible applicants scored below 0.5 when income is missing · when it is recorded (332 · 6,009 eligible)
+- **65%** of eligible self-employed applicants scored below 0.5 (774 eligible)
+
+> The card says when not to rely on the score, in the terms an officer sees on the screen: missing income, self-employment.
 
 #### [day4#card-fairness] State the criterion, the gap, the mitigation, and what it costs
 
@@ -192,7 +212,7 @@ Held to equal opportunity: equal false negative rates, because the harmful error
 - Scoring applications for **another programme**
 - Ranking applicants against each other for a **fixed budget**
 
-- **Caveats.** Trained on historical decisions. Measurement bias in self-employed income, historical bias on family homes, labelling bias in one office, a feedback loop through auto-declines.
+- **Caveats.** Trained on officers' past decisions. Weaker when income is missing and for the self-employed; validated originally in two regions only.
 
 #### [day4#check-card] A card that passes every section check
 
@@ -205,11 +225,11 @@ Held to equal opportunity: equal false negative rates, because the harmful error
 - C. It hides the largest gap, which is in gender by nationality
 - D. The gap is not closed, so the card cannot be filed
 
-#### [day4#lab-4-2] The model card of Ahliya
+#### [day4#lab-4-2] The screening model's intended use and per-group results
 
 Lab 4.2 · 25 min
 
-Write a model card with disaggregated results and intended use.
+Write the intended-use and per-group performance sections of the screening model's card, with the fairness criterion and its cost.
 
 [D4_2_write_model_card.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D4_2_write_model_card.ipynb)
 
@@ -220,44 +240,40 @@ Write a model card with disaggregated results and intended use.
 - [ ] Run the card check (3 min)
 - [ ] ✱ Stretch: Write a one-paragraph summary of the card for applicants
 
-### Session 3: Impact assessment
+### Session 3: Risk scores argued from evidence
 
-#### [day4#s3] Impact assessment
+#### [day4#s3] Risk scores argued from evidence
 
 *Session 3*
 
-- Score a risk's likelihood and impact on the national framework's scales
-- Choose a treatment and score the residual risk
+- Argue a risk's likelihood and impact from a measured number: k, epsilon, a measured disparity
+- Choose a treatment and score the residual risk from a new measurement
 - Name a human reviewer for every high risk
 
-#### [day4#risk-cycle] Identify, assess, treat, monitor: and assess again after treatment
+#### [day4#risk-recall] The national framework scores likelihood and impact from 1 to 4
 
-*National AI Risk Management Framework*
-
-1. **1 · Identify** the risk, who is affected, the evidence
-2. **2 · Assess** likelihood × impact, a level and a band
-3. **3 · Treat** avoid, mitigate, transfer or accept
-4. **4 · Monitor** the residual risk, its owner, its reviewer
-
-#### [day4#risk-scales] Two scores from 1 to 4, and their product is the level
-
-*The scales*
+*Recap from FN-106*
 
 | Score | Likelihood | Impact |
 | --- | --- | --- |
-| 1 | Rare | Low: limited, contained quickly |
-| 2 | Unlikely | Medium: tangible, contained in reasonable time |
-| 3 | Likely | High: substantial, needs an organisational response |
-| 4 | Almost certain | Catastrophic: severe, wide, possibly irreversible |
+| 1 · 2 | rare · unlikely | low · medium |
+| 3 · 4 | likely · almost certain | high · catastrophic |
 
-Bands: 1 to 2 low · 3 to 6 medium · 8 to 12 high · 16 catastrophic.
+Level = likelihood × impact. Bands: 1 to 2 low · 3 to 6 medium · 8 to 12 high · 16 catastrophic.
+
+#### [day4#pia-recall] The privacy impact assessment needs the numbers this course measured
+
+*Recap from DS-207*
+
+- **DS-207 set up.** When the Implementing Regulation requires an assessment, and what it contains.
+- **This session supplies.** k and links after treatment, epsilon and its error, an attacker's success, a measured disparity.
 
 #### [day4#argue-from-evidence] Argue every score from a measured number
 
 *A score needs a reason*
 
 - **R2 · wrongful declines.** Likelihood 4: it is happening now, 30% of eligible non-Saudi women declined. Impact 3: support delayed or lost. **Level 12, high.**
-- **R4 · the synthetic file.** Likelihood 2: only a regeneration with another setting copies rows. Impact 3: leaf one copied 92.8%. **Level 6, medium.**
+- **R4 · the statistics service.** Likelihood 3: two allowed queries recovered 20 of 20 decisions. Impact 3: a decision on support disclosed. **Level 9, high.**
 
 > **What goes wrong.** Scores by feeling, then adjusted until the table looks balanced. The register check in Lab 4.3 rejects a reason with no number in it.
 
@@ -269,8 +285,8 @@ Bands: 1 to 2 low · 3 to 6 medium · 8 to 12 high · 16 catastrophic.
 | --- | --- | --- | --- |
 | R1 re-identification | 9 high | k of five, agreement, destruction | 3 |
 | R2 wrongful declines | 12 high | officer review, verified income | 6 |
-| R3 dashboard budget | 6 | yearly ledger, margins shown | 4 |
-| R4 synthetic file | 6 | leakage tests as a release gate | 3 |
+| R3 dashboard misread | 6 | expected error printed beside each count | 4 |
+| R4 statistics service | 9 high | noise on every answer, repeats answered the same | 3 |
 
 #### [day4#human-reviewer] Every risk has an owner; every high risk also has a human reviewer
 
@@ -278,7 +294,7 @@ Bands: 1 to 2 low · 3 to 6 medium · 8 to 12 high · 16 catastrophic.
 
 - **Owner**: runs the treatment and reports on it
 - **Reviewer**: independent of the owner, signs the residual risk
-- At Yusr: R1 and R2 go to **the internal auditor**
+- At the fund: R1, R2 and R4 go to **the internal auditor**
 
 - **Accepting a high risk.** Not a data scientist's decision. The register check rejects "accept" on a high band.
 
@@ -286,7 +302,7 @@ Bands: 1 to 2 low · 3 to 6 medium · 8 to 12 high · 16 catastrophic.
 
 *Checkpoint*
 
-**Question:** The data scientist scores R2's likelihood as 2, "unlikely", because officers can overturn Ahliya. The audit measured 1,444 of 6,341 eligible applicants declined by the screen.
+**Question:** The data scientist scores R2's likelihood as 2, "unlikely", because officers can overturn the model. The audit measured 1,444 of 6,341 eligible applicants declined by the screen.
 
 - A. 2 is right, since officers review every decision
 - B. 4: the harm is measured now, without an effective control
@@ -308,34 +324,36 @@ Score four risks on the national framework's likelihood and impact matrix and pr
 - [ ] Run the register check (4 min)
 - [ ] ✱ Stretch: Add a fifth risk from your own audit and score it
 
-### Session 4: Review by someone else
+### Session 4: Evidence behind a fairness claim
 
-#### [day4#s4] Review by someone else
+#### [day4#s4] Evidence behind a fairness claim
 
 *Session 4*
 
-- Rerun a colleague's result from their notebook and data
-- Find the undocumented choices that change a number
-- Record documentation gaps that a reviewer can act on
+- List the evidence a fairness claim must carry: metric, groups, threshold, rows, labels, interval and seed
+- Rerun a colleague's claim and find the undocumented choices that change it
+- Record gaps that the author can act on, and state the corrected claim
 
-#### [day4#rerun-evidence] A result counts when someone else can rerun it and get the same number
+#### [day4#claim-evidence] A fairness claim is a number, and seven choices behind it
 
-*Reproducibility as evidence*
+*What a fairness claim must carry*
 
-- The **code** and the **data**, as used
-- A **pinned environment**: uv.lock in this course
-- Every **seed**, every threshold, every filter
-- A **log** of the run that was reported
+| Evidence | Example for the screening model |
+| --- | --- |
+| Metric and groups | FNR, women against men |
+| Threshold | 0.5, the deployed one |
+| Rows and labels | all 12,000 reviewed applications; the reviewed outcome |
+| Interval and seed | bootstrap of 1,000 resamples, seed 309 |
 
-- **The capstone.** The assessor picks a slice and you recompute one disparity live, from your repository.
+> A claim that leaves one of these out can be rerun exactly and still be wrong.
 
-#### [day4#peer-claim] "Ahliya misses eligible men more often than eligible women"
+#### [day4#peer-claim] "The screening model misses eligible men more often than eligible women"
 
 *Lab 4.4, the peer's result*
 
 **15.7% · 18.6%** claimed FNR, women · men; gap -2.9 points
 
-- **The README says.** "I used Ahliya's threshold and the scored test set. The interval is a bootstrap."
+- **The README says.** "I used the model's threshold and the scored test set. The interval is a bootstrap."
 
 The code reproduces the claim exactly. Day 3 found 22.7% and 22.8%.
 
@@ -367,7 +385,7 @@ The code reproduces the claim exactly. Day 3 found 22.7% and 22.8%.
 Prompt for Review, corrected result:
 
 ```text
-On all 12,000 reviewed applications at Ahliya's threshold of 0.5, the false negative rate is 0.227 for women and 0.228 for men (gap -0.002, 95% bootstrap interval -0.020 to +0.018, seed 309).
+On all 12,000 reviewed applications at the model's threshold of 0.5, the false negative rate is 0.227 for women and 0.228 for men (gap -0.002, 95% bootstrap interval -0.020 to +0.018, seed 309).
 ```
 
 #### [day4#check-review] Which gap explains the different number?
@@ -381,11 +399,11 @@ On all 12,000 reviewed applications at Ahliya's threshold of 0.5, the false nega
 - C. The threshold of 0.45, because it differs from the documented 0.5
 - D. A different pandas version on the peer's machine
 
-#### [day4#lab-4-4] Rerun a peer's result
+#### [day4#lab-4-4] Rerun a fairness claim
 
 Lab 4.4 · 25 min
 
-Rerun one result from a peer's day 2 or day 3 notebook and record the documentation gaps.
+Rerun a peer's fairness claim from their notebook and data, find the choices that move it and state the corrected claim.
 
 [D4_4_rerun_one_result.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-309/blob/main/labs/D4_4_rerun_one_result.ipynb)
 
@@ -402,13 +420,13 @@ Rerun one result from a peer's day 2 or day 3 notebook and record the documentat
 
 - **From the log.** Datasheet and card numbers trace to the approved run, with their limits stated.
 - **From the evidence.** Likelihood and impact argued from measured numbers; a reviewer for every high risk.
-- **Rerun.** A filter nobody documented flipped a peer's conclusion.
+- **Rerun the claim.** A filter nobody documented flipped a peer's fairness claim.
 
-#### [day4#next] The release pack for the Sabeel Scholarship Fund
+#### [day4#next] The release pack for a scholarship fund
 
 *Next · Capstone*
 
 - A treated extract with its release log
-- A fairness audit with intervals, a datasheet, a model card and an impact assessment
+- A fairness audit with a review schedule, a datasheet, a model card and risk scores from evidence
 - A public repository whose README says how to rerun every number
 - Ten minutes: the assessor picks a slice and you recompute one disparity live
