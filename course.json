@@ -922,6 +922,10 @@
           "url": "https://csrc.nist.gov/pubs/sp/800/38/g/r1/2pd"
         },
         {
+          "title": "Brown, Cai and DasGupta, Interval Estimation for a Binomial Proportion (Statistical Science, 2001)",
+          "url": "https://doi.org/10.1214/ss/1009213286"
+        },
+        {
           "title": "Kleinberg, Mullainathan and Raghavan, Inherent Trade-Offs in the Fair Determination of Risk Scores",
           "url": "https://arxiv.org/abs/1609.05807"
         },

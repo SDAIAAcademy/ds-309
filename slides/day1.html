@@ -31,7 +31,7 @@
 <section class="slide" id="the-case" data-label="Case study">
   <div class="kicker">One case all week</div>
   <h2>A housing support fund and its screening model</h2>
-  <p class="lead">A fictional public fund that screens applications for housing support (the case organisation). Its <b>eligibility screening model</b> (<span class="ar">نموذج فرز الأهلية</span>) scores each application before an officer decides.</p>
+  <p class="lead">A fictional public fund that screens applications for housing support (the case organisation). Its <b>eligibility screening model</b> (<span class="ar">نموذج فرز الاستحقاق</span>) scores each application before an officer decides.</p>
   <div class="cols cols-3 gap-s mt-s">
     <div class="card c-teal flat"><h4>A researcher's request</h4><p class="small mb0">A university researcher asks for row-level data on household size, income and approval.</p></div>
     <div class="card c-cyan flat"><h4>Publications and a test copy</h4><p class="small mb0">District counts for a public dashboard, and a masked copy for the developers of a new case system.</p></div>
@@ -66,7 +66,7 @@ uv run jupyter lab</code></pre>
   <div class="kicker">Recap from DS-207</div>
   <h2>The law decides what may leave; this course measures what still identifies</h2>
   <div class="cols cols-3 gap-s">
-    <div class="card c-teal flat"><h4>Purpose</h4><p class="small mb0">Data collected to decide support is used for that, or for a compatible purpose under the rules.</p></div>
+    <div class="card c-teal flat"><h4>Purpose</h4><p class="small mb0">Data collected to decide support is used for that; another purpose only in the cases the law lists (PDPL Art. 10).</p></div>
     <div class="card c-cyan flat"><h4>Minimum necessary</h4><p class="small mb0">Each field that leaves has a reason tied to the purpose.</p></div>
     <div class="card c-coral flat"><h4>Still personal</h4><p class="small mb0">DS-207: a pseudonymised extract is still personal data.</p></div>
   </div>
@@ -83,7 +83,7 @@ uv run jupyter lab</code></pre>
     <tr><td><b>Sensitive attribute</b></td><td>What an attacker wants to learn</td><td>income, social security, disability in the household, the fund's decision</td></tr>
     <tr><td><b>Free text</b></td><td>Can hold any of the above</td><td>the officers' case notes</td></tr>
   </table>
-  <aside class="notes"><p>Ask: is the applicant number a direct identifier? Most say no because it is not a name. It is: inside the fund it opens the whole file, and outside it is a key to it. The four tags are the ones of Lab 1.1. Sensitive here is used in the disclosure-control sense (what harms the person if learnt); the PDPL's own list of sensitive data is narrower, so do not equate the two.</p></aside>
+  <aside class="notes"><p>Ask: is the applicant number a direct identifier? Most say no because it is not a name. It is: inside the fund it opens the whole file, and outside it is a key to it. The four tags are the ones of Lab 1.1. Sensitive here is used in the disclosure-control sense (what harms the person if learnt); the PDPL's sensitive data is a fixed list of its own (health, credit and location data among others), so do not equate the two.</p></aside>
 </section>
 
 <section class="slide" id="quasi-test" data-lo="LO1" data-label="Quasi test">

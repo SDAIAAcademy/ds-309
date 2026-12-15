@@ -403,7 +403,7 @@ ask(district == "DG-05", women, non-Saudi, born before 1966)
     <div class="stat center"><div class="big">324</div><div class="lbl">masked national identifiers equal another applicant's real one: the range is shared</div></div>
   </div>
   <div class="callout tip mt">Reserve a test range wherever the format allows, and check for look-alikes where it does not.</div>
-  <aside class="notes"><p>A permutation over the whole seven-digit range must land some masked values on real ones: 60,000 values in nine million gives about 0.5%, and Lab 2.4 counts 324. Inside the test system that is harmless, since the key maps them to different people, but a tester who looks one up in production finds a real applicant. For the fund's own numbers the fund sets the format, so it can reserve a range.</p></aside>
+  <aside class="notes"><p>A permutation of the ten million seven-digit values must land some masked values on real ones: with 60,000 real values in ten million, about 0.6% of masked values, some 360, are expected to hit one, and Lab 2.4 counts 324. Inside the test system that is harmless, since the key maps them to different people, but a tester who looks one up in production finds a real applicant. For the fund's own numbers the fund sets the format, so it can reserve a range.</p></aside>
 </section>
 
 <section class="slide" id="verify-masked-copy" data-lo="LO4" data-label="Verify">
@@ -497,7 +497,7 @@ ask(district == "DG-05", women, non-Saudi, born before 1966)
     <li>Fairness metrics for the screening model by gender, region and nationality, with intervals, and one intersection</li>
     <li>Two fairness criteria that cannot both hold, and how to choose</li>
     <li>Two mitigations and their cost, then a year of output reviews after release</li>
-    <li>Before tomorrow: recall how a Wilson interval for a proportion is computed (AE-201)</li>
+    <li>Before tomorrow: recall how AE-201 read a model's errors by slice, with counts and intervals</li>
   </ul>
   <aside class="notes"><p>Day 3 uses a different reference state: 12,000 applications scored by the screening model and reviewed in full. Nothing from today is needed.</p></aside>
 </section>

@@ -40,13 +40,34 @@
   <h2>AE-201 read a model's errors by slice; here every slice gets the fairness metrics</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>Every rate gets a <b>Wilson interval</b> and its count</li>
+      <li>Every rate gets an <b>interval</b> and its count</li>
       <li>A rate from 2,413 eligible women is precise; from 4, a guess</li>
       <li>New today: four metrics per slice, one per fairness criterion, and a gap with its own interval</li>
     </ul>
     <div class="card c-teal"><h4>Same 50% rate</h4><p class="small mb0">From 200 eligible: 43% to 57%. From 4 eligible: 15% to 85%.</p></div>
   </div>
-  <aside class="notes"><p>One slide only: AE-201 taught errors by slice with counts and intervals. The two example intervals are computed with the Wilson formula in fund.py (U.wilson). The point for today is that a fairness criterion is a statement about one metric being equal across groups, so the audit computes the metric for every group before it argues about criteria.</p></aside>
+  <aside class="notes"><p>One slide only: AE-201 taught errors by slice with counts and bootstrap intervals. The two example intervals are Wilson intervals, the closed form for one proportion that the next slide teaches. The point for today is that a fairness criterion is a statement about one metric being equal across groups, so the audit computes the metric for every group before it argues about criteria.</p></aside>
+</section>
+
+<section class="slide" id="wilson" data-lo="LO5" data-label="Wilson interval">
+  <div class="kicker">The interval for a rate</div>
+  <h2>Small groups need the Wilson interval, not the estimate plus or minus two standard errors</h2>
+  <div class="cols cols-2">
+    <pre class="code s" data-file="python"><code class="language-python">def wilson(k, n, z=1.96):
+    p = k / n
+    centre = (p + z*z / (2*n)) / (1 + z*z / n)
+    half = (z / (1 + z*z / n)) * math.sqrt(
+        p * (1 - p) / n + z*z / (4*n*n))
+    return centre - half, centre + half</code></pre>
+    <table class="t small">
+      <tr><th>Missed of eligible</th><th class="num">p ± 1.96 SE</th><th class="num">Wilson</th></tr>
+      <tr><td>100 of 200</td><td class="num">43 to 57%</td><td class="num">43 to 57%</td></tr>
+      <tr class="hl"><td>3 of 4</td><td class="num">33 to 117%</td><td class="num">30 to 95%</td></tr>
+      <tr class="hl"><td>0 of 8</td><td class="num">0 to 0%</td><td class="num">0 to 32%</td></tr>
+    </table>
+  </div>
+  <div class="callout tip mt"><b>Why.</b> The simple interval leaves 0 to 100% and shrinks to nothing at 0 or n; Wilson stays inside and keeps its coverage near 95% for small counts.</div>
+  <aside class="notes"><p>AE-201 put intervals on slice errors by resampling rows (the bootstrap). For a single proportion there is a closed form, and today's labs use it: U.wilson in fund.py is the five lines on the left; statsmodels gives the same with proportion_confint(k, n, method="wilson"). The estimate plus or minus 1.96 standard errors (the Wald interval) is fine for 100 of 200, but for 3 of 4 it runs past 100%, and for 0 of 8 its standard error is zero, so it claims a certainty no one has. Wilson's centre is pulled towards one half by z squared over 2n, which is why it never leaves 0 to 1. Its coverage stays close to 95% for small counts, where the Wald interval falls well short. Newcombe's interval for a gap between two groups, used later in this session, is built from the two groups' Wilson intervals. Sources: Wilson (1927); Brown, Cai and DasGupta, Interval Estimation for a Binomial Proportion (2001); Newcombe (1998).</p></aside>
 </section>
 
 <section class="slide" id="three-criteria" data-lo="LO5" data-label="Four criteria">
@@ -172,7 +193,7 @@
   <h2>At one threshold, misses are equal and selection is not</h2>
   <table class="t small">
     <tr><th>Threshold 0.5 for all</th><th class="num">Selection</th><th class="num">FNR</th><th class="num">Precision</th></tr>
-    <tr><td>Women</td><td class="num">50.1%</td><td class="num">22.7%</td><td class="num">92.3%</td></tr>
+    <tr><td>Women</td><td class="num">50.0%</td><td class="num">22.7%</td><td class="num">92.3%</td></tr>
     <tr><td>Men</td><td class="num">40.9%</td><td class="num">22.8%</td><td class="num">93.0%</td></tr>
     <tr class="hl"><td>Gap</td><td class="num">+9.1 pts</td><td class="num">-0.2 pts</td><td class="num">-0.7 pts</td></tr>
   </table>
@@ -298,7 +319,7 @@
     <tr><td>Q3</td><td class="num">85</td><td class="num">35.3%</td><td class="num">26.0 to 45.9</td></tr>
     <tr class="hl"><td>Q4 (Apr to Jun 2026)</td><td class="num">96</td><td class="num">52.1%</td><td class="num">42.2 to 61.8</td></tr>
   </table>
-  <p class="small mt-s">50 per group a month gives about ±10 points a quarter; ±5 needs about 190.</p>
+  <p class="small mt-s">50 per group a month gives about ±10 points a quarter; ±5 needs about 190 a month.</p>
   <aside class="notes"><p>Lab 3.3, tasks 4 and 5. Selection rates cannot show a miss: only a full review of applications drawn by lot, whatever their score, can. The sample is per group, so the small groups get enough cases; a sample proportional to size would give non-Saudi women a handful a month. The stretch shows that 20 a month cannot separate Q4 from Q1.</p></aside>
 </section>
 
