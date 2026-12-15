@@ -146,6 +146,7 @@ Each line is a capability; the examples are interchangeable.
 - [Denning, Denning and Schwartz, The tracker: a threat to statistical database security (ACM Transactions on Database Systems, 1979)](https://dl.acm.org/doi/10.1145/320064.320069)
 - [Desai, Ritchie and Welpton, Five Safes: designing data access for research (UWE Bristol, 2016)](https://uwe-repository.worktribe.com/output/914745)
 - [NIST SP 800-38G Rev. 1, Methods for Format-Preserving Encryption (draft)](https://csrc.nist.gov/pubs/sp/800/38/g/r1/2pd)
+- [Brown, Cai and DasGupta, Interval Estimation for a Binomial Proportion (Statistical Science, 2001)](https://doi.org/10.1214/ss/1009213286)
 - [Kleinberg, Mullainathan and Raghavan, Inherent Trade-Offs in the Fair Determination of Risk Scores](https://arxiv.org/abs/1609.05807)
 - [Kamiran and Calders, Data preprocessing techniques for classification without discrimination (Knowledge and Information Systems, 2012)](https://link.springer.com/article/10.1007/s10115-011-0463-8)
 - [Hardt, Price and Srebro, Equality of Opportunity in Supervised Learning](https://arxiv.org/abs/1610.02413)

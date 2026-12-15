@@ -51,7 +51,7 @@
 
 <section class="slide" id="wilson" data-lo="LO5" data-label="Wilson interval">
   <div class="kicker">The interval for a rate</div>
-  <h2>Small groups need the Wilson interval, not the estimate plus or minus two standard errors</h2>
+  <h2>For a small group, use the Wilson interval, not the rate ± 2 standard errors</h2>
   <div class="cols cols-2">
     <pre class="code s" data-file="python"><code class="language-python">def wilson(k, n, z=1.96):
     p = k / n
@@ -66,7 +66,7 @@
       <tr class="hl"><td>0 of 8</td><td class="num">0 to 0%</td><td class="num">0 to 32%</td></tr>
     </table>
   </div>
-  <div class="callout tip mt"><b>Why.</b> The simple interval leaves 0 to 100% and shrinks to nothing at 0 or n; Wilson stays inside and keeps its coverage near 95% for small counts.</div>
+  <div class="callout tip mt"><b>Why.</b> Wilson stays inside 0 to 100%, even for small counts.</div>
   <aside class="notes"><p>AE-201 put intervals on slice errors by resampling rows (the bootstrap). For a single proportion there is a closed form, and today's labs use it: U.wilson in fund.py is the five lines on the left; statsmodels gives the same with proportion_confint(k, n, method="wilson"). The estimate plus or minus 1.96 standard errors (the Wald interval) is fine for 100 of 200, but for 3 of 4 it runs past 100%, and for 0 of 8 its standard error is zero, so it claims a certainty no one has. Wilson's centre is pulled towards one half by z squared over 2n, which is why it never leaves 0 to 1. Its coverage stays close to 95% for small counts, where the Wald interval falls well short. Newcombe's interval for a gap between two groups, used later in this session, is built from the two groups' Wilson intervals. Sources: Wilson (1927); Brown, Cai and DasGupta, Interval Estimation for a Binomial Proportion (2001); Newcombe (1998).</p></aside>
 </section>
 
