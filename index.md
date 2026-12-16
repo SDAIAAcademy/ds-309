@@ -212,4 +212,4 @@ A release pack for a second synthetic case (a scholarship allocation model): tre
 
 SDAIA Academy · Data Science Track · Responsible Data Science: Privacy, Fairness and Documentation
 
-Course version 2027.3.0 · engine 1.0.5 · built 2026-12-15 · commit 74fdc0b
+Course version 2027.3.0 · engine 1.1.1 · built 2026-12-15 · commit 74fdc0b

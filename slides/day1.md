@@ -89,6 +89,8 @@ uv run jupyter lab
 - Write detection rules for the fund's own identifier formats in fields and free text
 - Measure a detector's recall and precision on a labelled sample before trusting it
 
+Course map: Day 1 of 4, session 1 of 4
+
 #### [day1#pdpl-recap] The law decides what may leave; this course measures what still identifies
 
 *Recap from DS-207*
@@ -218,6 +220,8 @@ Tag each applicant field by identifiability, then write and measure detection ru
 - Measure what a control costs the analysis before choosing it
 - Name the agreements, settings and output checks a control needs around it, and the risk that remains
 
+Course map: Day 1 of 4, session 2 of 4
+
 #### [day1#release-recall] Classification and secondary use set the conditions; this session chooses the control
 
 *Recap from FN-106 and DS-207*
@@ -318,6 +322,8 @@ Choose a control for five releases, price aggregation on three candidate tables,
 - Run a linkage on quasi-identifiers and measure its success
 - Name what a successful link discloses
 
+Course map: Day 1 of 4, session 3 of 4
+
 #### [day1#linkage-attack] A linkage attack joins the release to a file that has names
 
 *How a release without names is re-identified*
@@ -405,6 +411,8 @@ Re-identify applicants by linking a release to a synthetic public register.
 - Compute equivalence classes, uniqueness and k for a release
 - Compare candidate releases by record-level risk
 - Explain why k alone misses attribute disclosure
+
+Course map: Day 1 of 4, session 4 of 4
 
 #### [day1#equivalence-class] An equivalence class is everyone who looks the same on the quasi-identifiers
 

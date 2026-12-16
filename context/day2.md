@@ -53,6 +53,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Suppress the records that stay below k
 - Measure the utility cost on key statistics
 
+Course map: Day 2 of 4, session 1 of 4
+
 #### [day2#hierarchies] Each quasi-identifier climbs its own hierarchy, one level at a time
 
 *Generalisation*
@@ -157,6 +159,8 @@ Reach k of at least five and measure the change in three key statistics.
 - State what the differential privacy promise covers and what it does not
 - Add calibrated noise to counts with a library
 - Measure the error that a budget costs
+
+Course map: Day 2 of 4, session 2 of 4
 
 #### [day2#dp-promise] The output barely depends on whether any one person is in the data
 
@@ -265,6 +269,8 @@ Release district counts at three budgets and plot the error.
 - Recover one person's value from two answers that each pass a minimum-group rule
 - Audit a new query or release against every earlier one for differences below the threshold
 - Compare fixed tables, rounding and noise as defences by what each stops and what it costs
+
+Course map: Day 2 of 4, session 3 of 4
 
 #### [day2#query-service] Ask about any group of ten or more, and the service answers
 
@@ -390,6 +396,8 @@ Recover applicants' decisions from the fund's statistics service through pairs o
 - Mask identifiers with a keyed, deterministic replacement that keeps format, check digit and joins
 - Verify a masked copy: validators pass, joins hold, no original value remains
 - Measure an output filter's recall and precision on seeded outputs, and choose to block or redact
+
+Course map: Day 2 of 4, session 4 of 4
 
 #### [day2#test-copy-request] A test copy must pass the validators and keep the joins, with no real identifier
 

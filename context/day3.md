@@ -53,6 +53,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Slice by an intersection of two attributes and mark the cells too small to read
 - Report each criterion's gap with its interval, without overclaiming
 
+Course map: Day 3 of 4, session 1 of 4
+
 #### [day3#two-errors] For a support decision, the two errors do different harm
 
 *What an audit counts*
@@ -197,6 +199,8 @@ Compute four fairness metrics by gender, region and nationality with intervals, 
 - Force one criterion with group thresholds and measure what the others do
 - Choose a criterion from the harm of each kind of error
 
+Course map: Day 3 of 4, session 2 of 4
+
 #### [day3#base-rates-differ] Eligibility is more common among women applicants than among men
 
 *The fact that forces a choice*
@@ -278,6 +282,8 @@ Show two fairness criteria conflicting on the test set and choose one.
 - Set a schedule of output reviews by group, with a trigger that tells a real change from noise
 - Size an audit sample drawn by lot so that error rates by group can be read
 - Write what the users of a score are trained on: intended use, per-group limits and when not to rely on it
+
+Course map: Day 3 of 4, session 3 of 4
 
 #### [day3#audit-is-one-day] The audit was one day; the model decides every day
 
@@ -390,6 +396,8 @@ Run a year of monthly output reviews on the screening model's deployment records
 - Apply reweighting before training
 - Apply group thresholds after training
 - Compare accuracy and disparity, and recommend
+
+Course map: Day 3 of 4, session 4 of 4
 
 #### [day3#three-points] You can act before training, during it, or after it
 

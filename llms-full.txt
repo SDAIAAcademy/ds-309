@@ -105,6 +105,8 @@ uv run jupyter lab
 - Write detection rules for the fund's own identifier formats in fields and free text
 - Measure a detector's recall and precision on a labelled sample before trusting it
 
+Course map: Day 1 of 4, session 1 of 4
+
 #### [day1#pdpl-recap] The law decides what may leave; this course measures what still identifies
 
 *Recap from DS-207*
@@ -234,6 +236,8 @@ Tag each applicant field by identifiability, then write and measure detection ru
 - Measure what a control costs the analysis before choosing it
 - Name the agreements, settings and output checks a control needs around it, and the risk that remains
 
+Course map: Day 1 of 4, session 2 of 4
+
 #### [day1#release-recall] Classification and secondary use set the conditions; this session chooses the control
 
 *Recap from FN-106 and DS-207*
@@ -334,6 +338,8 @@ Choose a control for five releases, price aggregation on three candidate tables,
 - Run a linkage on quasi-identifiers and measure its success
 - Name what a successful link discloses
 
+Course map: Day 1 of 4, session 3 of 4
+
 #### [day1#linkage-attack] A linkage attack joins the release to a file that has names
 
 *How a release without names is re-identified*
@@ -421,6 +427,8 @@ Re-identify applicants by linking a release to a synthetic public register.
 - Compute equivalence classes, uniqueness and k for a release
 - Compare candidate releases by record-level risk
 - Explain why k alone misses attribute disclosure
+
+Course map: Day 1 of 4, session 4 of 4
 
 #### [day1#equivalence-class] An equivalence class is everyone who looks the same on the quasi-identifiers
 
@@ -568,6 +576,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Suppress the records that stay below k
 - Measure the utility cost on key statistics
 
+Course map: Day 2 of 4, session 1 of 4
+
 #### [day2#hierarchies] Each quasi-identifier climbs its own hierarchy, one level at a time
 
 *Generalisation*
@@ -672,6 +682,8 @@ Reach k of at least five and measure the change in three key statistics.
 - State what the differential privacy promise covers and what it does not
 - Add calibrated noise to counts with a library
 - Measure the error that a budget costs
+
+Course map: Day 2 of 4, session 2 of 4
 
 #### [day2#dp-promise] The output barely depends on whether any one person is in the data
 
@@ -780,6 +792,8 @@ Release district counts at three budgets and plot the error.
 - Recover one person's value from two answers that each pass a minimum-group rule
 - Audit a new query or release against every earlier one for differences below the threshold
 - Compare fixed tables, rounding and noise as defences by what each stops and what it costs
+
+Course map: Day 2 of 4, session 3 of 4
 
 #### [day2#query-service] Ask about any group of ten or more, and the service answers
 
@@ -905,6 +919,8 @@ Recover applicants' decisions from the fund's statistics service through pairs o
 - Mask identifiers with a keyed, deterministic replacement that keeps format, check digit and joins
 - Verify a masked copy: validators pass, joins hold, no original value remains
 - Measure an output filter's recall and precision on seeded outputs, and choose to block or redact
+
+Course map: Day 2 of 4, session 4 of 4
 
 #### [day2#test-copy-request] A test copy must pass the validators and keep the joins, with no real identifier
 
@@ -1065,6 +1081,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Slice by an intersection of two attributes and mark the cells too small to read
 - Report each criterion's gap with its interval, without overclaiming
 
+Course map: Day 3 of 4, session 1 of 4
+
 #### [day3#two-errors] For a support decision, the two errors do different harm
 
 *What an audit counts*
@@ -1209,6 +1227,8 @@ Compute four fairness metrics by gender, region and nationality with intervals, 
 - Force one criterion with group thresholds and measure what the others do
 - Choose a criterion from the harm of each kind of error
 
+Course map: Day 3 of 4, session 2 of 4
+
 #### [day3#base-rates-differ] Eligibility is more common among women applicants than among men
 
 *The fact that forces a choice*
@@ -1290,6 +1310,8 @@ Show two fairness criteria conflicting on the test set and choose one.
 - Set a schedule of output reviews by group, with a trigger that tells a real change from noise
 - Size an audit sample drawn by lot so that error rates by group can be read
 - Write what the users of a score are trained on: intended use, per-group limits and when not to rely on it
+
+Course map: Day 3 of 4, session 3 of 4
 
 #### [day3#audit-is-one-day] The audit was one day; the model decides every day
 
@@ -1402,6 +1424,8 @@ Run a year of monthly output reviews on the screening model's deployment records
 - Apply reweighting before training
 - Apply group thresholds after training
 - Compare accuracy and disparity, and recommend
+
+Course map: Day 3 of 4, session 4 of 4
 
 #### [day3#three-points] You can act before training, during it, or after it
 
@@ -1544,6 +1568,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Fill each answer from a log, not from memory
 - Test a datasheet for completeness
 
+Course map: Day 4 of 4, session 1 of 4
+
 #### [day4#why-document] A file without its documentation invites the wrong use
 
 *What a recipient cannot see*
@@ -1632,6 +1658,8 @@ Write the datasheet for the de-identified release.
 - Write the intended use as a decision, a population and a threshold, and the out-of-scope uses someone will try
 - Report performance by group and intersection with counts and intervals, against the outcome that matters
 - State the fairness criterion, the remaining gap and what the mitigation costs
+
+Course map: Day 4 of 4, session 2 of 4
 
 #### [day4#card-recall] AE-201 wrote a model card; an audit leans on two of its sections
 
@@ -1741,6 +1769,8 @@ Write the intended-use and per-group performance sections of the screening model
 - Choose a treatment and score the residual risk from a new measurement
 - Name a human reviewer for every high risk
 
+Course map: Day 4 of 4, session 3 of 4
+
 #### [day4#risk-recall] The national framework scores likelihood and impact from 1 to 4
 
 *Recap from FN-106*
@@ -1824,6 +1854,8 @@ Score four risks on the national framework's likelihood and impact matrix and pr
 - List the evidence a fairness claim must carry: metric, groups, threshold, rows, labels, interval and seed
 - Rerun a colleague's claim and find the undocumented choices that change it
 - Record gaps that the author can act on, and state the corrected claim
+
+Course map: Day 4 of 4, session 4 of 4
 
 #### [day4#claim-evidence] A fairness claim is a number, and seven choices behind it
 

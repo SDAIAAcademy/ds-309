@@ -53,6 +53,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Fill each answer from a log, not from memory
 - Test a datasheet for completeness
 
+Course map: Day 4 of 4, session 1 of 4
+
 #### [day4#why-document] A file without its documentation invites the wrong use
 
 *What a recipient cannot see*
@@ -141,6 +143,8 @@ Write the datasheet for the de-identified release.
 - Write the intended use as a decision, a population and a threshold, and the out-of-scope uses someone will try
 - Report performance by group and intersection with counts and intervals, against the outcome that matters
 - State the fairness criterion, the remaining gap and what the mitigation costs
+
+Course map: Day 4 of 4, session 2 of 4
 
 #### [day4#card-recall] AE-201 wrote a model card; an audit leans on two of its sections
 
@@ -250,6 +254,8 @@ Write the intended-use and per-group performance sections of the screening model
 - Choose a treatment and score the residual risk from a new measurement
 - Name a human reviewer for every high risk
 
+Course map: Day 4 of 4, session 3 of 4
+
 #### [day4#risk-recall] The national framework scores likelihood and impact from 1 to 4
 
 *Recap from FN-106*
@@ -333,6 +339,8 @@ Score four risks on the national framework's likelihood and impact matrix and pr
 - List the evidence a fairness claim must carry: metric, groups, threshold, rows, labels, interval and seed
 - Rerun a colleague's claim and find the undocumented choices that change it
 - Record gaps that the author can act on, and state the corrected claim
+
+Course map: Day 4 of 4, session 4 of 4
 
 #### [day4#claim-evidence] A fairness claim is a number, and seven choices behind it
 
