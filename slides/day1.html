@@ -1,31 +1,31 @@
 <!-- ======================= OPENING ======================= -->
 <section class="slide title" id="title" data-auto="title">
-  <aside class="notes"><p>Welcome the room. Ask two questions by show of hands: who has shared a row-level extract with someone outside their team, and who has been asked whether a model treats groups fairly. This is a 300-level course: participants train classifiers and read errors by slice with intervals already (AE-201), and they know the PDPL principles, minimisation and small-cell rules from DS-207. Day 1 recaps those in a slide each and spends its time on detection, release controls, linkage and measured risk.</p></aside>
+  <aside class="notes"><p>Welcome the room. Ask two questions by show of hands: who has shared a row-level extract with someone outside their team, and who has been asked whether a model treats groups fairly. This is a 300-level course: people arrive able to train a classifier and to compute an error rate with its interval. The few other ideas the course rests on get one line each at the start of Session 1.</p></aside>
 </section>
 
 <section class="slide" id="four-days-one-release" data-label="The course">
   <div class="kicker">The course at a glance</div>
   <h2>Four days take one release through every check it needs</h2>
   <div class="cols cols-4 gap-s">
-    <div class="card c-teal"><h4>Day 1 · Find</h4><p class="small mb0">Identifiers and the fund's own formats, release controls, linkage, measured risk.</p></div>
-    <div class="card c-cyan"><h4>Day 2 · Reduce</h4><p class="small mb0">Generalisation, differential privacy, differencing attacks, masking and output filters.</p></div>
-    <div class="card c-coral"><h4>Day 3 · Audit</h4><p class="small mb0">Fairness metrics, criteria that conflict, two mitigations, reviews after release.</p></div>
-    <div class="card c-purple"><h4>Day 4 · Document</h4><p class="small mb0">Datasheet, intended use by group, risk scores from evidence, a claim rerun.</p></div>
+    <div class="card c-teal frag"><h4>Day 1 · Find</h4><p class="small mb0">What points at a person, and how easily a file without names gives someone away.</p></div>
+    <div class="card c-cyan frag"><h4>Day 2 · Reduce</h4><p class="small mb0">Coarser records, noisy counts, masked test copies, each with its cost.</p></div>
+    <div class="card c-coral frag"><h4>Day 3 · Audit</h4><p class="small mb0">Whether a model fails some groups more often, and how to keep checking.</p></div>
+    <div class="card c-purple frag"><h4>Day 4 · Document</h4><p class="small mb0">What others need to use, judge and rerun the work.</p></div>
   </div>
-  <div class="callout tip mt"><b>Day 5 · Capstone.</b> A release pack for a second case, a scholarship allocation model, in a public repository, reviewed for ten minutes with one disparity recomputed live.</div>
-  <aside class="notes"><p>One sentence per day; do not teach yet. The capstone rubric is privacy 25, fairness audit 25, documentation 20, impact assessment 20, reproducibility 10. Each day builds one part of that pack on the housing support fund's case first, so the capstone is a second pass on new data, not new learning.</p></aside>
+  <div class="callout tip mt frag"><b>Day 5 · Capstone.</b> A release pack for a second case, a scholarship model, reviewed for ten minutes with one result recomputed live.</div>
+  <aside class="notes"><p>Presses 1 to 4: one sentence per day; do not teach yet. Press 5: the capstone. Its rubric is privacy 25, fairness audit 25, documentation 20, impact assessment 20, reproducibility 10. Each day builds one part of that pack on the housing support fund's case first, so the capstone is a second pass on new data, not new learning.</p></aside>
 </section>
 
 <section class="slide" id="how-this-course-works" data-label="How we work">
   <div class="kicker">How this course works</div>
   <h2>Every claim about risk or fairness ends in a measured number</h2>
   <div class="cols cols-3 gap-s">
-    <div class="card c-navy"><h4>Measure, then decide</h4><p class="small mb0">Unique records, linkage success, error against budget, error rates with intervals. A control without a measurement is a hope.</p></div>
-    <div class="card c-teal"><h4>Reference states</h4><p class="small mb0">Every lab starts from supplied files. Nothing depends on an earlier lab, and every exercise has a safety net.</p></div>
-    <div class="card c-coral"><h4>Synthetic data only</h4><p class="small mb0">60,000 invented applicants. Identifiers carry the marker <code>SYN</code>. No lab calls or downloads a model.</p></div>
+    <div class="card c-navy frag"><h4>Measure, then decide</h4><p class="small mb0">A control without a measurement is a hope.</p></div>
+    <div class="card c-teal frag"><h4>Reference states</h4><p class="small mb0">Every lab starts from supplied files, and every exercise has a safety net.</p></div>
+    <div class="card c-coral frag"><h4>Synthetic data only</h4><p class="small mb0">60,000 invented applicants. Identifiers carry the marker <code>SYN</code>. No lab calls or downloads a model.</p></div>
   </div>
-  <div class="callout warn small mt"><b>AI policy.</b> AI off for the supervised check and for Lab 1.1. In the other labs an assistant may explain a method or an error, but it does not produce the audit. In the capstone anything goes, and you defend it live.</div>
-  <aside class="notes"><p>Say the AI policy aloud and why: the supervised check asks participants to tag fields, read a k and pick a fairness criterion without help, and Lab 1.1 is the same skill. The policy comes from the catalog entry. If someone asks which assistant: any chat assistant, used as a tutor.</p></aside>
+  <div class="callout warn small mt frag"><b>AI policy.</b> AI off for the supervised check and for Lab 1.1. In the other labs an assistant may explain a method or an error, but it does not produce the audit. In the capstone anything goes, and you defend it live.</div>
+  <aside class="notes"><p>Presses 1 to 3: the three working rules. Nothing depends on an earlier lab. Press 4: say the AI policy aloud and why: the supervised check has participants tag fields, read a measure of risk and pick a fairness test without help, and Lab 1.1 is the same skill. Any chat assistant will do, used as a tutor.</p></aside>
 </section>
 
 <section class="slide" id="the-case" data-label="Case study">
@@ -33,11 +33,11 @@
   <h2>A housing support fund and its screening model</h2>
   <p class="lead">A fictional public fund that screens applications for housing support (the case organisation). Its <b>eligibility screening model</b> (<span class="ar">نموذج فرز الاستحقاق</span>) scores each application before an officer decides.</p>
   <div class="cols cols-3 gap-s mt-s">
-    <div class="card c-teal flat"><h4>A researcher's request</h4><p class="small mb0">A university researcher asks for row-level data on household size, income and approval.</p></div>
-    <div class="card c-cyan flat"><h4>Publications and a test copy</h4><p class="small mb0">District counts for a public dashboard, and a masked copy for the developers of a new case system.</p></div>
-    <div class="card c-coral flat"><h4>An audit</h4><p class="small mb0">Internal audit asks whether the model misses eligible applicants more often in some groups, and how to keep checking.</p></div>
+    <div class="card c-teal flat frag"><h4>A researcher's request</h4><p class="small mb0">A university researcher asks for row-level data on household size, income and approval.</p></div>
+    <div class="card c-cyan flat frag"><h4>Publications and a test copy</h4><p class="small mb0">District counts for a public dashboard, and a test copy for the developers of a new case system.</p></div>
+    <div class="card c-coral flat frag"><h4>An audit</h4><p class="small mb0">Internal audit asks whether the model misses eligible applicants more often in some groups.</p></div>
   </div>
-  <aside class="notes"><p>The roles, never named: the director of eligibility and support owns the decisions; the data protection officer signs releases; the modelling lead built the screening model; the internal auditor reviews every high risk; participants play the fund's data scientist. All data is generated by labs/prepare_data.py with seed 309. Problems are planted in it; do not reveal them yet.</p></aside>
+  <aside class="notes"><p>Press 1: the request of Day 1 and Day 2. Press 2: the two other releases. Press 3: the audit of Day 3, and how to keep checking afterwards.</p><p>The roles, never named: the director of eligibility and support owns the decisions; the data protection officer signs releases; the modelling lead built the screening model; the internal auditor reviews every high risk; participants play the fund's data scientist. All data is generated by labs/prepare_data.py with seed 309. Problems are planted in it; do not reveal them yet.</p></aside>
 </section>
 
 <section class="slide" id="setup-check" data-label="Setup">
@@ -47,58 +47,64 @@
     <ol class="bullets">
       <li><b>Colab:</b> open a notebook from the course page. Its first cell clones the repository and installs two libraries.</li>
       <li><b>Locally:</b> the commands on the right. A laptop processor is enough; the slowest lab runs in about a minute.</li>
-      <li>Exercises raise an error until you fill them in. The cell after each one supplies a reference result, so the rest of the notebook still runs.</li>
+      <li class="frag">Exercises raise an error until you fill them in. The cell after each one supplies a reference result, so the rest of the notebook still runs.</li>
     </ol>
     <pre class="code s" data-file="terminal (local option)"><code class="language-bash">git clone https://github.com/SDAIAAcademy/ds-309
 cd ds-309/labs
 uv sync
 uv run jupyter lab</code></pre>
   </div>
-  <aside class="notes"><p>Have everyone open Lab 1.1 now and run its first two cells. Common failures: a corporate proxy that blocks github.com (use Colab), and on Windows a deep folder path that breaks the virtual environment (set UV_PROJECT_ENVIRONMENT to a short folder before uv sync). The data files are committed, so nothing is downloaded beyond the libraries.</p></aside>
+  <aside class="notes"><p>Have everyone open Lab 1.1 now and run its first two cells. Press 1: what the errors in the exercises mean. Common failures: a corporate proxy that blocks github.com (use Colab), and on Windows a deep folder path that breaks the virtual environment (set UV_PROJECT_ENVIRONMENT to a short folder before uv sync). The data files are committed, so nothing is downloaded beyond the libraries.</p></aside>
 </section>
 
 <section class="slide" id="agenda" data-auto="agenda"></section>
 
+<section class="slide" id="course-map" data-auto="map">
+  <aside class="notes"><p>Walk the room along the map. Day 1 finds what identifies a person and measures how easily a release gives someone away. Day 2 reduces that risk and prices each control. Day 3 turns from the data to the model's decisions about people. Day 4 writes it all down so that someone else can check it. The capstone repeats the whole line on a second case. The same map returns at the start of every session.</p></aside>
+</section>
+
 <!-- ======================= SESSION 1 ======================= -->
 <section class="slide section" id="s1" data-auto="section" data-session="1" data-label="Session 1 · Finding personal data"></section>
 
-<section class="slide" id="pdpl-recap" data-lo="LO1" data-label="Recap">
-  <div class="kicker">Recap from DS-207</div>
-  <h2>The law decides what may leave; this course measures what still identifies</h2>
-  <div class="cols cols-3 gap-s">
-    <div class="card c-teal flat"><h4>Purpose</h4><p class="small mb0">Data collected to decide support is used for that; another purpose only in the cases the law lists (PDPL Art. 10).</p></div>
-    <div class="card c-cyan flat"><h4>Minimum necessary</h4><p class="small mb0">Each field that leaves has a reason tied to the purpose.</p></div>
-    <div class="card c-coral flat"><h4>Still personal</h4><p class="small mb0">DS-207: a pseudonymised extract is still personal data.</p></div>
-  </div>
-  <aside class="notes"><p>Two minutes only. If the room has not taken DS-207, name the three ideas and move on: the Personal Data Protection Law and its Implementing Regulation are the reference, the General Rules for Secondary Use of Data cover research use, and SDAIA's anonymisation guideline treats pseudonymised data as personal data. This session does the step before any of those decisions: finding every place the personal data sits, including in formats only the fund uses. Sources: PDPL and Implementing Regulation (SDAIA); Personal Data Destruction, Anonymization and Pseudonymisation Guideline (SDAIA, 2024).</p></aside>
+<section class="slide" id="pdpl-recap" data-lo="LO1" data-label="Refresher">
+  <div class="kicker">Before we start</div>
+  <h2>What this course assumes</h2>
+  <ul class="bullets">
+    <li class="frag"><dfn>Personal data</dfn> is any data that could lead to identifying a person, directly or indirectly.</li>
+    <li class="frag">It is used for the purpose it was collected for; another use needs a case the law lists, and only the fields it needs.</li>
+    <li class="frag"><dfn data-term="pseudonymised|pseudonymisation|pseudonymise">Pseudonymised</dfn> data carries a code in place of names. It is still personal data.</li>
+    <li class="frag">A rule's <dfn>recall</dfn> is the share of the true cases it finds; its <dfn>precision</dfn> is the share of its hits that are right.</li>
+  </ul>
+  <p class="xsmall muted mt-s">More depth: DS-207 and AE-201.</p>
+  <aside class="notes"><p>A refresher, not teaching: two minutes. Before each press say only the idea (personal data, purpose, pseudonymised, recall and precision) and let someone explain it in a sentence. Press 1: personal data. Press 2: purpose and the minimum necessary. Press 3: pseudonymised. Press 4: recall and precision.</p><p>The Personal Data Protection Law (PDPL; Article 10 on other purposes) and its Implementing Regulation are the reference, the General Rules for Secondary Use of Data cover research use, and SDAIA's anonymisation guideline treats pseudonymised data as personal data. This session does the step before any of those decisions: finding every place the personal data sits, including in formats only the fund uses. Sources: PDPL and Implementing Regulation (SDAIA); Personal Data Destruction, Anonymization and Pseudonymisation Guideline (SDAIA, 2024).</p></aside>
 </section>
 
-<section class="slide" id="three-kinds-of-field" data-lo="LO1" data-label="Three kinds">
+<section class="slide" id="three-kinds-of-field" data-lo="LO1" data-label="The columns">
   <div class="kicker">Not every field identifies the same way</div>
-  <h2>Direct identifiers, quasi-identifiers and sensitive attributes</h2>
+  <h2>What could a stranger do with each group of columns?</h2>
   <table class="t small">
-    <tr><th>Kind</th><th>What it does</th><th>In the fund's table</th></tr>
-    <tr><td><b>Direct identifier</b></td><td>Points at one person by itself</td><td>national identifier, name, mobile, e-mail, the fund's applicant number</td></tr>
-    <tr><td><b>Quasi-identifier</b></td><td>Points at one person in combination, and someone outside could know it</td><td>birth date, gender, postcode, district, nationality, household size</td></tr>
-    <tr><td><b>Sensitive attribute</b></td><td>What an attacker wants to learn</td><td>income, social security, disability in the household, the fund's decision</td></tr>
-    <tr><td><b>Free text</b></td><td>Can hold any of the above</td><td>the officers' case notes</td></tr>
+    <tr><th>In the fund's table</th><th>What it does</th><th>Kind</th></tr>
+    <tr><td>national identifier, name, mobile, e-mail, applicant number</td><td class="frag" data-frag="a">points at one person by itself</td><td class="frag" data-frag="a"><dfn data-term="direct identifier|direct identifiers">Direct identifier</dfn></td></tr>
+    <tr><td>birth date, gender, postcode, district, nationality, household size</td><td class="frag" data-frag="b">points at one person in combination, and someone outside could know it</td><td class="frag" data-frag="b"><dfn data-term="quasi-identifier|quasi-identifiers">Quasi-identifier</dfn></td></tr>
+    <tr><td>income, social security, disability in the household, the fund's decision</td><td class="frag" data-frag="c">what an attacker wants to learn</td><td class="frag" data-frag="c"><dfn data-term="sensitive attribute|sensitive attributes">Sensitive attribute</dfn></td></tr>
+    <tr><td>the officers' case notes</td><td class="frag" data-frag="d">can hold any of the above</td><td class="frag" data-frag="d">Free text</td></tr>
   </table>
-  <aside class="notes"><p>Ask: is the applicant number a direct identifier? Most say no because it is not a name. It is: inside the fund it opens the whole file, and outside it is a key to it. The four tags are the ones of Lab 1.1. Sensitive here is used in the disclosure-control sense (what harms the person if learnt); the PDPL's sensitive data is a fixed list of its own (health, credit and location data among others), so do not equate the two.</p></aside>
+  <aside class="notes"><p>Take the rows one at a time and ask the heading's question before each press. Press 1: the fund's applicant number sits in this row although it is not a name: inside the fund it opens the whole file. Press 2: no field here is enough alone. Press 3: what the attacker is after. Press 4: free text.</p><p>The four tags are the ones of Lab 1.1. Sensitive here is used in the disclosure-control sense (what harms the person if learnt); the PDPL's sensitive data is a fixed list of its own (health, credit and location data among others), so do not equate the two.</p></aside>
 </section>
 
-<section class="slide" id="quasi-test" data-lo="LO1" data-label="Quasi test">
+<section class="slide" id="quasi-test" data-lo="LO1" data-label="The outsider test">
   <div class="kicker">How to tell a quasi-identifier</div>
   <h2>Ask who outside the fund could already know the value</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>A <b>neighbour</b> knows the postcode and roughly the household size</li>
-      <li>An <b>employer</b> knows the sector and the birth date</li>
-      <li>A <b>public list</b> may hold name, birth date, gender and postcode together</li>
-      <li>If an outsider can know it, an outsider can <b>join on it</b></li>
+      <li class="frag" data-frag="a">A <b>neighbour</b> knows the postcode and roughly the household size</li>
+      <li class="frag" data-frag="a">An <b>employer</b> knows the sector and the birth date</li>
+      <li class="frag" data-frag="b">A <b>public list</b> may hold name, birth date, gender and postcode together</li>
+      <li class="frag" data-frag="c">If an outsider can know it, an outsider can <b>join on it</b></li>
     </ul>
-    <div class="card c-coral"><h4>Three ordinary fields</h4><p class="small mb0">In 1990 United States census data, 87% of people were likely unique on five-digit ZIP code, gender and date of birth.</p></div>
+    <div class="card c-coral frag" data-frag="d"><h4>Three ordinary fields</h4><p class="small mb0">In 1990 United States census data, 87% of people were likely unique on five-digit ZIP code, gender and date of birth.</p></div>
   </div>
-  <aside class="notes"><p>The Sweeney figure is the classic one: 216 million of 248 million people. Do not over-read it for Saudi postcodes; Lab 1.4 measures the same thing on the fund's table, and the result there is even starker. Sources: Sweeney, Simple Demographics Often Identify People Uniquely (2000).</p></aside>
+  <aside class="notes"><p>Press 1: two people who know ordinary facts. Press 2: a list that holds several at once. Press 3: the rule. Then ask: what share of a whole country would be unique on postcode, gender and birth date? Press 4: the figure.</p><p>The Sweeney figure is the classic one: 216 million of 248 million people. Do not over-read it for Saudi postcodes; Lab 1.4 measures the same thing on the fund's table, and the result there is even starker. Source: Sweeney, Simple Demographics Often Identify People Uniquely (2000).</p></aside>
 </section>
 
 <section class="slide" id="notes-hold-identifiers" data-lo="LO1" data-label="Free text">
@@ -110,10 +116,10 @@ uv run jupyter lab</code></pre>
       <div class="prompt s" data-tool="case_note">Spoke to Fulana at the branch; brother handles the file.</div>
       <div class="prompt s" data-tool="case_note">Duplicate file found under SYN5520147.</div>
     </div>
-    <div class="stat center"><div class="big">2,470</div><div class="lbl">of 60,000 notes hold a mobile, a national identifier or a first name (Lab 1.1)</div></div>
+    <div class="stat center frag"><div class="big">2,470</div><div class="lbl">of 60,000 notes hold a mobile, a national identifier or a first name</div></div>
   </div>
-  <div class="callout warn mt"><b>What goes wrong.</b> A pipeline drops the identifier columns and keeps the note "for context". The extract now carries names and numbers in free text.</div>
-  <aside class="notes"><p>The three examples are the three planted patterns. In Lab 1.1 participants find all 2,470 with two regular expressions and the set of first names in the table. Point out that the safe default for free text is to drop it from an extract; redaction tools such as Presidio exist, but a recall below 100% still leaks.</p></aside>
+  <div class="callout warn mt frag"><b>What goes wrong.</b> A pipeline drops the identifier columns and keeps the note "for context". The extract now carries names and numbers in free text.</div>
+  <aside class="notes"><p>Read the three notes. Ask: of the fund's 60,000 notes, how many hold something like this? Press 1: the count from Lab 1.1. Press 2: how it leaks.</p><p>The three examples are the three planted patterns; participants find all 2,470 with two regular expressions and the set of first names in the table. The safe default for free text is to drop it from an extract; redaction tools such as Presidio exist, but a recall below 100% still leaks.</p></aside>
 </section>
 
 <section class="slide" id="fund-formats" data-lo="LO1" data-label="Own formats">
@@ -121,26 +127,26 @@ uv run jupyter lab</code></pre>
   <h2>No off-the-shelf detector knows the fund's own numbers</h2>
   <table class="t small">
     <tr><th>Format</th><th>Example</th><th>Personal data?</th></tr>
-    <tr><td><b>Applicant number</b></td><td><code>YH-029234</code>, also typed <code>YH029234</code></td><td>yes: it opens one person's file</td></tr>
-    <tr><td><b>Case reference</b></td><td><code>YC-2025-057777-0</code>, last digit a check digit</td><td>yes: one person's case</td></tr>
-    <tr><td>Payment batch</td><td><code>YC-2024-688386</code></td><td>no: one number for hundreds of applicants</td></tr>
-    <tr><td>Voucher</td><td><code>YC-2024-123456-7</code></td><td>no, though it has the shape of a case reference</td></tr>
-    <tr><td>Form code</td><td><code>YH-F12</code></td><td>no: a form, not a person</td></tr>
+    <tr><td>Applicant number</td><td><code>YH-029234</code>, also typed <code>YH029234</code></td><td class="frag" data-frag="a">yes: it opens one person's file</td></tr>
+    <tr><td>Case reference</td><td><code>YC-2025-057777-0</code>; the last is a <dfn data-term="check digit|check digits">check digit</dfn>, computed from the others to catch typing errors</td><td class="frag" data-frag="a">yes: one person's case</td></tr>
+    <tr><td>Payment batch</td><td><code>YC-2024-688386</code></td><td class="frag" data-frag="b">no: one number for hundreds of applicants</td></tr>
+    <tr><td>Voucher</td><td><code>YC-2024-123456-7</code></td><td class="frag" data-frag="b">no, though it has the shape of a case reference</td></tr>
+    <tr><td>Form code</td><td><code>YH-F12</code></td><td class="frag" data-frag="b">no: a form, not a person</td></tr>
   </table>
-  <div class="callout tip mt"><b>Start from the fund's own register of formats</b>, not from a library's defaults.</div>
-  <aside class="notes"><p>Generic detectors ship recognisers for e-mail addresses, phone numbers and some national identifier formats; none knows an organisation's internal numbers. Ask the room for their own: employee numbers, ticket numbers, contract references. Every format here belongs to the fictional fund and is defined in labs/prepare_data.py; the check digit uses the Luhn rule, chosen for this course. The course makes no claim about the check digit of any real national identifier.</p></aside>
+  <div class="callout tip mt frag" data-frag="c"><b>Start from the fund's own register of formats</b>, not from a library's defaults.</div>
+  <aside class="notes"><p>Ask of the first two rows, then of the last three: does this number point at one person? Press 1: the two that do. Press 2: the three that do not; the voucher is the trap. Press 3: where to start. Then ask for the room's own formats: employee numbers, ticket numbers, contract references.</p><p>Generic detectors ship recognisers for e-mail addresses, phone numbers and some national identifier formats; none knows an organisation's internal numbers. Every format here belongs to the fictional fund and is defined in labs/prepare_data.py; the check digit uses the Luhn rule, chosen for this course. The course makes no claim about the check digit of any real national identifier.</p></aside>
 </section>
 
 <section class="slide" id="rule-shape-and-check" data-lo="LO1" data-label="Rule parts">
-  <div class="kicker">A detection rule has three parts</div>
-  <h2>Shape, validation and context, each one measured</h2>
+  <div class="kicker">Detection rules</div>
+  <h2>A detection rule has three parts, and each one can be measured</h2>
   <div class="cols cols-3 gap-s">
-    <div class="card c-teal"><h4>Shape</h4><p class="small mb0">A pattern, <code>\bYH-?\d{6}\b</code>, that tolerates the variants officers type.</p></div>
-    <div class="card c-cyan"><h4>Validation</h4><p class="small mb0">A test the value must pass, such as the case reference's check digit.</p></div>
-    <div class="card c-purple"><h4>Context</h4><p class="small mb0">Words nearby that raise confidence: "case", "file", "appeal".</p></div>
+    <div class="card c-teal frag"><h4>Shape</h4><p class="small mb0">A pattern, <code>\bYH-?\d{6}\b</code>, that tolerates the variants officers type.</p></div>
+    <div class="card c-cyan frag"><h4>Validation</h4><p class="small mb0">A test the value must pass, such as the case reference's check digit.</p></div>
+    <div class="card c-purple frag"><h4>Context</h4><p class="small mb0">Words nearby that raise confidence: "case", "file", "appeal".</p></div>
   </div>
-  <div class="callout warn mt"><b>Each part trades recall against precision.</b> A check digit removes look-alikes and also drops the references an officer mistyped.</div>
-  <aside class="notes"><p>The Luhn rule: from the right, double every second digit, subtract 9 from any result above 9, and add everything including the check digit; a valid number gives a multiple of 10. A random digit passes one time in ten, so a check digit removes about nine look-alikes in ten. Presidio's pattern recognisers have the same three parts: a regular expression, an optional validation function and context words that raise the score. Source: Presidio documentation.</p></aside>
+  <div class="callout warn mt frag"><b>Each part trades recall against precision.</b> A check digit removes look-alikes and also drops the references an officer mistyped.</div>
+  <aside class="notes"><p>Press 1: shape; point at the optional hyphen. Press 2: validation. Press 3: context. Press 4: the price of each part.</p><p>The Luhn rule: from the right, double every second digit, subtract 9 from any result above 9, and add everything including the check digit; a valid number gives a multiple of 10. A random digit passes one time in ten, so a check digit removes about nine look-alikes in ten. Presidio's pattern recognisers have the same three parts: a regular expression, an optional validation function and context words that raise the score. Source: Presidio documentation.</p></aside>
 </section>
 
 <section class="slide" id="measure-a-detector" data-lo="LO1" data-label="Measure">
@@ -148,13 +154,12 @@ uv run jupyter lab</code></pre>
   <h2>1,500 notes labelled by an officer decide which rule to use</h2>
   <table class="t small">
     <tr><th>Rule</th><th>Recall</th><th>Precision</th></tr>
-    <tr><td>Applicant number, hyphen required</td><td>77.7%</td><td>100%</td></tr>
-    <tr class="hl"><td>Applicant number, hyphen optional</td><td>100%</td><td>100%</td></tr>
-    <tr><td>Case reference, shape only</td><td>100%</td><td>71.5%</td></tr>
-    <tr><td>Case reference, shape and check digit</td><td>94.5%</td><td>95.1%</td></tr>
+    <tr><td>Applicant number, hyphen required</td><td class="frag" data-frag="a">77.7%</td><td class="frag" data-frag="a">100%</td></tr>
+    <tr><td>Applicant number, hyphen optional</td><td class="frag" data-frag="b">100%</td><td class="frag" data-frag="b">100%</td></tr>
+    <tr><td>Case reference, shape only</td><td class="frag" data-frag="c">100%</td><td class="frag" data-frag="c">71.5%</td></tr>
+    <tr><td>Case reference, shape and check digit</td><td class="frag" data-frag="d">94.5%</td><td class="frag" data-frag="d">95.1%</td></tr>
   </table>
-  <p class="small mt-s">Recall: notes found ÷ notes that hold it. Precision: right hits ÷ all hits.</p>
-  <aside class="notes"><p>Numbers from Lab 1.1. The strict applicant rule misses the 65 numbers typed without a hyphen. The shape-only case rule flags 123 notes that hold only a voucher; the check digit lets 15 vouchers through by chance and loses 17 mistyped references. Label a random sample large enough to put an interval on recall: a few hundred notes that hold the format. If a rule will run on new kinds of text, label a sample of those too.</p></aside>
+  <aside class="notes"><p>Ask: what share of the applicant numbers does the first rule find? Press 1: it misses the 65 numbers typed without a hyphen. Press 2: one optional character repairs it. Ask: of the notes the shape-only rule flags, what share really hold a case reference? Press 3: it flags 123 notes that hold only a voucher. Press 4: the check digit lets 15 vouchers through by chance and loses 17 mistyped references.</p><p>Numbers from Lab 1.1. Label a random sample large enough to put an interval on recall: a few hundred notes that hold the format. If a rule will run on new kinds of text, label a sample of those too.</p></aside>
 </section>
 
 <section class="slide" id="check-detector" data-lo="LO1" data-label="Checkpoint">
@@ -180,14 +185,15 @@ uv run jupyter lab</code></pre>
 <!-- ======================= SESSION 2 ======================= -->
 <section class="slide section" id="s2" data-auto="section" data-session="2"></section>
 
-<section class="slide" id="release-recall" data-lo="LO1" data-label="Recap">
-  <div class="kicker">Recap from FN-106 and DS-207</div>
-  <h2>Classification and secondary use set the conditions; this session chooses the control</h2>
+<section class="slide" id="release-recall" data-lo="LO1" data-label="Before a release">
+  <div class="kicker">Before a release</div>
+  <h2>The rules say whether data may leave, not in what form</h2>
   <div class="cols cols-2 gap-s">
-    <div class="card c-teal flat"><h4>Classification (FN-106)</h4><p class="small mb0">The level follows the impact of disclosure. Removing names does not lower it while people can still be singled out.</p></div>
-    <div class="card c-cyan flat"><h4>Secondary use (DS-207)</h4><p class="small mb0">A legitimate purpose, the minimum necessary, and a request approved by the researcher's institution.</p></div>
+    <div class="card c-teal flat frag"><h4>How sensitive is it?</h4><p class="small mb0">The level follows the impact of disclosure: the fund's table is Restricted. Removing names does not lower it while people can still be singled out.</p></div>
+    <div class="card c-cyan flat frag"><h4>What is it for?</h4><p class="small mb0">A legitimate purpose, the minimum necessary, and a request approved by the researcher's institution.</p></div>
   </div>
-  <aside class="notes"><p>One slide, two minutes. The applicant table and the research extract are both Restricted under the Data Classification Policy, and the research extract may leave only under the General Rules for Secondary Use of Data. Neither rule says how to treat the data; that is the control, and choosing it by what it guarantees and what it costs is this session. Sources: Data Classification Policy (National Data Management Office, SDAIA); General Rules for Secondary Use of Data (SDAIA).</p></aside>
+  <div class="callout tip mt frag"><b>In what form</b> is the job of a release control: a treatment applied before data leaves, with a guarantee and a cost.</div>
+  <aside class="notes"><p>Two minutes. Press 1: classification. Press 2: secondary use. Press 3: what is left for this session.</p><p>The applicant table and the research extract are both Restricted under the Data Classification Policy, and the research extract may leave only under the General Rules for Secondary Use of Data. Depth on the first is in FN-106, on the second in DS-207; these lines are all the room needs. Sources: Data Classification Policy (National Data Management Office, SDAIA); General Rules for Secondary Use of Data (SDAIA).</p></aside>
 </section>
 
 <section class="slide" id="five-controls" data-lo="LO1" data-label="Five controls">
@@ -195,68 +201,65 @@ uv run jupyter lab</code></pre>
   <h2>Five controls, each with a different guarantee</h2>
   <table class="t small">
     <tr><th>Control</th><th>What it guarantees</th><th>What defeats it</th></tr>
-    <tr><td><b>Pseudonymisation</b></td><td>a code in place of direct identifiers; still personal data</td><td>the key, or the quasi-identifiers left beside the code</td></tr>
-    <tr><td><b>De-identification</b></td><td>each record hides among at least k on the chosen fields</td><td>uniform classes; fields nobody chose</td></tr>
-    <tr><td><b>Aggregation</b></td><td>no row-level data; no cell below a threshold</td><td>two tables that differ by a few people</td></tr>
-    <tr><td><b>Differential privacy</b></td><td>a bound on what any one person changes</td><td>more releases, each spending more</td></tr>
-    <tr><td><b>Format-preserving masking</b></td><td>look-alike identifiers that keep format and joins</td><td>the key; rare combinations of other fields</td></tr>
+    <tr class="frag"><td>Pseudonymisation</td><td>a code in place of direct identifiers</td><td>the key, or the quasi-identifiers left beside the code</td></tr>
+    <tr class="frag"><td><dfn data-term="de-identification|de-identified|de-identify">De-identification</dfn></td><td>each record looks like several others on the chosen fields</td><td>look-alikes that share a secret; fields nobody chose</td></tr>
+    <tr class="frag"><td>Aggregation</td><td>counts, not rows; counts under a minimum are left out (<dfn data-term="suppression|suppress|suppressed">suppression</dfn>)</td><td>two tables that differ by a few people</td></tr>
+    <tr class="frag"><td><dfn>Differential privacy</dfn></td><td>noise on each answer limits what any one person changes</td><td>more releases, each spending more</td></tr>
+    <tr class="frag"><td><dfn>Format-preserving masking</dfn></td><td>look-alike identifiers that keep format and joins</td><td>the key; rare combinations of other fields</td></tr>
   </table>
-  <aside class="notes"><p>This table is the backbone of LO1 and of task 2 of Lab 1.2. Ask which guarantee does not depend on what the attacker knows: only differential privacy's. k holds only for the fields chosen as quasi-identifiers; a threshold holds only for one table at a time (Session 2.3); masking holds only while the key stays apart (Session 2.4). Synthetic data is a sixth control, taught in DS-405.</p></aside>
+  <aside class="notes"><p>One press per control: say what it guarantees, then what defeats it. Press 1: pseudonymisation. Press 2: de-identification. Press 3: aggregation. Press 4: differential privacy; its guarantee alone does not depend on what the attacker knows. Press 5: masking.</p><p>This table is the backbone of LO1 and of task 2 of Lab 1.2. A minimum holds only for one table at a time (Session 2.3); masking holds only while the key stays apart (Session 2.4). Synthetic data is a sixth control, taught in DS-405.</p></aside>
 </section>
 
 <section class="slide" id="measured-cost" data-lo="LO1" data-label="Cost">
   <div class="kicker">Price a control on your own data</div>
   <h2>Each control costs the analysis something you can measure</h2>
   <table class="t small">
-    <tr><th>Control</th><th>Measured cost on the fund's data</th><th>Lab</th></tr>
-    <tr><td>De-identification to k = 5</td><td>birth date in five-year bands, 293 records suppressed</td><td>2.1</td></tr>
-    <tr><td>Aggregation at 10, district by gender by nationality</td><td>43 of 235 cells, 184 approved applicants</td><td>1.2</td></tr>
-    <tr><td>Differential privacy at epsilon 0.5</td><td>a mean error of 1.92 applicants per district</td><td>2.2</td></tr>
-    <tr><td>Format-preserving masking</td><td>none to the test system; a key to guard</td><td>2.4</td></tr>
+    <tr><th>Control</th><th>Measured cost on the fund's data</th></tr>
+    <tr><td>De-identification</td><td class="frag" data-frag="a">coarser birth dates and places, 0.49% of records suppressed</td></tr>
+    <tr><td>Aggregation with a minimum of 10, district by gender by nationality</td><td class="frag" data-frag="b">43 of 235 cells, 184 approved applicants</td></tr>
+    <tr><td>Differential privacy at <dfn>epsilon</dfn> 0.5 (the noise setting: smaller means more noise)</td><td class="frag" data-frag="c">a mean error of 1.92 applicants per district</td></tr>
+    <tr><td>Format-preserving masking</td><td class="frag" data-frag="d">none to the test system; a key to guard</td></tr>
   </table>
-  <aside class="notes"><p>Each figure comes from a lab of this course, so participants will reproduce every one of them. Pseudonymisation costs the analysis almost nothing, which is why it is used so often, and also why it guarantees so little. The point: a control is chosen after its cost is measured on the data in hand, not from a table of general pros and cons.</p></aside>
+  <aside class="notes"><p>Ask before each press: what does the analysis lose? Press 1: de-identification (Lab 2.1). Press 2: ask how many of the 235 cells go before showing it (Lab 1.2). Press 3: noise (Lab 2.2). Press 4: masking (Lab 2.4).</p><p>Participants will reproduce every one of these figures. Pseudonymisation costs the analysis almost nothing, which is why it is used so often, and also why it guarantees so little. The point: a control is chosen after its cost is measured on the data in hand, not from a table of general pros and cons.</p></aside>
 </section>
 
-<section class="slide" id="cost-lands-on-small-groups" data-lo="LO1" data-label="Who pays">
-  <div class="kicker">Who pays the cost</div>
-  <h2>A threshold's cost lands on the smallest groups</h2>
+<section class="slide" id="cost-lands-on-small-groups" data-lo="LO1" data-label="Who is missing">
+  <div class="kicker">A minimum of 10 per count</div>
+  <h2>Who disappears when small counts are suppressed?</h2>
+  <p class="lead">Approved applicants by district, gender and nationality: under 1% of them disappear.</p>
   <div class="cols cols-3 gap-s">
-    <div class="stat center"><div class="big">0%</div><div class="lbl">of approved Saudi applicants lost at a threshold of 10</div></div>
-    <div class="stat center"><div class="big">6.7%</div><div class="lbl">of approved non-Saudi women lost</div></div>
-    <div class="stat center"><div class="big">12.5%</div><div class="lbl">of approved non-Saudi men lost</div></div>
+    <div class="stat center frag"><div class="big">0%</div><div class="lbl">of approved Saudi applicants lost</div></div>
+    <div class="stat center frag"><div class="big">6.7%</div><div class="lbl">of approved non-Saudi women lost</div></div>
+    <div class="stat center frag"><div class="big">12.5%</div><div class="lbl">of approved non-Saudi men lost</div></div>
   </div>
-  <div class="callout warn mt">Overall, under 1% of approved applicants disappear. The groups a fairness audit most needs (Day 3) lose the most.</div>
-  <aside class="notes"><p>From Lab 1.2, task 3: the table of approved applicants by district, gender and nationality. All 43 suppressed cells are non-Saudi applicants. Ask: if Day 3's audit used this published table, which group's error rates could it not read? The answer is the reason a privacy control and a fairness audit are designed together.</p></aside>
+  <div class="callout warn mt frag">The cost lands on the smallest groups: the ones a fairness audit most needs.</div>
+  <aside class="notes"><p>Ask the heading, and let the room commit to a group. Press 1: Saudi applicants lose nobody. Press 2: non-Saudi women. Press 3: non-Saudi men. Press 4: the pattern.</p><p>From Lab 1.2, task 3. All 43 suppressed cells are non-Saudi applicants. A Day 3 audit made from this published table could not read their error rates: a privacy control and a fairness audit are designed together.</p></aside>
 </section>
 
-<section class="slide" id="five-safes" data-lo="LO1" data-label="Five Safes">
-  <div class="kicker">The control is one of five safeguards</div>
-  <h2>Data is one safe; projects, people, settings and outputs are the others</h2>
+<section class="slide" id="five-safes" data-lo="LO1" data-label="Around the data">
+  <div class="kicker">Safeguards around a release</div>
+  <h2>Beyond the treated data, what else must hold for the university study?</h2>
   <table class="t small">
-    <tr><th>Safe</th><th>For the university study (R2)</th></tr>
-    <tr><td><b>Projects</b></td><td>a stated research purpose, approved by the institution</td></tr>
-    <tr><td><b>People</b></td><td>named researchers bound by an agreement that forbids linking</td></tr>
-    <tr><td><b>Settings</b></td><td>where the data is used: the university's server, or the fund's own</td></tr>
-    <tr class="hl"><td><b>Data</b></td><td>de-identified to k = 5, measured</td></tr>
-    <tr><td><b>Outputs</b></td><td>tables checked for small cells before publication</td></tr>
+    <tr><th>Safe</th><th>For the university study</th></tr>
+    <tr><td>Data</td><td>de-identified, with the risk left measured</td></tr>
+    <tr class="frag" data-frag="a"><td>Projects</td><td>a stated research purpose, approved by the institution</td></tr>
+    <tr class="frag" data-frag="b"><td>People</td><td>named researchers bound by an agreement that forbids linking</td></tr>
+    <tr class="frag" data-frag="c"><td>Settings</td><td>where the data is used: the university's server, or the fund's own</td></tr>
+    <tr class="frag" data-frag="d"><td>Outputs</td><td>tables checked for small cells before publication</td></tr>
   </table>
-  <aside class="notes"><p>The Five Safes framework comes from research data centres. A weak data control can be offset by a strong setting: when k = 5 costs the study too much detail, the alternative is to keep the data at the fund and let the researcher work there, with outputs checked. Source: Desai, Ritchie and Welpton, Five Safes: designing data access for research (2016).</p></aside>
+  <p class="small mt-s frag" data-frag="e">Together they are the <dfn>Five Safes</dfn>: a strong one can offset a weak one.</p>
+  <aside class="notes"><p>Ask the heading; collect answers before each press. Press 1: the project. Press 2: the people. Press 3: the place. Press 4: what comes out. Press 5: the name.</p><p>The framework comes from research data centres. When de-identification costs the study too much detail, the alternative is to keep the data at the fund and let the researcher work there, with outputs checked. Source: Desai, Ritchie and Welpton, Five Safes: designing data access for research (2016).</p></aside>
 </section>
 
 <section class="slide" id="match-control" data-lo="LO1" data-label="Match">
   <div class="kicker">Fit the control to the release</div>
-  <h2>The use decides the control, and the control decides the risk left</h2>
-  <div class="cols cols-2">
-    <ul class="bullets">
-      <li>Follow one applicant over years inside the fund: <b>pseudonymisation</b></li>
-      <li>Row-level records for an approved study: <b>de-identification</b></li>
-      <li>Once-a-year regional counts: <b>aggregation</b></li>
-      <li>Monthly district counts on a public dashboard: <b>differential privacy</b></li>
-      <li>A test copy for the new case system: <b>format-preserving masking</b></li>
-    </ul>
-    <div class="card c-coral"><h4>Residual risk is part of the answer</h4><p class="small mb0">The yearly table can be differenced against last year's. The test copy is only as safe as its key.</p></div>
-  </div>
-  <aside class="notes"><p>These are the five releases of Lab 1.2, so do not dwell: participants will write them. The right column is the part most people skip: every control leaves a risk, and the decision table must name it.</p></aside>
+  <h2>The use decides the control, and every control leaves some risk</h2>
+  <table class="t small">
+    <tr><th>Use</th><th>Control</th><th>Risk that remains</th></tr>
+    <tr><td>Follow one applicant over years inside the fund</td><td class="frag" data-frag="a">pseudonymisation</td><td class="frag" data-frag="b">whoever holds the key can undo it</td></tr>
+    <tr><td>Regional counts, published once a year</td><td class="frag" data-frag="c">aggregation</td><td class="frag" data-frag="d">this year's table minus last year's</td></tr>
+  </table>
+  <aside class="notes"><p>Ask of the first row: which of the five controls fits? Press 1: pseudonymisation, because rows must still join across years. Ask: what risk is left? Press 2: the key. Ask the same two questions of the second row. Press 3: aggregation. Press 4: comparing two years.</p><p>These are two of the five releases of Lab 1.2; participants choose the other three. The right column is the part most people skip: the decision table must name the risk that remains.</p></aside>
 </section>
 
 <section class="slide" id="check-control" data-lo="LO1">
@@ -267,12 +270,12 @@ uv run jupyter lab</code></pre>
     <div class="opts">
       <div class="opt" data-why="Thinks a code protects published numbers: pseudonymisation applies to rows, not to counts">Pseudonymise the applicant numbers before counting</div>
       <div class="opt" data-ok>Add calibrated noise to every count, at a stated epsilon</div>
-      <div class="opt" data-why="Assumes suppression holds when repeated: monthly tables with suppressed cells can be differenced against each other">Suppress every count below ten each month</div>
+      <div class="opt" data-why="Assumes suppression holds when repeated: monthly tables with suppressed cells can be compared with each other">Suppress every count below ten each month</div>
       <div class="opt" data-why="Uses a test-data control for a public statistic: masked rows are still personal data">Publish masked rows and let readers count them</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> Differential privacy bounds what any one applicant changes in every release, whatever the reader already knows, and its error can be measured before launch.</div>
+    <div class="callout tip why"><b>Why.</b> Differential privacy limits what any one applicant changes in every release, whatever the reader already knows, and its error can be measured before launch.</div>
   </div>
-  <aside class="notes"><p>Answer B. C is the tempting one; it is what many dashboards do. Ask what happens when this month's suppressed cell can be recovered from the regional total minus the other districts, or from last month's table. Day 2 Sessions 2 and 3 build exactly this release and attack its alternative.</p></aside>
+  <aside class="notes"><p>Answer B. C is the tempting one; it is what many dashboards do. Once the answer is shown, ask what happens when this month's suppressed cell can be recovered from the regional total minus the other districts, or from last month's table. Day 2 Sessions 2 and 3 build exactly this release and attack its alternative.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-1-2" data-auto="lab" data-lab="1.2">
@@ -282,67 +285,70 @@ uv run jupyter lab</code></pre>
 <!-- ======================= SESSION 3 ======================= -->
 <section class="slide section" id="s3" data-auto="section" data-session="3"></section>
 
-<section class="slide" id="linkage-attack" data-lo="LO2" data-label="Linkage">
+<section class="slide" id="linkage-attack" data-lo="LO2" data-label="The join">
   <div class="kicker">How a release without names is re-identified</div>
-  <h2>A linkage attack joins the release to a file that has names</h2>
+  <h2>A <dfn data-term="linkage attack|linkage attacks|linkage">linkage attack</dfn> joins the release to a file that has names</h2>
   <div class="flow">
     <div class="step c-navy"><b>1 · Release</b>study code, birth date, gender, postcode, income, decision</div>
-    <div class="arrow">→</div>
-    <div class="step c-teal"><b>2 · Outside file</b>name, birth date, gender, postcode</div>
-    <div class="arrow">→</div>
-    <div class="step c-cyan"><b>3 · Join</b>on the shared fields</div>
-    <div class="arrow">→</div>
-    <div class="step c-coral"><b>4 · Unique match</b>a name attached to an income and a decision</div>
+    <div class="arrow frag" data-frag="a">→</div>
+    <div class="step c-teal frag" data-frag="a"><b>2 · Outside file</b>name, birth date, gender, postcode</div>
+    <div class="arrow frag" data-frag="b">→</div>
+    <div class="step c-cyan frag" data-frag="b"><b>3 · Join</b>on the shared fields</div>
+    <div class="arrow frag" data-frag="c">→</div>
+    <div class="step c-coral frag" data-frag="c"><b>4 · Unique match</b>a name attached to an income and a decision</div>
   </div>
-  <div class="callout note mt"><b>In the lab.</b> A synthetic volunteers register published online: 9,000 people, 3,000 of whom applied to the fund.</div>
-  <aside class="notes"><p>The attacker does not need the fund's key, only an outside file that shares quasi-identifiers. Ask the room what such files exist in their world: membership lists, alumni lists, professional registers, social media profiles with a birthday. The register in the lab is invented and its overlap with the applicants is known only through a truth key used for scoring.</p></aside>
+  <div class="callout note mt frag" data-frag="d"><b>In our case.</b> A synthetic volunteers register published online: 9,000 people, 3,000 of whom applied to the fund.</div>
+  <aside class="notes"><p>Press 1: the outside file. Press 2: the join. Press 3: the match. Press 4: the register of Lab 1.3.</p><p>The attacker does not need the fund's key, only an outside file that shares quasi-identifiers. Let the room name such files in their world: membership lists, alumni lists, professional registers, social media profiles with a birthday. The register in the lab is invented and its overlap with the applicants is known only through a truth key used for scoring.</p></aside>
 </section>
 
-<section class="slide" id="linkage-result" data-lo="LO2" data-label="It works">
-  <div class="kicker">Lab 1.3, the reference run</div>
-  <h2>Three ordinary fields re-identify 99% of the register's applicants</h2>
+<section class="slide" id="linkage-result" data-lo="LO2" data-label="The attack">
+  <div class="kicker">Birth date, gender and postcode</div>
+  <h2>How many of the register's 3,000 applicants can be named?</h2>
   <div class="cols cols-3 gap-s">
-    <div class="stat center"><div class="big">3,042</div><div class="lbl">register rows with exactly one match</div></div>
-    <div class="stat center"><div class="big">99.2%</div><div class="lbl">of the 3,000 applicants correctly named</div></div>
-    <div class="stat center"><div class="big">97.8%</div><div class="lbl">of claimed links are right</div></div>
+    <div class="stat center frag"><div class="big">3,042</div><div class="lbl">register rows with exactly one match</div></div>
+    <div class="stat center frag"><div class="big">99.2%</div><div class="lbl">of the 3,000 applicants correctly named</div></div>
+    <div class="stat center frag"><div class="big">97.8%</div><div class="lbl">of claimed links are right</div></div>
   </div>
-  <div class="callout warn mt"><b>The 66 wrong links harm people too.</b> Someone who never applied is now believed to be on social security, or declined.</div>
-  <aside class="notes"><p>Numbers from the solution run of Lab 1.3: 2,976 correct of 3,042 claimed links, out of 3,000 applicants in the register. Precision matters: a false link attaches someone else's sensitive values to a real name. Ask how the attacker could know which links are wrong: they cannot, which is why precision is measured with a truth key here and never available in practice.</p></aside>
+  <div class="callout warn mt frag"><b>The 66 wrong links harm people too.</b> Someone who never applied is now believed to be on social security, or declined.</div>
+  <aside class="notes"><p>Ask the heading; take a number from each table. Press 1: the links claimed, slightly more than 3,000. Press 2: the applicants named correctly. Press 3: the share of links that are right. Press 4: the others.</p><p>Numbers from the solution run of Lab 1.3: 2,976 correct of 3,042 claimed links. A false link attaches someone else's sensitive values to a real name. The attacker cannot know which links are wrong: precision is measured here with a truth key that nobody has in practice.</p></aside>
 </section>
 
-<section class="slide" id="what-links-reveal" data-lo="LO2" data-label="Disclosure">
+<section class="slide" id="what-links-reveal" data-lo="LO2" data-label="The harm">
   <div class="kicker">A link is the door, not the harm</div>
   <h2>What the 3,042 named records disclose</h2>
   <div class="bars">
-    <div class="row"><span>Declined by the fund</span><div class="bar c-coral" style="--w:55%"></div><span class="val">1,662</span></div>
-    <div class="row"><span>On social security</span><div class="bar c-amber" style="--w:14%"></div><span class="val">420</span></div>
-    <div class="row"><span>Disability in household</span><div class="bar c-purple" style="--w:9%"></div><span class="val">267</span></div>
+    <div class="row"><span>Declined by the fund</span><div class="bar c-coral frag" data-frag="a" style="--w:55%"></div><span class="val frag" data-frag="a">1,662</span></div>
+    <div class="row"><span>On social security</span><div class="bar c-amber frag" data-frag="b" style="--w:14%"></div><span class="val frag" data-frag="b">420</span></div>
+    <div class="row"><span>Disability in household</span><div class="bar c-purple frag" data-frag="b" style="--w:9%"></div><span class="val frag" data-frag="b">267</span></div>
   </div>
-  <p class="small mt">Plus the exact monthly income of every named person.</p>
-  <aside class="notes"><p>Counts from task 4 of Lab 1.3 on the reference run. Distinguish identity disclosure (this row is Fulana) from attribute disclosure (Fulana is on social security). The second can happen without the first: Session 4 shows a class of five people who all share the same value.</p></aside>
+  <ul class="bullets mt">
+    <li class="frag" data-frag="c">Finding a person's row is <dfn>identity disclosure</dfn></li>
+    <li class="frag" data-frag="d">Learning a sensitive value about them is <dfn>attribute disclosure</dfn></li>
+  </ul>
+  <aside class="notes"><p>Ask: of the 3,042 named people, how many does the attacker now know were declined? Press 1: more than half. Press 2: the two other facts, plus the exact monthly income of every named person. Press 3: the first kind of disclosure (this row is Fulana). Press 4: the second (Fulana is on social security).</p><p>Counts from task 4 of Lab 1.3. The second kind can happen without the first: Session 4 comes back to it.</p></aside>
 </section>
 
-<section class="slide" id="coarser-join" data-lo="LO2" data-label="Coarser">
-  <div class="kicker">The lever that matters most</div>
-  <h2>Coarsening one field cuts the links from 99% to 17%</h2>
+<section class="slide" id="coarser-join" data-lo="LO2" data-label="One field">
+  <div class="kicker">The same attack, one field changed</div>
+  <h2>What if the release held the birth year instead of the birth date?</h2>
   <table class="t small">
     <tr><th>Join on</th><th class="num">Claimed</th><th class="num">Correct</th><th class="num">Success</th><th class="num">Precision</th></tr>
     <tr><td>birth date, gender, postcode</td><td class="num">3,042</td><td class="num">2,976</td><td class="num">99.2%</td><td class="num">97.8%</td></tr>
-    <tr class="hl"><td>birth year, gender, postcode</td><td class="num">1,595</td><td class="num">506</td><td class="num">16.9%</td><td class="num">31.7%</td></tr>
+    <tr><td>birth year, gender, postcode</td><td class="num frag" data-frag="a">1,595</td><td class="num frag" data-frag="a">506</td><td class="num frag" data-frag="a">16.9%</td><td class="num frag" data-frag="a">31.7%</td></tr>
   </table>
-  <div class="callout tip mt"><b>Takeaway.</b> Not zero, and two in three claimed links are now wrong: the attacker can no longer tell which ones to trust. Day 2 finishes the job with a hierarchy and a k.</div>
-  <aside class="notes"><p>From task 5 of Lab 1.3. The birth date carries most of the identifying power because it has about 365 times more values than the year. 16.9% is still far too high for a release; the stretch asks participants to swap postcode for district and see which field does more of the work.</p></aside>
+  <div class="callout tip mt frag" data-frag="b"><b>Takeaway.</b> Not zero, but two in three claimed links are now wrong: the attacker can no longer tell which ones to trust.</div>
+  <aside class="notes"><p>Ask: what share of the 3,000 applicants is still named? Press 1: the second row. Press 2: what the attacker is left with.</p><p>From task 5 of Lab 1.3. The birth date carries most of the identifying power because it has about 365 times more values than the year. 16.9% is still far too high for a release; Day 2 finishes the job. The stretch asks participants to swap postcode for district and see which field does more of the work.</p></aside>
 </section>
 
 <section class="slide" id="background-knowledge" data-lo="LO2" data-label="Who attacks">
   <div class="kicker">Who the attacker is</div>
   <h2>Assume the attacker knows someone who applied</h2>
   <div class="cols cols-3 gap-s">
-    <div class="card c-teal flat"><h4>Prosecutor</h4><p class="small mb0">Knows a specific person is in the release and looks for their row.</p></div>
-    <div class="card c-cyan flat"><h4>Journalist</h4><p class="small mb0">Has an outside file and links whoever links; does not know who applied.</p></div>
-    <div class="card c-coral flat"><h4>Insider</h4><p class="small mb0">A relative or colleague who knows exact values: birth date, household size, sector.</p></div>
+    <div class="card c-cyan flat frag"><h4>Journalist</h4><p class="small mb0">Has an outside file and links whoever links; does not know who applied.</p></div>
+    <div class="card c-teal flat frag"><h4>Prosecutor</h4><p class="small mb0">Knows a specific person is in the release and looks for their row.</p></div>
+    <div class="card c-coral flat frag"><h4>Insider</h4><p class="small mb0">A relative or colleague who knows exact values: birth date, household size, sector.</p></div>
   </div>
-  <aside class="notes"><p>Lab 1.3 played the journalist. The prosecutor is stronger: they already know the person is in the release, so a unique record is a certain hit. Lab 1.4's average risk (one over the class size) is the prosecutor's chance. Plan for the insider when you choose quasi-identifiers: anything a relative knows is a quasi-identifier.</p></aside>
+  <aside class="notes"><p>Three standard names for attackers, weakest first. Press 1: the journalist, the attack we just ran. Press 2: the prosecutor is stronger: they already know the person is in the release, so a unique record is a certain hit. Press 3: plan for the insider when you choose quasi-identifiers: anything a relative knows is one.</p></aside>
 </section>
 
 <section class="slide" id="check-which-field" data-lo="LO2">
@@ -368,36 +374,33 @@ uv run jupyter lab</code></pre>
 <!-- ======================= SESSION 4 ======================= -->
 <section class="slide section" id="s4" data-auto="section" data-session="4"></section>
 
-<section class="slide" id="equivalence-class" data-lo="LO2" data-label="Classes">
+<section class="slide" id="equivalence-class" data-lo="LO2" data-label="Look-alikes">
   <div class="kicker">Risk without an outside file</div>
-  <h2>An equivalence class is everyone who looks the same on the quasi-identifiers</h2>
-  <div class="cols cols-2">
-    <table class="t small">
-      <tr><th>age band</th><th>gender</th><th>region</th><th>nationality</th><th class="num">class size</th></tr>
-      <tr><td>31-40</td><td>F</td><td>Region R12</td><td>Saudi</td><td class="num">1,410</td></tr>
-      <tr><td>41-50</td><td>M</td><td>Region R13</td><td>Saudi</td><td class="num">409</td></tr>
-      <tr class="hl"><td>51-60</td><td>F</td><td>Region R02</td><td>Non-Saudi</td><td class="num">1</td></tr>
-    </table>
-    <ul class="bullets">
-      <li>The <b>class size</b> is how many people a record hides among</li>
-      <li>A class of 1 is a <b>unique</b> record</li>
-      <li>The release's <b>k</b> is its smallest class</li>
-    </ul>
-  </div>
-  <aside class="notes"><p>The highlighted row is one of the seven unique records of release C in Lab 1.4. The two larger class sizes are real too (1,410 and 409 records). A class is defined only by the fields you declared quasi-identifiers: choose them by the outsider test of Session 1.</p></aside>
+  <h2>How many people does a record hide among?</h2>
+  <table class="t small">
+    <tr><th>age band</th><th>gender</th><th>region</th><th>nationality</th><th class="num">people like this</th></tr>
+    <tr><td>31-40</td><td>F</td><td>Region R12</td><td>Saudi</td><td class="num frag" data-frag="a">1,410</td></tr>
+    <tr><td>41-50</td><td>M</td><td>Region R13</td><td>Saudi</td><td class="num frag" data-frag="a">409</td></tr>
+    <tr><td>51-60</td><td>F</td><td>Region R02</td><td>Non-Saudi</td><td class="num frag" data-frag="b">1</td></tr>
+  </table>
+  <ul class="bullets mt-s">
+    <li class="frag" data-frag="c">Everyone who looks the same on the quasi-identifiers forms an <dfn data-term="equivalence class|equivalence classes">equivalence class</dfn>; a class of 1 is a <b>unique</b> record</li>
+    <li class="frag" data-frag="d">The size of the smallest class is the release's <b>k</b>. Setting a minimum for it is <dfn>k-anonymity</dfn></li>
+  </ul>
+  <aside class="notes"><p>Ask of each row: how many of the 60,000 applicants look like this? Press 1: the two large groups. Ask again for the woman in Region R02. Press 2: nobody else. Press 3: the name for such a group. Press 4: the name for the minimum.</p><p>The last row is one of the seven unique records of release C in Lab 1.4; the other sizes are real too. A class is defined only by the fields you declared quasi-identifiers: choose them by the outsider test of Session 1.</p></aside>
 </section>
 
 <section class="slide" id="three-releases-risk" data-lo="LO2" data-label="Three releases">
-  <div class="kicker">Lab 1.4, the reference run</div>
-  <h2>The same 60,000 people, three very different risks</h2>
+  <div class="kicker">Three candidates for the study</div>
+  <h2>How exposed are the same 60,000 people in each release?</h2>
   <table class="t small">
-    <tr><th>Release</th><th>Quasi-identifiers</th><th class="num">Unique</th><th class="num">Below 5</th><th class="num">Average risk</th></tr>
-    <tr><td>A</td><td>birth date, gender, postcode</td><td class="num">59,458</td><td class="num">100%</td><td class="num">0.996</td></tr>
-    <tr><td>B</td><td>birth year, gender, district, nationality</td><td class="num">2,152</td><td class="num">14.3%</td><td class="num">0.129</td></tr>
-    <tr class="hl"><td>C</td><td>age band, gender, region, nationality</td><td class="num">7</td><td class="num">0.1%</td><td class="num">0.004</td></tr>
+    <tr><th>Release</th><th>Quasi-identifiers</th><th class="num">Unique</th><th class="num">In classes below 5</th><th class="num">Average risk</th></tr>
+    <tr><td>A</td><td>birth date, gender, postcode</td><td class="num frag" data-frag="a">59,458</td><td class="num frag" data-frag="a">100%</td><td class="num frag" data-frag="a">0.996</td></tr>
+    <tr><td>B</td><td>birth year, gender, district, nationality</td><td class="num frag" data-frag="b">2,152</td><td class="num frag" data-frag="b">14.3%</td><td class="num frag" data-frag="b">0.129</td></tr>
+    <tr><td>C</td><td>age band, gender, region, nationality</td><td class="num frag" data-frag="c">7</td><td class="num frag" data-frag="c">0.1%</td><td class="num frag" data-frag="c">0.004</td></tr>
   </table>
-  <p class="small mt-s">All three have k = 1.</p>
-  <aside class="notes"><p>From Lab 1.4. Release A is worse than Sweeney's census finding: 99.1% unique, because a fund's applicants are a small population spread over many postcodes. The punchline is the last line: k alone says all three are equally bad. Read unique, below five and average risk together.</p></aside>
+  <p class="small mt-s frag" data-frag="d">All three have k = 1.</p>
+  <aside class="notes"><p>Ask: in release A, how many of the 60,000 are unique? Press 1: nearly all. Press 2: release B. Press 3: release C. Ask: what is k for each of the three? Press 4: the same for all.</p><p>From Lab 1.4. The next slide explains average risk. Release A is worse than Sweeney's census finding: 99.1% unique, because a fund's applicants are a small population spread over many postcodes. k alone says all three are equally bad, so read unique, below five and average risk together.</p></aside>
 </section>
 
 <section class="slide" id="k-is-a-floor" data-lo="LO2" data-label="k">
@@ -405,24 +408,23 @@ uv run jupyter lab</code></pre>
   <h2>k is a floor for the most exposed person, not an average</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li><b>k = 5</b>: every record hides among at least five</li>
-      <li>One unique record makes k = 1 for the whole release</li>
-      <li>Report k with the <b>share below the target</b> and the <b>average risk</b></li>
-      <li>The fund's target in this course: <b>k of at least 5</b></li>
+      <li class="frag" data-frag="a"><b>k = 5</b>: every record hides among at least five; one unique record makes k = 1 for the whole release</li>
+      <li class="frag" data-frag="b">The fund's target in this course: <b>k of at least 5</b></li>
+      <li class="frag" data-frag="c">Report k with the <b>share below the target</b> and the <b>average risk</b></li>
     </ul>
-    <div class="card c-teal"><h4>Average risk</h4><p class="small mb0">The mean of one over the class size: the chance that a prosecutor picks the right record. Release C: 0.004. Its maximum is still 1.</p></div>
+    <div class="card c-teal frag" data-frag="d"><h4>Average risk</h4><p class="small mb0">The mean of one over the class size: the chance that a prosecutor picks the right record. Release C: 0.004. Its maximum is still 1.</p></div>
   </div>
-  <aside class="notes"><p>Why five? It is a common choice, not a law. Write the target and its reason in the release log; Day 4's datasheet asks for it. Some organisations use 10 for health data. The threshold matters less than measuring and reporting it honestly.</p></aside>
+  <aside class="notes"><p>Press 1: what k promises. Press 2: the fund's target. Press 3: what to report beside it. Press 4: how to read the average risk.</p><p>Why five? It is a common choice, not a law. Write the target and its reason in the release log; Day 4's documents use it. Some organisations use 10 for health data. The number matters less than measuring and reporting it honestly.</p></aside>
 </section>
 
-<section class="slide" id="attribute-disclosure" data-lo="LO2" data-label="Uniform classes">
-  <div class="kicker">When k is met and the harm happens anyway</div>
-  <h2>A class of five that all share one value discloses it to anyone who finds the class</h2>
+<section class="slide" id="attribute-disclosure" data-lo="LO2" data-label="One class">
+  <div class="kicker">A neighbour in a class of five</div>
+  <h2>Five people look alike, and all five are on social security</h2>
   <div class="cols cols-2">
-    <div class="card c-coral"><h4>Homogeneity</h4><p class="small mb0">In release B, 661 of 3,241 classes of five or more have a single social security value (Lab 1.4 stretch).</p></div>
-    <div class="card c-purple"><h4>l-diversity</h4><p class="small mb0">Ask every class to hold at least l different values of the sensitive attribute. A partial fix: two values can still be "yes" and "almost yes".</p></div>
+    <div class="card c-coral frag"><h4><dfn>Homogeneity</dfn></h4><p class="small mb0">The whole class shares one value, so k is met and the value is disclosed anyway. In release B: 661 of 3,241 classes of five or more.</p></div>
+    <div class="card c-purple frag"><h4><dfn>l-diversity</dfn></h4><p class="small mb0">Ask every class to hold at least l different values of the sensitive attribute. A partial fix: two values can still be "yes" and "almost yes".</p></div>
   </div>
-  <aside class="notes"><p>This is the limit of k-anonymity that the topic list asks for. The stronger notion, t-closeness, asks each class's distribution of the sensitive value to be close to the whole table's; mention it by name only. Differential privacy (Day 2) is the answer that does not depend on which fields you thought of.</p></aside>
+  <aside class="notes"><p>Ask: you know your neighbour is one of these five, but not which row is his. What have you learnt about him? Press 1: that he is on social security, without finding his row. Press 2: the usual repair and its limit.</p><p>The count is from the stretch of Lab 1.4. The stronger notion, t-closeness, asks each class's distribution of the sensitive value to be close to the whole table's; mention it by name only. Differential privacy (Day 2) is the answer that does not depend on which fields you thought of.</p></aside>
 </section>
 
 <section class="slide" id="tools-for-risk" data-lo="LO2" data-label="Tools">
@@ -435,11 +437,11 @@ k        = sizes.min()
 below_5  = (sizes &lt; 5).mean()
 avg_risk = (1 / sizes).mean()</code></pre>
     <div class="stack">
-      <div class="card c-teal flat"><h4>ARX</h4><p class="small mb0">A desktop and Java tool: hierarchies, k, l, t, risk models and utility.</p></div>
-      <div class="card c-cyan flat"><h4>sdcMicro</h4><p class="small mb0">An R package for statistical disclosure control with risk and utility measures.</p></div>
+      <div class="card c-teal flat frag"><h4>ARX</h4><p class="small mb0">A desktop and Java tool that searches for a treatment and measures risk and detail lost.</p></div>
+      <div class="card c-cyan flat frag"><h4>sdcMicro</h4><p class="small mb0">An R package for statistical disclosure control.</p></div>
     </div>
   </div>
-  <aside class="notes"><p>Five lines are the whole of Lab 1.4's computation. The tools are interchangeable examples of the capability slot "de-identification and disclosure risk"; both were checked on their official pages this month (ARX site; sdcMicro 5.8.2 on CRAN). Sources: ARX data anonymization tool; sdcMicro on CRAN.</p></aside>
+  <aside class="notes"><p>Read the five lines: they are the whole of Lab 1.4's computation. Press 1: ARX. Press 2: sdcMicro. The tools are interchangeable examples; check their current versions before the cohort (sdcMicro was 5.8.2 on CRAN when the course was built). Sources: ARX data anonymization tool; sdcMicro on CRAN.</p></aside>
 </section>
 
 <section class="slide" id="check-k" data-lo="LO2">
@@ -467,11 +469,11 @@ avg_risk = (1 / sizes).mean()</code></pre>
   <div class="kicker">Day 1 · Three things to keep</div>
   <h2>Find the personal data, then measure how identifying it still is</h2>
   <div class="cols cols-3 gap-s">
-    <div class="card c-teal"><h4>Detect, then measure the detector</h4><p class="small mb0">The fund's own formats need their own rules, with recall and precision on a labelled sample.</p></div>
-    <div class="card c-cyan"><h4>No names is not anonymous</h4><p class="small mb0">Three ordinary fields linked 99% of the register's applicants to their income and decision.</p></div>
-    <div class="card c-coral"><h4>Report risk with numbers</h4><p class="small mb0">Unique records, k, the share below five and the average risk, together.</p></div>
+    <div class="card c-teal frag"><h4>Detect, then measure the detector</h4><p class="small mb0">The fund's own formats need their own rules, with recall and precision on a labelled sample.</p></div>
+    <div class="card c-cyan frag"><h4>No names is not anonymous</h4><p class="small mb0">Three ordinary fields linked 99% of the register's applicants to their income and decision.</p></div>
+    <div class="card c-coral frag"><h4>Report risk with numbers</h4><p class="small mb0">Unique records, k, the share below five and the average risk, together.</p></div>
   </div>
-  <aside class="notes"><p>Ask each table for the one number from today they would show the data protection officer. Most will pick 99.2%. Close by noting that every release so far fails the target: Day 2 fixes that and measures what the fix costs.</p></aside>
+  <aside class="notes"><p>Ask each table for the one number from today they would show the data protection officer. Most will pick 99.2%. Press 1: detection. Press 2: linkage. Press 3: risk. Close by noting that every release so far fails the target: Day 2 fixes that and measures what the fix costs.</p></aside>
 </section>
 
 <section class="slide dark" id="next" data-label="Next">
@@ -479,10 +481,10 @@ avg_risk = (1 / sizes).mean()</code></pre>
   <h2>Release with less risk</h2>
   <ul class="bullets">
     <li>Treat release A to k of at least five and measure what the analysis loses</li>
-    <li>Publish district counts with differential privacy, at three budgets</li>
-    <li>Beat a minimum-group rule by differencing, then defend it</li>
-    <li>Mask a test copy that keeps formats and joins, and measure an output filter</li>
-    <li>Before tomorrow: rerun Lab 1.4 if it did not finish; Lab 2.1 starts from the supplied release</li>
+    <li>Publish district counts with differential privacy</li>
+    <li>Attack the fund's statistics service, then defend it</li>
+    <li>Mask a test copy and check what leaves the fund</li>
+    <li>Before tomorrow: rerun Lab 1.4 if it did not finish</li>
   </ul>
   <aside class="notes"><p>No preparation is required beyond a working environment. Remind participants that every Day 2 lab starts from supplied files.</p></aside>
 </section>
