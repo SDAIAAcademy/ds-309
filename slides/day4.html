@@ -24,32 +24,35 @@
 <!-- ======================= SESSION 1 ======================= -->
 <section class="slide section" id="s1" data-auto="section" data-session="1"></section>
 
-<section class="slide" id="why-document" data-lo="LO6" data-label="Why">
-  <div class="kicker">What a recipient cannot see</div>
+<section class="slide" id="why-document" data-lo="LO6" data-label="What she receives">
+  <div class="kicker">The researcher opens the file: 59,707 rows</div>
   <h2>A file without its documentation invites the wrong use</h2>
   <div class="cols cols-2">
-    <ul class="bullets">
-      <li>The researcher receives 59,707 rows: she cannot see the <b>293 suppressed</b> records</li>
-      <li>She cannot see that income is <b>as recorded</b>, overstated for the self-employed</li>
-      <li>She cannot see that the officer decision is <b>historical</b>, not a reviewed outcome</li>
-    </ul>
-    <div class="card c-teal"><h4>The datasheet answers</h4><p class="small mb0">Why the data exist, what is in them, how they were made and treated, what risk remains, and what they must not be used for.</p></div>
+    <div>
+      <p class="small">What she cannot see in it:</p>
+      <ul class="bullets">
+        <li class="frag" data-frag="a"><b>293 records</b> were suppressed</li>
+        <li class="frag" data-frag="b">Income is <b>as recorded</b>, overstated for the self-employed</li>
+        <li class="frag" data-frag="c">The officer decision is <b>historical</b>, not a reviewed outcome</li>
+      </ul>
+    </div>
+    <div class="card c-teal frag" data-frag="d"><h4>The <dfn data-term="datasheet|datasheets">datasheet</dfn> answers</h4><p class="small mb0">A document that travels with the data: why it exists, what is in it, how it was made, and what it must not be used for.</p></div>
   </div>
-  <aside class="notes"><p>Gebru and colleagues, "Datasheets for Datasets" (2021), propose the questions; we use their sections plus two that a de-identified release needs. Ask: which of the three hidden facts would change the researcher's conclusions most? The suppression falls on non-Saudi applicants in small regions, so a regional analysis of nationality is biased by the treatment itself.</p></aside>
+  <aside class="notes"><p>Ask: what does the file itself not tell her? Press 1: what was removed. Press 2: what a field really records. Press 3: what a label really means. Press 4: the document that says so. Then ask which of the three facts would change her conclusions most: the suppression falls on non-Saudi applicants in small regions, so a regional analysis of nationality is biased by the treatment itself.</p><p>Gebru and colleagues, "Datasheets for Datasets" (2021), propose the questions; we use their sections plus two that a de-identified release needs.</p></aside>
 </section>
 
 <section class="slide" id="datasheet-sections" data-lo="LO6" data-label="Sections">
   <div class="kicker">The sections</div>
   <h2>Seven sections, two of them for de-identified data</h2>
   <div class="cols cols-3 gap-s">
-    <div class="card c-teal flat"><h4>Motivation</h4><p class="small mb0">Who asked, for what purpose, who approved.</p></div>
-    <div class="card c-teal flat"><h4>Composition</h4><p class="small mb0">Records, fields released and removed.</p></div>
-    <div class="card c-teal flat"><h4>Collection</h4><p class="small mb0">The source and what its fields really record.</p></div>
-    <div class="card c-coral flat"><h4>De-identification</h4><p class="small mb0">Risk before, treatment, risk after, utility.</p></div>
-    <div class="card c-coral flat"><h4>Residual risk</h4><p class="small mb0">What the treatment does not cover.</p></div>
-    <div class="card c-cyan flat"><h4>Uses · Maintenance</h4><p class="small mb0">Two sections: allowed and forbidden uses; contact and code.</p></div>
+    <div class="card c-teal flat frag" data-frag="a"><h4>Motivation</h4><p class="small mb0">Who asked, for what purpose, who approved.</p></div>
+    <div class="card c-teal flat frag" data-frag="a"><h4>Composition</h4><p class="small mb0">Records, fields released and removed.</p></div>
+    <div class="card c-teal flat frag" data-frag="a"><h4>Collection</h4><p class="small mb0">The source and what its fields really record.</p></div>
+    <div class="card c-coral flat frag" data-frag="b"><h4>De-identification</h4><p class="small mb0">Risk before, treatment, risk after, utility.</p></div>
+    <div class="card c-coral flat frag" data-frag="b"><h4><dfn data-term="residual risk|residual risks|residual">Residual risk</dfn></h4><p class="small mb0">The risk left after the treatment.</p></div>
+    <div class="card c-cyan flat frag" data-frag="c"><h4>Uses · Maintenance</h4><p class="small mb0">Two sections: allowed and forbidden uses; contact and code.</p></div>
   </div>
-  <aside class="notes"><p>Motivation, Composition, Collection, Uses and Maintenance follow Gebru and colleagues; De-identification and Residual risk are this course's additions, tied to the national anonymisation guideline, which treats pseudonymised data as personal data. Lab 4.1 checks that each section is present and not empty.</p></aside>
+  <aside class="notes"><p>Press 1: three sections any dataset needs. Ask: which two would you add because this one was treated? Press 2: the treatment, and the risk that is left. Press 3: the last two.</p><p>Motivation, Composition, Collection, Uses and Maintenance follow Gebru and colleagues; De-identification and Residual risk are this course's additions, tied to the national anonymisation guideline, which treats pseudonymised data as personal data. Lab 4.1 checks that each section is present and not empty.</p></aside>
 </section>
 
 <section class="slide" id="from-the-log" data-lo="LO6" data-label="From the log">
@@ -63,33 +66,34 @@
     <tr><td>k after treatment · links claimed</td><td class="num">5 · 0</td></tr>
     <tr><td>Largest change: mean income, Region R10</td><td class="num">-1.01%</td></tr>
   </table>
-  <aside class="notes"><p>These are the values in data/release_log.json, written when the Day 2 release was made. A notebook rerun later may give different numbers if anything changed; the log records the run that was approved and released. Lab 4.1's check finds every number in the De-identification section and looks it up in the log.</p></aside>
+  <div class="callout tip mt frag">The log records the run that was approved and released. A later rerun may give other numbers.</div>
+  <aside class="notes"><p>The room knows every number here from Days 1 and 2. Press 1: why the log, and not the notebook, is the source.</p><p>These are the values in data/release_log.json, written when the Day 2 release was made. Lab 4.1's check finds every number in the De-identification section and looks it up in the log.</p></aside>
 </section>
 
 <section class="slide" id="k-needs-context" data-lo="LO6" data-label="k = 5">
   <div class="kicker">One number is not a guarantee</div>
-  <h2>"k = 5" means little without what it was measured on</h2>
+  <h2>The datasheet says "k = 5". What else must it say?</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>The <b>quasi-identifiers</b>: birth band, gender, nationality, region</li>
-      <li>The <b>suppression</b>: 293 records, and who they were</li>
-      <li>What k does <b>not</b> cover: a class that shares one income or one disability value</li>
+      <li class="frag" data-frag="a">The <b>quasi-identifiers</b>: birth band, gender, nationality, region</li>
+      <li class="frag" data-frag="b">The <b>suppression</b>: 293 records, and who they were</li>
+      <li class="frag" data-frag="c">What k does <b>not</b> cover: a class that shares one income or one disability value</li>
     </ul>
-    <div class="card c-coral"><h4>Residual risks in the log</h4><p class="small mb0">Attribute disclosure in classes with one value; outside files holding other fields; suppression falling on non-Saudi applicants in small regions.</p></div>
+    <div class="card c-coral frag" data-frag="d"><h4>Residual risks in the log</h4><p class="small mb0">Attribute disclosure in classes with one value; outside files holding other fields; suppression falling on non-Saudi applicants in small regions.</p></div>
   </div>
-  <div class="callout warn mt"><b>What goes wrong.</b> A datasheet that says "anonymised" and stops there. The extract is still personal data and stays Restricted.</div>
-  <aside class="notes"><p>The Data Classification Policy puts personal data under Restricted; the extract was Restricted B before treatment, and treatment lowers the risk, not the class. The guideline's own examples of de-identification techniques (generalisation, aggregation, masking) are what Day 2 applied.</p></aside>
+  <div class="callout warn mt frag" data-frag="e"><b>What goes wrong.</b> A datasheet that says "anonymised" and stops there. The extract is still personal data and stays Restricted.</div>
+  <aside class="notes"><p>Ask the heading. Press 1: measured on which fields. Press 2: at what price, and who paid it. Press 3: what k leaves open. Press 4: the same three as the log states them. Press 5: the common mistake.</p><p>The Data Classification Policy puts personal data under Restricted; the extract was Restricted B before treatment, and treatment lowers the risk, not the class. The guideline's own examples of de-identification techniques (generalisation, aggregation, masking) are what Day 2 applied.</p></aside>
 </section>
 
 <section class="slide" id="cannot-rerun" data-lo="LO6" data-label="Cannot rerun">
   <div class="kicker">The honest last section</div>
   <h2>Name what a reader still cannot rerun, and why</h2>
   <div class="cols cols-3 gap-s">
-    <div class="card c-teal flat"><h4>The treatment</h4><p class="small mb0">The source stays inside the fund. Acceptable: the code and seed 309 are named.</p></div>
-    <div class="card c-cyan flat"><h4>The linkage test</h4><p class="small mb0">Needs the register and the truth key, which the fund keeps for audit.</p></div>
-    <div class="card c-purple flat"><h4>The study codes</h4><p class="small mb0">Only the data protection officer holds the mapping, by design.</p></div>
+    <div class="card c-teal flat"><h4>The treatment</h4><p class="small mb0 frag" data-frag="a">The source stays inside the fund. Acceptable: the code and seed 309 are named.</p></div>
+    <div class="card c-cyan flat"><h4>The linkage test</h4><p class="small mb0 frag" data-frag="b">Needs the register and the truth key, which the fund keeps for audit.</p></div>
+    <div class="card c-purple flat"><h4>The study codes</h4><p class="small mb0 frag" data-frag="c">Only the data protection officer holds the mapping, by design.</p></div>
   </div>
-  <aside class="notes"><p>A reviewer accepts a limit that is stated with its reason; a limit discovered later reads as concealment. This list is task 5 of Lab 4.1. The stretch adds the distribution terms from the sharing agreement: research use only, no linkage, destruction after 24 months.</p></aside>
+  <aside class="notes"><p>Ask of each card: why can the researcher not redo this? Press 1: the treatment. Press 2: the linkage test. Press 3: the codes.</p><p>A reviewer accepts a limit that is stated with its reason; a limit discovered later reads as concealment. This list is task 5 of Lab 4.1. The stretch adds the distribution terms from the sharing agreement: research use only, no linkage, destruction after 24 months.</p></aside>
 </section>
 
 <section class="slide" id="check-datasheet" data-lo="LO6">
@@ -115,74 +119,76 @@
 <!-- ======================= SESSION 2 ======================= -->
 <section class="slide section" id="s2" data-auto="section" data-session="2"></section>
 
-<section class="slide" id="card-recall" data-lo="LO6" data-label="From AE-201">
-  <div class="kicker">Recap from AE-201</div>
-  <h2>AE-201 wrote a model card; an audit leans on two of its sections</h2>
-  <div class="cols cols-2">
+<section class="slide" id="card-recall" data-lo="LO6" data-label="The card">
+  <div class="kicker">The model's own document</div>
+  <h2>An audit leans on three parts of a model's documentation</h2>
+  <div class="callout recap"><b>Recap.</b> A <dfn data-term="model card|model cards">model card</dfn> is a short document that says what a model is for, how it was tested and where it fails.</div>
+  <div class="cols cols-2 mt">
     <ul class="bullets">
-      <li>Model details, metrics, caveats: as in AE-201</li>
-      <li><b>Intended use</b>: the decision, the population, the threshold</li>
-      <li><b>Per-group performance</b>: groups and intersections, with counts and intervals</li>
-      <li>Plus a <b>fairness</b> section: the criterion, the gap, the cost</li>
+      <li class="frag" data-frag="a"><b><dfn data-term="intended use">Intended use</dfn></b>: the decision, the population, the threshold</li>
+      <li class="frag" data-frag="b"><b>Per-group performance</b>: groups and intersections, with counts and intervals</li>
+      <li class="frag" data-frag="c"><b>Fairness</b>: the criterion, the gap, the cost</li>
     </ul>
-    <div class="card c-teal"><h4>The model today</h4><p class="small mb0">No card: only a validation report the audit could not reproduce.</p></div>
+    <div class="card c-teal frag" data-frag="d"><h4>The screening model today</h4><p class="small mb0">No card, only a validation report.</p></div>
   </div>
-  <aside class="notes"><p>One slide of recall. The sections follow Mitchell and colleagues, "Model Cards for Model Reporting" (2019), which AE-201 used. This session spends its time on the two sections a fairness audit and a user both depend on, and on the fairness section that records Day 3's decision. The AI Ethics Principles ask for transparency at the deploy-and-monitor stage; the card carries it.</p></aside>
+  <aside class="notes"><p>The recap line is all the room needs; depth is in AE-201. Press 1: the first part. Press 2: the second. Press 3: the section that records Day 3's decision. Press 4: what the fund has; the audit could not reproduce that report (two slides on).</p><p>The sections follow Mitchell and colleagues, "Model Cards for Model Reporting" (2019). The AI Ethics Principles ask for transparency at the deploy-and-monitor stage; the card carries it.</p></aside>
 </section>
 
-<section class="slide" id="intended-use" data-lo="LO6" data-label="Intended use">
-  <div class="kicker">Intended use</div>
-  <h2>State the decision, the population and the threshold, not a purpose</h2>
-  <table class="t small">
-    <tr><th>Part</th><th>The screening model</th></tr>
-    <tr><td><b>Decision supported</b></td><td>the order in which officers review applications; every decision is an officer's</td></tr>
-    <tr><td><b>Population</b></td><td>applicants to this housing support programme, all regions, applications of 2023 to 2026</td></tr>
-    <tr><td><b>Threshold</b></td><td>0.5 marks "likely eligible"; a lower score never declines without review</td></tr>
+<section class="slide" id="intended-use" data-lo="LO6" data-label="One sentence">
+  <div class="kicker">A first draft of the card</div>
+  <h2>"Supports eligibility decisions." Which use does that rule out?</h2>
+  <div class="callout warn frag" data-frag="a"><b>None.</b> Every later use fits that sentence, including the ones the audit warns against.</div>
+  <table class="t small mt-s">
+    <tr><th>A testable intended use states</th><th>The screening model</th></tr>
+    <tr><td>Decision supported</td><td class="frag" data-frag="b">the order in which officers review applications; every decision is an officer's</td></tr>
+    <tr><td>Population</td><td class="frag" data-frag="c">applicants to this housing support programme, all regions, applications of 2023 to 2026</td></tr>
+    <tr><td>Threshold</td><td class="frag" data-frag="d">0.5 marks "likely eligible"; a lower score never declines without review</td></tr>
   </table>
-  <div class="callout warn mt"><b>What goes wrong.</b> "Supports eligibility decisions." Every later use fits that sentence, including the ones the audit warns against.</div>
-  <aside class="notes"><p>A testable intended use lets a reviewer say whether a new use is inside it. Each of the three parts limits something: the decision limits what the score may do, the population limits whom it may be used on, and the threshold fixes what a score means. Lab 4.2 writes this section first.</p></aside>
+  <aside class="notes"><p>Ask the heading. Press 1: none. Then draft each part with the room. Press 2: the decision. Press 3: the population. Press 4: the threshold.</p><p>A testable intended use lets a reviewer say whether a new use is inside it. Each of the three parts limits something: the decision limits what the score may do, the population limits whom it may be used on, and the threshold fixes what a score means. Lab 4.2 writes this section first.</p></aside>
 </section>
 
-<section class="slide" id="which-accuracy" data-lo="LO6" data-label="Which accuracy">
-  <div class="kicker">Metrics against the right outcome</div>
-  <h2>Report accuracy against what really happened, not against officers</h2>
+<section class="slide" id="which-accuracy" data-lo="LO6" data-label="Two accuracies">
+  <div class="kicker">One model, two figures</div>
+  <h2>Which accuracy belongs in the card?</h2>
   <div class="cols cols-2">
     <div class="stat center"><div class="big">88.1%</div><div class="lbl">validation report: agreement with officers in Regions R12 and R08</div></div>
-    <div class="stat center"><div class="big">84.8%</div><div class="lbl">the card: against the reviewed outcome of 12,000 applications</div></div>
+    <div class="stat center"><div class="big">84.8%</div><div class="lbl">audit: against the reviewed outcome of 12,000 applications</div></div>
   </div>
-  <div class="callout warn mt"><b>What goes wrong.</b> Copying the vendor's number into the card. It measured agreement with biased labels, in two regions.</div>
-  <aside class="notes"><p>From Lab 4.2: accuracy 84.8% on all 12,000 reviewed applications at threshold 0.5. The audit could not reproduce it. The card names the validation report's figure and says why it is not used, so a reader who has seen 88.1% elsewhere is not confused.</p></aside>
+  <div class="callout tip mt frag"><b>84.8%.</b> Report accuracy against what really happened. The other figure measured agreement with biased labels, in two regions.</div>
+  <aside class="notes"><p>Ask the heading, and ask for the reason. Press 1: the choice. The common mistake is to copy the validation report's number because it is the official one.</p><p>From Lab 4.2: accuracy 84.8% on all 12,000 reviewed applications at threshold 0.5. The audit could not reproduce 88.1%. The card names that figure and says why it is not used, so a reader who has seen it elsewhere is not confused.</p></aside>
 </section>
 
 <section class="slide" id="results-table" data-lo="LO6" data-label="Results">
-  <div class="kicker">Quantitative analyses</div>
+  <div class="kicker">The card's results table</div>
   <h2>Per-group performance includes the intersection, with counts and intervals</h2>
   <table class="t small">
     <tr><th>Group</th><th class="num">Eligible</th><th class="num">FNR</th><th class="num">95% interval</th></tr>
     <tr><td>Women · Men</td><td class="num">2,413 · 3,928</td><td class="num">22.7% · 22.8%</td><td class="num">overlap</td></tr>
-    <tr class="hl"><td>Women, non-Saudi</td><td class="num">295</td><td class="num">29.8%</td><td class="num">24.9 to 35.3</td></tr>
-    <tr><td>Region R11</td><td class="num">282</td><td class="num">31.6%</td><td class="num">26.4 to 37.2</td></tr>
-    <tr><td>Men, non-Saudi</td><td class="num">216</td><td class="num">26.9%</td><td class="num">21.4 to 33.1</td></tr>
+    <tr class="frag" data-frag="a"><td>Women, non-Saudi</td><td class="num">295</td><td class="num">29.8%</td><td class="num">24.9 to 35.3</td></tr>
+    <tr class="frag" data-frag="a"><td>Men, non-Saudi</td><td class="num">216</td><td class="num">26.9%</td><td class="num">21.4 to 33.1</td></tr>
+    <tr class="frag" data-frag="b"><td>Region R11</td><td class="num">282</td><td class="num">31.6%</td><td class="num">26.4 to 37.2</td></tr>
   </table>
-  <aside class="notes"><p>From Lab 4.2's results_table, which repeats Lab 3.1 on the card's terms. Every row here has at least 30 eligible applicants; below that, the rate is left empty and the note says "too few to estimate", which is why the card stops at two attributes. A card that shows only gender would look fair; the checkpoint turns on that.</p></aside>
+  <aside class="notes"><p>A card that stopped at the first row would look fair. Press 1: the intersection. Press 2: the region with the highest rate.</p><p>From Lab 4.2's results_table, which repeats Lab 3.1 on the card's terms. Every row here has at least 30 eligible applicants; below that, the rate is left empty and the note says "too few to estimate", which is why the card stops at two attributes.</p></aside>
 </section>
 
-<section class="slide" id="per-group-limits" data-lo="LO6" data-label="Limits by group">
+<section class="slide" id="per-group-limits" data-lo="LO6" data-label="For the officer">
   <div class="kicker">Per-group performance, for the user</div>
-  <h2>Turn the table into limits a user can act on</h2>
-  <div class="cols cols-2 gap-s">
-    <div class="stat center"><div class="big">61% · 21%</div><div class="lbl">eligible applicants scored below 0.5 when income is missing · when it is recorded (332 · 6,009 eligible)</div></div>
-    <div class="stat center"><div class="big">65%</div><div class="lbl">of eligible self-employed applicants scored below 0.5 (774 eligible)</div></div>
+  <h2>Turn the table into limits an officer can act on</h2>
+  <p class="small">Eligible applicants scored below 0.5:</p>
+  <div class="cols cols-3 gap-s">
+    <div class="stat center"><div class="lbl">income recorded (6,009 eligible)</div><div class="big">21%</div></div>
+    <div class="stat center"><div class="lbl">income missing (332 eligible)</div><div class="big frag" data-frag="a">61%</div></div>
+    <div class="stat center"><div class="lbl">self-employed (774 eligible)</div><div class="big frag" data-frag="b">65%</div></div>
   </div>
-  <div class="callout tip mt">The card says when not to rely on the score, in the terms an officer sees on the screen: missing income, self-employment.</div>
-  <aside class="notes"><p>Computed on the 12,000 reviewed applications at threshold 0.5. A user cannot see "non-Saudi women, FNR 29.8%" as a property of the file in front of them, but can see that the income field is empty. The group rows stay in the card for the reviewer; the limits are written for the user, and they are the same lines as the training note of Lab 3.3.</p></aside>
+  <div class="callout tip mt frag" data-frag="c">The card says when not to rely on the score, in the terms an officer sees on the screen.</div>
+  <aside class="notes"><p>Start from 21%. Ask: and when the income field is empty? Press 1: 61%. Ask: and for the self-employed? Press 2: 65%. Press 3: how the limit is worded.</p><p>Computed on the 12,000 reviewed applications at threshold 0.5. A user cannot see "non-Saudi women, FNR 29.8%" as a property of the file in front of them, but can see that the income field is empty. The group rows stay in the card for the reviewer; the limits are written for the user, and they are the same lines as the training note of Lab 3.3.</p></aside>
 </section>
 
 <section class="slide" id="card-fairness" data-lo="LO6" data-label="Fairness">
   <div class="kicker">The fairness section</div>
   <h2>State the criterion, the gap, the mitigation, and what it costs</h2>
-  <div class="prompt" data-tool="Model card, Fairness">Held to equal opportunity: equal false negative rates, because the harmful error is declining an eligible applicant. Largest group gap 12.9 points; group thresholds reduce it to 10.0 at the same accuracy, using gender and nationality, which needs approval. The lasting fix is verified income.</div>
-  <aside class="notes"><p>The paragraph is generated by Lab 4.2 from the Lab 3.4 reference comparison, so its numbers cannot drift from the audit. It contains the four things a reviewer needs: criterion and reason, size of the problem, the measure and its result, and its cost.</p></aside>
+  <div class="prompt" data-tool="Model card, Fairness"><span class="frag" data-frag="a">Held to equal opportunity: equal false negative rates, because the harmful error is declining an eligible applicant.</span> <span class="frag" data-frag="b">Largest group gap 12.9 points;</span> <span class="frag" data-frag="c">group thresholds reduce it to 10.0 at the same accuracy,</span> <span class="frag" data-frag="d">using gender and nationality, which needs approval. The lasting fix is verified income.</span></div>
+  <aside class="notes"><p>The paragraph builds in the heading's order. Press 1: criterion and reason. Press 2: the size of the problem. Press 3: the measure and its result. Press 4: its cost.</p><p>It is generated by Lab 4.2 from the Lab 3.4 reference comparison, so its numbers cannot drift from the audit.</p></aside>
 </section>
 
 <section class="slide" id="out-of-scope" data-lo="LO6" data-label="Out of scope">
@@ -190,13 +196,13 @@
   <h2>Out-of-scope uses are the ones someone will try</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>Declining an application <b>without an officer's review</b></li>
-      <li>Scoring applications for <b>another programme</b></li>
-      <li>Ranking applicants against each other for a <b>fixed budget</b></li>
+      <li class="frag" data-frag="a">Declining an application <b>without an officer's review</b></li>
+      <li class="frag" data-frag="b">Scoring applications for <b>another programme</b></li>
+      <li class="frag" data-frag="c">Ranking applicants against each other for a <b>fixed budget</b></li>
     </ul>
-    <div class="card c-coral"><h4>Caveats</h4><p class="small mb0">Trained on officers' past decisions. Weaker when income is missing and for the self-employed; validated originally in two regions only.</p></div>
+    <div class="card c-coral frag" data-frag="d"><h4>Caveats</h4><p class="small mb0">Trained on officers' past decisions. Weaker when income is missing and for the self-employed; validated originally in two regions only.</p></div>
   </div>
-  <aside class="notes"><p>Each caveat states a limit with a measured size in the card itself; naming the bias types behind them is DS-207's. The first out-of-scope use is the one in production today: 37.4% of applications were auto-declined below 0.2 in the deployment log. Ask the room which use a new manager would most likely try.</p></aside>
+  <aside class="notes"><p>Ask: which use would a new manager most likely try? Collect answers. Press 1: the one in production today: 37.4% of applications were auto-declined below 0.2 in the deployment log. Press 2: another programme. Press 3: a ranking. Press 4: the caveats.</p><p>Each caveat states a limit with a measured size in the card itself.</p></aside>
 </section>
 
 <section class="slide" id="check-card" data-lo="LO6">
@@ -222,64 +228,36 @@
 <!-- ======================= SESSION 3 ======================= -->
 <section class="slide section" id="s3" data-auto="section" data-session="3"></section>
 
-<section class="slide" id="risk-recall" data-lo="LO6" data-label="Recap">
-  <div class="kicker">Recap from FN-106</div>
+<section class="slide" id="risk-recall" data-lo="LO6" data-label="The scales">
+  <div class="kicker">One scale for every risk</div>
   <h2>The national framework scores likelihood and impact from 1 to 4</h2>
   <table class="t small">
     <tr><th class="num">Score</th><th>Likelihood</th><th>Impact</th></tr>
     <tr><td class="num">1 · 2</td><td>rare · unlikely</td><td>low · medium</td></tr>
     <tr><td class="num">3 · 4</td><td>likely · almost certain</td><td>high · catastrophic</td></tr>
   </table>
-  <p class="small mt">Level = likelihood × impact. Bands: 1 to 2 low · 3 to 6 medium · 8 to 12 high · 16 catastrophic.</p>
-  <aside class="notes"><p>One slide: FN-106 taught the National AI Risk Management Framework's scales, bands and register. A level of 5, 7, 10, 11 or 13 to 15 cannot occur. This session is about the reason behind each score: likelihood argued from exposure, the controls in place and how easily the harm happens; impact from severity, breadth and reversibility, each tied to a number measured this week.</p></aside>
+  <p class="small mt frag">Level = likelihood × impact. Bands: 1 to 2 low · 3 to 6 medium · 8 to 12 high · 16 catastrophic.</p>
+  <p class="small frag">A <dfn data-term="risk register|risk registers">risk register</dfn> lists each risk with its scores, treatment and owner.</p>
+  <aside class="notes"><p>Read the two scales of the National AI Risk Management Framework. Press 1: the level and its bands; a level of 5, 7, 10, 11 or 13 to 15 cannot occur. Press 2: where the scores are kept.</p><p>These lines are all the room needs; depth is in FN-106. This session is about the reason behind each score: likelihood argued from exposure, the controls in place and how easily the harm happens; impact from severity, breadth and reversibility, each tied to a number measured this week.</p></aside>
 </section>
 
 <section class="slide" id="pia-recall" data-lo="LO6" data-label="Impact assessment">
-  <div class="kicker">Recap from DS-207</div>
-  <h2>The privacy impact assessment needs the numbers this course measured</h2>
-  <div class="cols cols-2 gap-s">
-    <div class="card c-teal flat"><h4>DS-207 set up</h4><p class="small mb0">When the Implementing Regulation requires an assessment, and what it contains.</p></div>
-    <div class="card c-coral flat"><h4>This session supplies</h4><p class="small mb0">k and links after treatment, epsilon and its error, an attacker's success, a measured disparity.</p></div>
-  </div>
-  <aside class="notes"><p>Article 25 of the PDPL's Implementing Regulation lists the cases that need an impact assessment, among them comparing or linking datasets from different sources, and large-scale, repetitive processing that makes decisions based on automated processing; the fund's auto-declines below 0.2 are such decisions. DS-207 covered the assessment's elements. Its risk section is only as good as its scores, which is where this session's evidence goes. Source: Implementing Regulation of the PDPL, Article 25.</p></aside>
+  <div class="kicker">Where the scores go</div>
+  <h2>The law asks for an assessment; this course measured the numbers it needs</h2>
+  <div class="callout recap frag"><b>Recap.</b> A <dfn data-term="privacy impact assessment|impact assessment">privacy impact assessment</dfn> states, before processing starts, what it could do to people and how that is reduced.</div>
+  <div class="callout note mt frag"><b>This week's evidence.</b> k and links after treatment, epsilon and its error, an attacker's success, a measured disparity.</div>
+  <aside class="notes"><p>Press 1: the recap line is all the room needs; depth is in DS-207. Press 2: what this course adds.</p><p>Article 25 of the PDPL's Implementing Regulation lists the cases that need an impact assessment, among them comparing or linking datasets from different sources, and large-scale, repetitive processing that makes decisions based on automated processing; the fund's auto-declines below 0.2 are such decisions. The assessment's risk section is only as good as its scores, which is where this session's evidence goes. Source: Implementing Regulation of the PDPL, Article 25.</p></aside>
 </section>
 
 <section class="slide" id="argue-from-evidence" data-lo="LO6" data-label="Evidence">
   <div class="kicker">A score needs a reason</div>
   <h2>Argue every score from a measured number</h2>
   <div class="cols cols-2">
-    <div class="card c-coral"><h4>R2 · wrongful declines</h4><p class="small mb0">Likelihood 4: it is happening now, 30% of eligible non-Saudi women declined. Impact 3: support delayed or lost. <b>Level 12, high.</b></p></div>
-    <div class="card c-teal"><h4>R4 · the statistics service</h4><p class="small mb0">Likelihood 3: two allowed queries recovered 20 of 20 decisions. Impact 3: a decision on support disclosed. <b>Level 9, high.</b></p></div>
+    <div class="card c-teal"><h4>R4 · the statistics service</h4><p class="small">Two allowed queries recovered 20 of 20 decisions.</p><p class="small mb0"><span class="frag" data-frag="a">Likelihood 3.</span> <span class="frag" data-frag="b">Impact 3: a decision on support disclosed. <b>Level 9, high.</b></span></p></div>
+    <div class="card c-coral"><h4>R2 · wrongful declines</h4><p class="small">30% of eligible non-Saudi women declined.</p><p class="small mb0"><span class="frag" data-frag="c">Impact 3: support delayed or lost. Likelihood: your turn.</span></p></div>
   </div>
-  <div class="callout warn mt"><b>What goes wrong.</b> Scores by feeling, then adjusted until the table looks balanced. The register check in Lab 4.3 rejects a reason with no number in it.</div>
-  <aside class="notes"><p>The evidence lines are in data/risks.json and come from the week's reference runs. Ask a table to defend R2's likelihood at 3, then ask the room why measured harm is "almost certain". The answer is the checkpoint's.</p></aside>
-</section>
-
-<section class="slide" id="treat-residual" data-lo="LO6" data-label="Residual">
-  <div class="kicker">Treat and score again</div>
-  <h2>A treatment usually lowers the likelihood, not the impact</h2>
-  <table class="t small">
-    <tr><th>Risk</th><th class="num">Level</th><th>Treatment</th><th class="num">Residual</th></tr>
-    <tr><td>R1 re-identification</td><td class="num">9 high</td><td>k of five, agreement, destruction</td><td class="num">3</td></tr>
-    <tr class="hl"><td>R2 wrongful declines</td><td class="num">12 high</td><td>officer review, verified income</td><td class="num">6</td></tr>
-    <tr><td>R3 dashboard misread</td><td class="num">6</td><td>expected error printed beside each count</td><td class="num">4</td></tr>
-    <tr><td>R4 statistics service</td><td class="num">9 high</td><td>noise on every answer, repeats answered the same</td><td class="num">3</td></tr>
-  </table>
-  <aside class="notes"><p>From the Lab 4.3 reference run. R2 falls only to medium (6): review makes a wrong score less likely to become a wrong decision, but a wrongly declined applicant is harmed exactly as before. Lowering the impact to make the residual look low is the most common error in real registers.</p></aside>
-</section>
-
-<section class="slide" id="human-reviewer" data-lo="LO6" data-label="Reviewer">
-  <div class="kicker">Who signs</div>
-  <h2>Every risk has an owner; every high risk also has a human reviewer</h2>
-  <div class="cols cols-2">
-    <ul class="bullets">
-      <li><b>Owner</b>: runs the treatment and reports on it</li>
-      <li><b>Reviewer</b>: independent of the owner, signs the residual risk</li>
-      <li>At the fund: R1, R2 and R4 go to <b>the internal auditor</b></li>
-    </ul>
-    <div class="card c-purple"><h4>Accepting a high risk</h4><p class="small mb0">Not a data scientist's decision. The register check rejects "accept" on a high band.</p></div>
-  </div>
-  <aside class="notes"><p>The course entry requires a human reviewer for high risks; the framework's escalation supports it. Owners in the reference: the data protection officer for R1 and R3, the director for R2, the data scientist, who runs the statistics service, for R4. The stretch adds R5, the change that Lab 3.3's reviews found.</p></aside>
+  <div class="callout warn mt frag" data-frag="d"><b>What goes wrong.</b> Scores by feeling, then adjusted until the table looks balanced.</div>
+  <aside class="notes"><p>Ask: with that evidence, how likely is harm from R4, from 1 to 4? Press 1: 3, because anyone with two queries can do it. Ask for its impact. Press 2: 3, and the level. Ask for R2's impact. Press 3: 3; its likelihood is the checkpoint on the next slide. Press 4: the common mistake.</p><p>The evidence lines are in data/risks.json and come from the week's reference runs. The register check in Lab 4.3 rejects a reason with no number in it.</p></aside>
 </section>
 
 <section class="slide" id="check-likelihood" data-lo="LO6">
@@ -298,6 +276,34 @@
   <aside class="notes"><p>Answer B. Even at 4, R2 reaches 12, not 16: the band is high, so C's worry is misplaced. D mixes the gender margin with the risk: the harm is the missed eligible applicant, whoever they are.</p></aside>
 </section>
 
+<section class="slide" id="treat-residual" data-lo="LO6" data-label="Score again">
+  <div class="kicker">Treat and score again</div>
+  <h2>What does a treatment change: the likelihood, or the impact?</h2>
+  <table class="t small">
+    <tr><th>Risk</th><th class="num">Level</th><th>Treatment</th><th class="num">Residual</th></tr>
+    <tr><td>R1 re-identification</td><td class="num">9 high</td><td>k of five, agreement, destruction</td><td class="num frag" data-frag="a">3</td></tr>
+    <tr><td>R2 wrongful declines</td><td class="num">12 high</td><td>officer review, verified income</td><td class="num frag" data-frag="b">6</td></tr>
+    <tr><td>R3 dashboard misread</td><td class="num">6</td><td>expected error printed beside each count</td><td class="num frag" data-frag="c">4</td></tr>
+    <tr><td>R4 statistics service</td><td class="num">9 high</td><td>noise on every answer, repeats answered the same</td><td class="num frag" data-frag="c">3</td></tr>
+  </table>
+  <p class="small mt-s frag" data-frag="d">Usually the likelihood only: an applicant still harmed is harmed as much as before.</p>
+  <aside class="notes"><p>Ask for the new level of each risk before its press. Press 1: R1, impact still 3, likelihood 1. Press 2: R2 falls only to medium: review makes a wrong score less likely to become a wrong decision, so likelihood 2, impact still 3. Press 3: R3 and R4. Press 4: the answer to the heading.</p><p>From the Lab 4.3 reference run. Lowering the impact to make the residual look low is the most common error in real registers.</p></aside>
+</section>
+
+<section class="slide" id="human-reviewer" data-lo="LO6" data-label="Who signs">
+  <div class="kicker">Who signs</div>
+  <h2>Every risk has an owner; every high risk also has a human reviewer</h2>
+  <div class="cols cols-2">
+    <ul class="bullets">
+      <li class="frag" data-frag="a"><b>Owner</b>: runs the treatment and reports on it</li>
+      <li class="frag" data-frag="b"><b>Reviewer</b>: independent of the owner, signs the residual risk</li>
+      <li class="frag" data-frag="c">At the fund: R1, R2 and R4 go to <b>the internal auditor</b></li>
+    </ul>
+    <div class="card c-purple frag" data-frag="d"><h4>Accepting a high risk</h4><p class="small mb0">Not a data scientist's decision. The lab's register check rejects "accept" on a high band.</p></div>
+  </div>
+  <aside class="notes"><p>Press 1: the owner. Here: the data protection officer for R1 and R3, the director for R2, the data scientist, who runs the statistics service, for R4. Press 2: the reviewer. Ask: which role at the fund is independent of all three owners? Press 3: the internal auditor. Press 4: the limit on your own role.</p><p>The framework's escalation supports this rule. The stretch of Lab 4.3 adds R5, the change that Lab 3.3's reviews found.</p></aside>
+</section>
+
 <section class="slide lab" id="lab-4-3" data-auto="lab" data-lab="4.3">
   <aside class="notes"><p>Expected levels 9, 12, 6, 9; residuals 3, 6, 4, 3; reviewers on R1, R2 and R4; "the register passes". Disagreement on a score is fine if it is argued from the evidence; let two tables compare R3. Common error: a residual above the initial level after choosing "transfer", which the check catches.</p></aside>
 </section>
@@ -310,56 +316,57 @@
   <h2>A fairness claim is a number, and seven choices behind it</h2>
   <table class="t small">
     <tr><th>Evidence</th><th>Example for the screening model</th></tr>
-    <tr><td>Metric and groups</td><td>FNR, women against men</td></tr>
-    <tr><td>Threshold</td><td>0.5, the deployed one</td></tr>
-    <tr><td>Rows and labels</td><td>all 12,000 reviewed applications; the reviewed outcome</td></tr>
-    <tr><td>Interval and seed</td><td>bootstrap of 1,000 resamples, seed 309</td></tr>
+    <tr class="frag" data-frag="a"><td>Metric and groups</td><td>FNR, women against men</td></tr>
+    <tr class="frag" data-frag="b"><td>Threshold</td><td>0.5, the deployed one</td></tr>
+    <tr class="frag" data-frag="c"><td>Rows and labels</td><td>all 12,000 reviewed applications; the reviewed outcome</td></tr>
+    <tr class="frag" data-frag="d"><td>Interval and seed</td><td><dfn>bootstrap</dfn>: redraw the rows at random 1,000 times; seed 309 makes the draws repeatable</td></tr>
   </table>
-  <div class="callout warn mt">A claim that leaves one of these out can be rerun exactly and still be wrong.</div>
-  <aside class="notes"><p>AE-201 taught reproducibility: pinned environment, seeds, a log of the run. This session asks the harder question for fairness claims: which choices does the number depend on, and are they stated? The peer's claim of Lab 4.4 reproduces exactly from its code, and still does not hold, because two choices were never written down.</p></aside>
+  <div class="callout warn mt frag" data-frag="e">A claim that leaves one of these out can be rerun exactly and still be wrong.</div>
+  <aside class="notes"><p>Press 1: what was measured, for whom. Press 2: at which cut-off. Press 3: on which rows, against which truth. Press 4: how sure, and how to get the same interval. Press 5: why all seven matter.</p><p>A pinned environment, seeds and a log make a run repeatable (depth is in AE-201). This session asks the harder question for fairness claims: which choices does the number depend on, and are they stated?</p></aside>
 </section>
 
 <section class="slide" id="peer-claim" data-lo="LO6" data-label="The claim">
-  <div class="kicker">Lab 4.4, the peer's result</div>
+  <div class="kicker">A peer's result</div>
   <h2>"The screening model misses eligible men more often than eligible women"</h2>
   <div class="cols cols-2">
     <div class="stat center"><div class="big">15.7% · 18.6%</div><div class="lbl">claimed FNR, women · men; gap -2.9 points</div></div>
     <div class="card c-amber"><h4>The README says</h4><p class="small mb0">"I used the model's threshold and the scored test set. The interval is a bootstrap."</p></div>
   </div>
-  <p class="small mt">The code reproduces the claim exactly. Day 3 found 22.7% and 22.8%.</p>
-  <aside class="notes"><p>A participant of an earlier cohort, kept as handed in (data/peer). Running it gives the claimed numbers, which is where many reviews stop. Ask the room: the code runs and the numbers match; what is left to check? Then read the script together for two minutes.</p></aside>
+  <p class="small mt frag">The code reproduces the claim exactly. Day 3 found 22.7% and 22.8%.</p>
+  <aside class="notes"><p>Press 1: it reruns, and it disagrees with us. Ask: go back through the seven choices; which of them does this README leave vague? Then read the script together for two minutes; the next slide has the answer.</p><p>From Lab 4.4: a colleague's work kept as handed in (data/peer). Running it gives the claimed numbers, which is where many reviews stop.</p></aside>
 </section>
 
-<section class="slide" id="choices-move" data-lo="LO6" data-label="Choices">
+<section class="slide" id="choices-move" data-lo="LO6" data-label="One at a time">
   <div class="kicker">What the README does not say</div>
-  <h2>Two undocumented choices; one of them flips the sign</h2>
+  <h2>Two choices were never stated. Which one moves the gap?</h2>
   <table class="t small">
     <tr><th>Threshold</th><th>Missing income</th><th class="num">Rows</th><th class="num">Gap, women minus men</th></tr>
     <tr><td>0.45 (peer)</td><td>dropped (peer)</td><td class="num">11,367</td><td class="num">-2.9 pts</td></tr>
-    <tr><td>0.45</td><td>kept</td><td class="num">12,000</td><td class="num">+0.6 pts</td></tr>
-    <tr><td>0.5</td><td>dropped</td><td class="num">11,367</td><td class="num">-3.7 pts</td></tr>
-    <tr class="hl"><td>0.5 (deployed)</td><td>kept</td><td class="num">12,000</td><td class="num">-0.2 pts</td></tr>
+    <tr><td>0.5</td><td>dropped</td><td class="num">11,367</td><td class="num frag" data-frag="a">-3.7 pts</td></tr>
+    <tr><td>0.45</td><td>kept</td><td class="num">12,000</td><td class="num frag" data-frag="b">+0.6 pts</td></tr>
+    <tr><td>0.5 (deployed)</td><td>kept</td><td class="num">12,000</td><td class="num frag" data-frag="c">-0.2 pts</td></tr>
   </table>
-  <aside class="notes"><p>From Lab 4.4's variants. The filter drops 633 rows, 65% of them women against 34% overall, and many are eligible applicants the model misses. The README's "the model's threshold" is wrong: the code uses 0.45. A third gap: the bootstrap has no seed, so the interval changes on each run.</p></aside>
+  <p class="small mt-s frag" data-frag="d">Keeping the dropped rows flips the sign.</p>
+  <aside class="notes"><p>Vote: the threshold or the dropped rows? Press 1: correct only the threshold, and the gap grows. Press 2: keep the rows instead, and the sign flips. Press 3: correct both. Press 4: the verdict.</p><p>From Lab 4.4's variants. The filter drops 633 rows, 65% of them women against 34% overall, and many are eligible applicants the model misses. The README's "the model's threshold" is wrong: the code uses 0.45. A third gap: the bootstrap has no seed, so the interval changes on each run.</p></aside>
 </section>
 
-<section class="slide" id="useful-gap" data-lo="LO6" data-label="Record">
-  <div class="kicker">Recording a gap</div>
-  <h2>A useful gap says where, by how much, and what to write</h2>
+<section class="slide" id="useful-gap" data-lo="LO6" data-label="The review">
+  <div class="kicker">The reviewer writes back</div>
+  <h2>"Results not reproducible." What can the author do with that?</h2>
   <div class="cols cols-3 gap-s">
-    <div class="card c-coral flat"><h4>Where</h4><p class="small mb0">load(), the notna() filter.</p></div>
-    <div class="card c-amber flat"><h4>Effect</h4><p class="small mb0">Gap -2.9 with the filter, +0.6 without it.</p></div>
-    <div class="card c-teal flat"><h4>Fix</h4><p class="small mb0">Keep the rows, or state the filter and who it removes.</p></div>
+    <div class="card c-coral flat frag" data-frag="a"><h4>Where</h4><p class="small mb0">load(), the notna() filter.</p></div>
+    <div class="card c-amber flat frag" data-frag="a"><h4>Effect</h4><p class="small mb0">Gap -2.9 with the filter, +0.6 without it.</p></div>
+    <div class="card c-teal flat frag" data-frag="b"><h4>Fix</h4><p class="small mb0">Keep the rows, or state the filter and who it removes.</p></div>
   </div>
-  <div class="callout warn mt"><b>What goes wrong.</b> "Results not reproducible." True, and of no use to the author.</div>
-  <aside class="notes"><p>Lab 4.4 records four gaps in these columns: the filter, the threshold, the seed, and the missing versions. The check requires at least three, with a number in the ones that move the result. The tone is a colleague's, not an examiner's: the author fixes what the review names.</p></aside>
+  <div class="callout tip mt frag" data-frag="c">A useful gap says where, by how much, and what to write.</div>
+  <aside class="notes"><p>Ask the heading: nothing; it names no place, no size and no remedy. Press 1: the place and the size. Press 2: the remedy. Press 3: the form of a useful gap.</p><p>Lab 4.4 records four gaps in these columns: the filter, the threshold, the seed, and the missing versions. The check requires at least three, with a number in the ones that move the result. The tone is a colleague's, not an examiner's: the author fixes what the review names.</p></aside>
 </section>
 
 <section class="slide" id="corrected" data-lo="LO6" data-label="Corrected">
   <div class="kicker">The corrected result</div>
   <h2>On all rows at 0.5, no gender gap: the claim does not hold</h2>
   <div class="prompt" data-tool="Review, corrected result">On all 12,000 reviewed applications at the model's threshold of 0.5, the false negative rate is 0.227 for women and 0.228 for men (gap -0.002, 95% bootstrap interval -0.020 to +0.018, seed 309).</div>
-  <aside class="notes"><p>Printed by Lab 4.4. The interval includes zero. The audit's real gap, non-Saudi women, is invisible at this margin in both versions. The capstone review asks for the same: a stated result, the choices it rests on, and a seed.</p></aside>
+  <aside class="notes"><p>Read the sentence and tick off the seven choices: each is in it. Printed by Lab 4.4. The interval includes zero. The audit's real gap, non-Saudi women, is invisible at this margin in both versions. The capstone review wants the same: a stated result, the choices it rests on, and a seed.</p></aside>
 </section>
 
 <section class="slide" id="check-review" data-lo="LO6">
@@ -387,11 +394,11 @@
   <div class="kicker">Day 4 · Three things to keep</div>
   <h2>Write from the log, score from the evidence, rerun before you believe</h2>
   <div class="cols cols-3 gap-s">
-    <div class="card c-teal"><h4>From the log</h4><p class="small mb0">Datasheet and card numbers trace to the approved run, with their limits stated.</p></div>
-    <div class="card c-coral"><h4>From the evidence</h4><p class="small mb0">Likelihood and impact argued from measured numbers; a reviewer for every high risk.</p></div>
-    <div class="card c-purple"><h4>Rerun the claim</h4><p class="small mb0">A filter nobody documented flipped a peer's fairness claim.</p></div>
+    <div class="card c-teal frag"><h4>From the log</h4><p class="small mb0">Datasheet and card numbers trace to the approved run, with their limits stated.</p></div>
+    <div class="card c-coral frag"><h4>From the evidence</h4><p class="small mb0">Likelihood and impact argued from measured numbers; a reviewer for every high risk.</p></div>
+    <div class="card c-purple frag"><h4>Rerun the claim</h4><p class="small mb0">A filter nobody documented flipped a peer's fairness claim.</p></div>
   </div>
-  <aside class="notes"><p>The four artifacts of today (datasheet, model card, risk register, review gaps) are the shape of the capstone pack. Ask each participant which of their own Day 2 or Day 3 results they would least like a peer to rerun, and why.</p></aside>
+  <aside class="notes"><p>Press 1: the two documents. Press 2: the register. Press 3: the review. These four artifacts (datasheet, model card, risk register, review gaps) are the shape of the capstone pack. Ask each participant which of their own Day 2 or Day 3 results they would least like a peer to rerun, and why.</p></aside>
 </section>
 
 <section class="slide dark" id="next" data-label="Next">
