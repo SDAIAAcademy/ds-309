@@ -44,7 +44,7 @@
     <div class="stat center frag" data-frag="a"><div class="big">43% to 57%</div><div class="lbl">50% missed, from 200 eligible</div></div>
     <div class="stat center frag" data-frag="b"><div class="big">15% to 85%</div><div class="lbl">50% missed, from 4 eligible</div></div>
   </div>
-  <p class="small mt frag" data-frag="c">So every rate gets an interval and its count. Today every group gets the same error rates, and every gap between groups its own interval.</p>
+  <p class="small mt frag" data-frag="c">So every rate gets an interval and its count. Today we compute the same metrics for every group, and each gap between groups gets its own interval.</p>
   <aside class="notes"><p>Read the recap line; it is all the room needs (depth is in AE-201). Ask for both ranges. Press 1: from 200. Press 2: from 4. Press 3: the reporting rule for today.</p><p>Both are Wilson intervals, which the next slide teaches. In the reference data, the rate for 2,413 eligible women is precise. A fairness criterion is a statement about one metric being equal across groups, so the audit computes the metric for every group before it argues about criteria.</p></aside>
 </section>
 
@@ -234,7 +234,7 @@
     <div class="opts">
       <div class="opt" data-ok>Equal false negative rates: miss eligible applicants equally in each group</div>
       <div class="opt" data-why="Ignores the different need: equal selection would decline eligible women to match men's rate">Equal selection rates: pass the same share of women and men</div>
-      <div class="opt" data-why="Thinks all criteria can be met together: with different base rates they conflict">All three criteria at once, to be safe</div>
+      <div class="opt" data-why="Thinks all criteria can be met together: with different base rates they conflict">All the criteria at once, to be safe</div>
       <div class="opt" data-why="Equates removing an input with fair outcomes: outcomes still differ through other features">None: the model does not use gender, so it is fair</div>
     </div>
     <div class="callout tip why"><b>Why.</b> The harmful error in a support decision is the missed eligible applicant, and need differs between groups, so error rates among the eligible are what must be equal.</div>
@@ -258,7 +258,7 @@
     <div class="card c-coral flat frag"><h4>Use changes</h4><p class="small mb0">A queue order slowly becomes a decision nobody checks.</p></div>
   </div>
   <div class="callout tip mt frag">An audit finding holds until something changes. A schedule of output reviews finds out when.</div>
-  <aside class="notes"><p>Ask: what could make yesterday's audit out of date? Press 1: the inputs. Press 2: the people. Press 3: the use. Press 4: the answer to all three.</p><p>SDAIA's AI Ethics Principles, at the deploy-and-monitor stage of the fairness principle, ask that the predefined fairness metrics be monitored in production and that any deviation beyond the allowed threshold be investigated. This session turns that into a schedule with numbers, triggers and owners, and into what the officers who use the score are told. Source: AI Ethics Principles (SDAIA), fairness principle, deploy and monitor.</p></aside>
+  <aside class="notes"><p>Ask: what could make Session 1's audit out of date? Press 1: the inputs. Press 2: the people. Press 3: the use. Press 4: the answer to all three.</p><p>SDAIA's AI Ethics Principles, at the deploy-and-monitor stage of the fairness principle, ask that the predefined fairness metrics be monitored in production and that any deviation beyond the allowed threshold be investigated. This session turns that into a schedule with numbers, triggers and owners, and into what the officers who use the score are told. Source: AI Ethics Principles (SDAIA), fairness principle, deploy and monitor.</p></aside>
 </section>
 
 <section class="slide" id="review-schedule" data-lo="LO5" data-label="Schedule">
@@ -327,12 +327,12 @@
   <h2>One page tells the officers what the score can and cannot do</h2>
   <table class="t small">
     <tr><th>The note covers</th><th>For the screening model</th></tr>
-    <tr><td>What it is for</td><td class="frag" data-frag="a">it orders the officer's queue; the officer decides every application</td></tr>
+    <tr><td>What it is for</td><td class="frag" data-frag="a">to order the officer's queue; an officer must decide every application</td></tr>
     <tr><td>Where it is weaker</td><td class="frag" data-frag="b">it misses eligible non-Saudi women more often; worse when income is missing</td></tr>
     <tr><td>When not to rely on it</td><td class="frag" data-frag="c">when income is missing, for household types it rarely saw, after a form or rule change</td></tr>
     <tr><td>What to report</td><td class="frag" data-frag="d">any case the officer thinks it got wrong</td></tr>
   </table>
-  <aside class="notes"><p>Have each table write its own line for a row before you show it. Press 1: the use. Press 2: the limits by group. Press 3: the cases to distrust. Press 4: the reports.</p><p>The training note is written from the audit and the reviews, and it changes when they do: after February 2026 the third line should name the new form. Officers' reports of wrong scores are a second, cheap input to the schedule. The officers' review itself, with overrides and seeded cases against automation bias (trusting the score because a machine gave it), has its depth in DS-207.</p></aside>
+  <aside class="notes"><p>Have each table write its own line for a row before you show it. Press 1: the use, as the rule the note sets. It is not yet the practice: in the deployment log, 37.4% of applications, those scored below 0.2, were declined with no officer review; Day 4 comes back to this. Press 2: the limits by group. Press 3: the cases to distrust. Press 4: the reports.</p><p>The training note is written from the audit and the reviews, and it changes when they do: after February 2026 the third line should name the new form. Officers' reports of wrong scores are a second, cheap input to the schedule. The officers' review itself, with overrides and seeded cases against automation bias (trusting the score because a machine gave it), has its depth in DS-207.</p></aside>
 </section>
 
 <section class="slide" id="check-trigger" data-lo="LO5" data-label="Checkpoint">
@@ -413,7 +413,7 @@ model.fit(X, y, logisticregression__sample_weight=w)</code></pre>
     <tr><td>Reweighting</td><td class="num frag" data-frag="a">84.5%</td><td class="num frag" data-frag="a">12.6 pts</td><td class="num frag" data-frag="a">34.9%</td></tr>
     <tr><td>Group thresholds</td><td class="num frag" data-frag="b">84.5%</td><td class="num frag" data-frag="b">10.0 pts</td><td class="num frag" data-frag="b">32.2%</td></tr>
   </table>
-  <div class="callout note mt frag" data-frag="c"><b>Accuracy did not fall.</b> The cost here is not accuracy: it is a rule that uses protected attributes, and a gap that remains.</div>
+  <div class="callout note mt frag" data-frag="c"><b>Accuracy did not fall.</b> The cost here is not accuracy: it is a rule that uses gender and nationality, and a gap that remains.</div>
   <aside class="notes"><p>Start from the baseline's 12.9 points. Ask for a number for each row. Press 1: reweighting barely moves it. Press 2: thresholds narrow it a little. Press 3: what each one costs.</p><p>From Lab 3.4. The non-Saudi women's rate stays far from the 22.5% target on the reporting half because their threshold rests on 143 eligible applicants in the tuning half. Honest reporting of a mitigation includes what it did not achieve.</p></aside>
 </section>
 
@@ -423,7 +423,7 @@ model.fit(X, y, logisticregression__sample_weight=w)</code></pre>
   <div class="quiz" data-type="single" data-lo="LO5">
     <p class="lead">Reweighting moved the FNR gap from 12.9 to 12.6 points. Group thresholds moved it to 10.0, at the same accuracy. The gap comes mostly from missing and mis-recorded income. What do you recommend to the director?</p>
     <div class="opts">
-      <div class="opt" data-why="Reads an unchanged accuracy as a free fix: the rule uses protected attributes and the gap remains">Group thresholds as the permanent fix, since accuracy did not fall</div>
+      <div class="opt" data-why="Reads an unchanged accuracy as a free fix: the rule uses gender and nationality, and the gap remains">Group thresholds as the permanent fix, since accuracy did not fall</div>
       <div class="opt" data-ok>Fix income recording first; thresholds only as an approved interim measure</div>
       <div class="opt" data-why="Ignores what the evidence showed: the weights cannot repair a wrong feature">Reweighting, because pre-processing is always preferable</div>
       <div class="opt" data-why="Treats an unfinished fix as no fix: a narrowed gap with monitoring is better than the baseline">Neither, since the gap is not closed completely</div>

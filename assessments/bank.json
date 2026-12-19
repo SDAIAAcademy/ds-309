@@ -527,9 +527,9 @@
       "correct": [
         1
       ],
-      "explanation": "Group thresholds cut the gap by 12.9 - 10.0 = 2.9 points; reweighting by only 0.3. Using protected attributes at decision time needs an explicit, documented approval. Neither mitigation removes the cause: 24% of non-Saudi women applicants lack an income value, which the model reads as a decline, so the lasting fix is at the data source.",
+      "explanation": "Group thresholds cut the gap by 12.9 - 10.0 = 2.9 points; reweighting by only 0.3. Using gender and nationality at decision time needs an explicit, documented approval. Neither mitigation removes the cause: 24% of non-Saudi women applicants lack an income value, which the model reads as a decline, so the lasting fix is at the data source.",
       "misconceptions": [
-        "Deploys a group rule without the approval that its use of protected attributes needs, and leaves the cause",
+        "Deploys a group rule without the approval that its use of gender and nationality needs, and leaves the cause",
         "",
         "Chooses the mitigation that barely works: it narrows the gap by 0.3 points",
         "Relies on leaving the attributes out; missing income still carries the gap"

@@ -201,7 +201,7 @@ meas.map(d_in=1)                 # the epsilon spent when one person changes</co
       <li>The use: a dashboard that compares districts</li>
       <li>The rule agreed with the director: typical error under <b>5%</b> in the smallest districts</li>
       <li class="frag" data-frag="a">0.1 fails (16%); 0.5 meets it (3.1%); 1.0 meets it with margin</li>
-      <li class="frag" data-frag="b"><b>Epsilon 0.5 per release</b>: the smallest budget that meets the accuracy the use needs</li>
+      <li class="frag" data-frag="b"><b>Epsilon 0.5 per release</b>: the smallest of the three tested that meets the rule</li>
     </ul>
     <div class="card c-coral frag" data-frag="c"><h4>The budget is per release</h4><p class="small mb0">Each refresh of the dashboard spends it again.</p></div>
   </div>
@@ -282,7 +282,7 @@ ask(district == "DG-05", women, non-Saudi, born before 1966)
 
 <section class="slide" id="differencing" data-lo="LO3" data-label="Two refreshes">
   <div class="kicker">Two ordinary publications</div>
-  <h2>Two refreshes of the dashboard, one week apart</h2>
+  <h2>Two refreshes of the dashboard, eight days apart</h2>
   <p class="small frag" data-frag="a">The smallest approved cell in either refresh is 36: "suppress below 5" removes nothing.</p>
   <table class="t small">
     <tr><th>District DG-05</th><th class="num">Refresh of 21 June</th><th class="num">Refresh of 29 June</th><th class="num frag" data-frag="b">Difference</th></tr>
@@ -290,10 +290,10 @@ ask(district == "DG-05", women, non-Saudi, born before 1966)
     <tr><td>Approved</td><td class="num">108</td><td class="num">109</td><td class="num frag" data-frag="b">1</td></tr>
   </table>
   <div class="mt"><ul class="bullets">
-    <li class="frag" data-frag="c">A neighbour knows one family in DG-05 applied that week. The pair tells her it was <b>approved</b></li>
+    <li class="frag" data-frag="c">A neighbour knows one family in DG-05 applied in those days. The pair tells her it was <b>approved</b></li>
     <li class="frag" data-frag="d">The risk is in the difference, which nobody published and nobody checked</li>
   </ul></div>
-  <aside class="notes"><p>Nobody queried anything here. Ask: which cell would a rule of "suppress below 5" remove? Press 1: none. Press 2: the difference. Press 3: what it tells a neighbour. Press 4: where the risk sits.</p><p>Computed by labs/_tools/differencing_numbers.py from applicants.csv.gz. In DI-01 the same week shows one more application and no more approvals, which discloses a decline. Overlapping cuts do the same as overlapping dates: approved applicants per district minus those aged 60 or under is a table of older applicants that nobody approved for release.</p></aside>
+  <aside class="notes"><p>Nobody queried anything here. Ask: which cell would a rule of "suppress below 5" remove? Press 1: none. Press 2: the difference. Press 3: what it tells a neighbour. Press 4: where the risk sits.</p><p>Computed by labs/_tools/differencing_numbers.py from applicants.csv.gz. In DI-01 the same two refreshes show one more application and no more approvals, which discloses a decline. Overlapping cuts do the same as overlapping dates: approved applicants per district minus those aged 60 or under is a table of older applicants that nobody approved for release.</p></aside>
 </section>
 
 <section class="slide" id="tracker" data-lo="LO3" data-label="Three queries">
@@ -323,7 +323,7 @@ ask(district == "DG-05", women, non-Saudi, born before 1966)
 
 <section class="slide" id="noise-against-differencing" data-lo="LO3" data-label="Noise">
   <div class="kicker">Defence 2 · noise on every answer</div>
-  <h2>How often is the attacker right now?</h2>
+  <h2>With noise, how often is the attacker right?</h2>
   <div class="cols cols-2 gap-s">
     <div class="stat center"><div class="big">100%</div><div class="lbl">attacker right on exact answers (20 of 20)</div></div>
     <div class="stat center frag"><div class="big">56.4%</div><div class="lbl">right when each answer carries noise at epsilon 0.5 (4,000 guesses): close to a coin toss</div></div>
@@ -374,10 +374,10 @@ ask(district == "DG-05", women, non-Saudi, born before 1966)
   <h2>A test copy must pass the format checks and keep the joins, with no real identifier</h2>
   <div class="cols cols-3 gap-s">
     <div class="card c-coral flat"><h4>Random strings</h4><p class="small mb0 frag" data-frag="a">Fail the format checks and break every join to payments.</p></div>
-    <div class="card c-amber flat"><h4>A keyed hash</h4><p class="small mb0 frag" data-frag="b">Keeps joins, loses the format, and two values can end up the same.</p></div>
+    <div class="card c-amber flat"><h4>A keyed hash</h4><p class="small">A fixed code made with a secret key.</p><p class="small mb0 frag" data-frag="b">Keeps joins, loses the format, and two values can end up the same.</p></div>
     <div class="card c-teal flat"><h4>Format-preserving masking</h4><p class="small mb0 frag" data-frag="c">Keeps format, check digit and joins; reversible only with the key.</p></div>
   </div>
-  <aside class="notes"><p>Read the request. Ask of each option: which part of the request does it fail? A keyed hash turns a value into a fixed code with a secret key. Press 1: random strings. Press 2: the hash. Press 3: the third fails none.</p><p>Test and development copies are one of the commonest ways personal data leaks: they sit in less protected systems, with more people and vendors given access. The developers' system validates every identifier, so the masking must keep the shape and the check digit, and it joins applicants to payments, so it must be deterministic. Synthetic data, the other way to build test data, is taught in DS-405.</p></aside>
+  <aside class="notes"><p>Read the request. Ask of the first two options: which part of the request does it fail? Press 1: random strings. Press 2: the hash. Press 3: the third fails none.</p><p>Test and development copies are one of the commonest ways personal data leaks: they sit in less protected systems, with more people and vendors given access. The developers' system validates every identifier, so the masking must keep the shape and the check digit, and it joins applicants to payments, so it must be deterministic. Synthetic data, the other way to build test data, is taught in DS-405.</p></aside>
 </section>
 
 <section class="slide" id="fpe-how" data-lo="LO4" data-label="Masking">
@@ -396,7 +396,7 @@ ask(district == "DG-05", women, non-Saudi, born before 1966)
   <aside class="notes"><p>Press 1: the applicant number. Ask: the case reference holds the same six digits; what must its masked form hold for the join to work? Press 2: the same masked digits. Press 3: the national identifier. Press 4: the property that makes it work, a keyed permutation of the digits. Press 5: where the key lives.</p><p>Lab 2.4 uses a ten-round Feistel network with a keyed hash in each round: the construction behind FF1 in NIST SP 800-38G. It is written out for teaching; production masking uses a vetted library and a key from a key store. The Luhn check digit of the case reference is recomputed after masking, so the validator passes. Source: NIST SP 800-38G Rev. 1 (draft), Methods for Format-Preserving Encryption.</p></aside>
 </section>
 
-<section class="slide" id="reserved-range" data-lo="LO4" data-label="Collisions">
+<section class="slide" id="reserved-range" data-lo="LO4" data-label="Two counts">
   <div class="kicker">60,000 masked values of each kind</div>
   <h2>How many masked numbers belong to some other real applicant?</h2>
   <div class="cols cols-2 gap-s">
@@ -464,7 +464,7 @@ ask(district == "DG-05", women, non-Saudi, born before 1966)
   <div class="kicker">Checkpoint</div>
   <h2>Is the masked test copy anonymised?</h2>
   <div class="quiz" data-type="single" data-lo="LO4">
-    <p class="lead">The masked copy passes every validator, keeps all 8,000 payment joins and holds no real applicant number. The project manager wants to call it anonymised and give a contractor access. What do you answer?</p>
+    <p class="lead">The masked copy passes every format check, keeps all 8,000 payment joins and holds no real applicant number. The project manager wants to call it anonymised and give a contractor access. What do you answer?</p>
     <div class="opts">
       <div class="opt" data-why="Equates replacing identifiers with anonymisation, though the key and the quasi-identifiers remain">Yes: no real identifier remains in it</div>
       <div class="opt" data-why="Removes one way back but leaves 59,458 records unique on three ordinary fields">Yes, once the masking key is deleted</div>

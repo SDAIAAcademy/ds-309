@@ -49,6 +49,7 @@
     "attribute disclosure",
     "equivalence class|equivalence classes",
     "k-anonymity",
+    "average risk",
     "homogeneity",
     "l-diversity",
     "generalisation|generalise|generalised|generalising",
@@ -231,7 +232,7 @@
             ],
             "stretch": "Rewrite the researcher's request so that it asks for the minimum necessary"
           },
-          "summary": "Five release controls compared by what each guarantees, what it costs the analysis and what it needs around it; the classification level is recalled, not taught"
+          "summary": "Five release controls compared by what each guarantees, what it costs the analysis and what it needs around it"
         },
         {
           "title": "Linkage attacks",
@@ -543,7 +544,7 @@
             ],
             "stretch": "Rebuild the table with Fairlearn's MetricFrame and compare"
           },
-          "summary": "From AE-201's errors by slice to selection rate, false negative rate and precision by group and intersection, with intervals and counts"
+          "summary": "Selection rate, error rates and precision by group and intersection, with intervals and counts"
         },
         {
           "title": "Criteria that conflict",
@@ -754,7 +755,7 @@
             ],
             "stretch": "Write a one-paragraph summary of the card for applicants"
           },
-          "summary": "Starting from AE-201's model card: the intended and out-of-scope uses, performance by group and intersection with counts and intervals, and the fairness criterion with its cost"
+          "summary": "The intended and out-of-scope uses, performance by group and intersection with counts and intervals, and the fairness criterion with its cost"
         },
         {
           "title": "Risk scores argued from evidence",
@@ -796,7 +797,7 @@
             ],
             "stretch": "Add a fifth risk from your own audit and score it"
           },
-          "summary": "Applying the national framework's scales from FN-106 and the impact assessment from DS-207: each likelihood, impact, treatment and residual risk argued from a measured number"
+          "summary": "Each likelihood, impact, treatment and residual risk argued from a measured number, on the national framework's scales"
         },
         {
           "title": "Evidence behind a fairness claim",

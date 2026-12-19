@@ -5,11 +5,14 @@
 Paced for a room: each term is explained on the slide where it first appears, and points appear one press at a time in the order the notes speak them. Every slide id, answer key and measured number is kept.
 
 - Added: day 1 slide `course-map`; `pdpl-recap` is now the opening recap "What this course assumes".
-- Added: `terms` in `course.json`, the 59 terms the slides define, so that the check finds a term used before its definition.
+- Added: `terms` in `course.json`, the 60 terms the slides define, so that the check finds a term used before its definition.
 - Changed: slides that ask the room for an answer have neutral headings and labels, and the answer appears on a press.
 - Changed: `match-control` (day 1) matches two uses, not five; the other three are left to the checkpoint and to lab 1.2. `measured-cost` no longer lists the labs.
 - Changed: `choose-by-harm` (day 3) teaches how to choose and leaves the fund's own choice to the checkpoint that follows; `check-mitigation` now comes before `recommendation`, and `check-likelihood` (day 4) right after `argue-from-evidence`.
 - Changed: the opening text of labs 3.1, 4.2 and 4.3, one line each in labs 1.1 and 3.3, and the pre-work line in the README say what is needed in plain words instead of naming other courses. No lab code changed.
+- Changed: the question of `check-likelihood` (day 4) now gives the fact it turns on, that 37.4% of applications are declined with no officer review; `user-training` (day 3) and `intended-use` (day 4) word the officer's decision as the rule, not the present practice. The key is the same.
+- Changed: the session summaries of days 1, 3 and 4 say what each session does and name no other course; average risk and the keyed hash are explained where they first appear, and "protected attributes" is now "gender and nationality" on day 3 and in the explanation of one practice item.
+- Fixed: `recommend-budget` (day 2) recommends the smallest of the three budgets tested; the two refreshes on `differencing` (day 2) are eight days apart.
 - Fixed: one answer in lab 4.3 and several trainer notes now give the framework or the law as the reason for a rule.
 
 ## 2027.3.0 (2026-12-14)

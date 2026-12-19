@@ -71,7 +71,7 @@ uv run jupyter lab</code></pre>
   <h2>What this course assumes</h2>
   <ul class="bullets">
     <li class="frag"><dfn>Personal data</dfn> is any data that could lead to identifying a person, directly or indirectly.</li>
-    <li class="frag">It is used for the purpose it was collected for; another use needs a case the law lists, and only the fields it needs.</li>
+    <li class="frag">It is used for the purpose it was collected for. Another use is allowed only in cases the law lists. Either way, use only the fields needed.</li>
     <li class="frag"><dfn data-term="pseudonymised|pseudonymisation|pseudonymise">Pseudonymised</dfn> data carries a code in place of names. It is still personal data.</li>
     <li class="frag">A rule's <dfn>recall</dfn> is the share of the true cases it finds; its <dfn>precision</dfn> is the share of its hits that are right.</li>
   </ul>
@@ -393,6 +393,7 @@ uv run jupyter lab</code></pre>
 <section class="slide" id="three-releases-risk" data-lo="LO2" data-label="Three releases">
   <div class="kicker">Three candidates for the study</div>
   <h2>How exposed are the same 60,000 people in each release?</h2>
+  <p class="small"><dfn>Average risk</dfn>: the mean chance of picking the right record.</p>
   <table class="t small">
     <tr><th>Release</th><th>Quasi-identifiers</th><th class="num">Unique</th><th class="num">In classes below 5</th><th class="num">Average risk</th></tr>
     <tr><td>A</td><td>birth date, gender, postcode</td><td class="num frag" data-frag="a">59,458</td><td class="num frag" data-frag="a">100%</td><td class="num frag" data-frag="a">0.996</td></tr>
@@ -400,7 +401,7 @@ uv run jupyter lab</code></pre>
     <tr><td>C</td><td>age band, gender, region, nationality</td><td class="num frag" data-frag="c">7</td><td class="num frag" data-frag="c">0.1%</td><td class="num frag" data-frag="c">0.004</td></tr>
   </table>
   <p class="small mt-s frag" data-frag="d">All three have k = 1.</p>
-  <aside class="notes"><p>Ask: in release A, how many of the 60,000 are unique? Press 1: nearly all. Press 2: release B. Press 3: release C. Ask: what is k for each of the three? Press 4: the same for all.</p><p>From Lab 1.4. The next slide explains average risk. Release A is worse than Sweeney's census finding: 99.1% unique, because a fund's applicants are a small population spread over many postcodes. k alone says all three are equally bad, so read unique, below five and average risk together.</p></aside>
+  <aside class="notes"><p>Read the line on average risk. Ask: in release A, how many of the 60,000 are unique? Press 1: nearly all. Press 2: release B. Press 3: release C. Ask: what is k for each of the three? Press 4: the same for all.</p><p>From Lab 1.4. The next slide shows how average risk is computed. Release A is worse than Sweeney's census finding: 99.1% unique, because a fund's applicants are a small population spread over many postcodes. k alone says all three are equally bad, so read unique, below five and average risk together.</p></aside>
 </section>
 
 <section class="slide" id="k-is-a-floor" data-lo="LO2" data-label="k">
@@ -409,12 +410,12 @@ uv run jupyter lab</code></pre>
   <div class="cols cols-2">
     <ul class="bullets">
       <li class="frag" data-frag="a"><b>k = 5</b>: every record hides among at least five; one unique record makes k = 1 for the whole release</li>
-      <li class="frag" data-frag="b">The fund's target in this course: <b>k of at least 5</b></li>
+      <li class="frag" data-frag="b">The fund's target: <b>k of at least 5</b></li>
       <li class="frag" data-frag="c">Report k with the <b>share below the target</b> and the <b>average risk</b></li>
     </ul>
-    <div class="card c-teal frag" data-frag="d"><h4>Average risk</h4><p class="small mb0">The mean of one over the class size: the chance that a prosecutor picks the right record. Release C: 0.004. Its maximum is still 1.</p></div>
+    <div class="card c-teal frag" data-frag="d"><h4>Average risk</h4><p class="small mb0">Each record's risk is one over its class size. Release C averages 0.004; its highest is still 1.</p></div>
   </div>
-  <aside class="notes"><p>Press 1: what k promises. Press 2: the fund's target. Press 3: what to report beside it. Press 4: how to read the average risk.</p><p>Why five? It is a common choice, not a law. Write the target and its reason in the release log; Day 4's documents use it. Some organisations use 10 for health data. The number matters less than measuring and reporting it honestly.</p></aside>
+  <aside class="notes"><p>Press 1: what k promises. Press 2: the fund's target. Press 3: what to report beside it. Press 4: how the average risk is computed, for an attacker who knows the person is in the release.</p><p>Why five? It is a common choice, not a law. Write the target and its reason in the release log; Day 4's documents use it. Some organisations use 10 for health data. The number matters less than measuring and reporting it honestly.</p></aside>
 </section>
 
 <section class="slide" id="attribute-disclosure" data-lo="LO2" data-label="One class">
@@ -437,7 +438,7 @@ k        = sizes.min()
 below_5  = (sizes &lt; 5).mean()
 avg_risk = (1 / sizes).mean()</code></pre>
     <div class="stack">
-      <div class="card c-teal flat frag"><h4>ARX</h4><p class="small mb0">A desktop and Java tool that searches for a treatment and measures risk and detail lost.</p></div>
+      <div class="card c-teal flat frag"><h4>ARX</h4><p class="small mb0">A desktop and Java tool that searches for treatments and measures risk.</p></div>
       <div class="card c-cyan flat frag"><h4>sdcMicro</h4><p class="small mb0">An R package for statistical disclosure control.</p></div>
     </div>
   </div>
@@ -480,7 +481,7 @@ avg_risk = (1 / sizes).mean()</code></pre>
   <div class="kicker">Tomorrow · Day 2</div>
   <h2>Release with less risk</h2>
   <ul class="bullets">
-    <li>Treat release A to k of at least five and measure what the analysis loses</li>
+    <li>Treat release A to k of at least five and measure the loss</li>
     <li>Publish district counts with differential privacy</li>
     <li>Attack the fund's statistics service, then defend it</li>
     <li>Mask a test copy and check what leaves the fund</li>
