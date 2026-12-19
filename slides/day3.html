@@ -179,10 +179,10 @@
     <div class="row"><span>Women</span><div class="bar c-coral frag" data-frag="a" style="--w:60%"></div><span class="val frag" data-frag="a">59.7%</span></div>
     <div class="row"><span>Men</span><div class="bar c-teal frag" data-frag="a" style="--w:49%"></div><span class="val frag" data-frag="a">49.3%</span></div>
   </div>
-  <ul class="bullets mt-s">
+  <div class="mt"><ul class="bullets">
     <li class="frag" data-frag="b">Women applicants are more often heads of lower-income households in this data</li>
     <li class="frag" data-frag="c">The share eligible is a group's <dfn data-term="base rate|base rates">base rate</dfn>. When base rates differ, a model that is not perfect cannot satisfy all criteria at once</li>
-  </ul>
+  </ul></div>
   <aside class="notes"><p>Ask for two numbers. Press 1: the shares. Press 2: why. Press 3: the name and the consequence, the fact that forces a choice.</p><p>The impossibility result: with different base rates and an imperfect classifier, calibration-type criteria and error-rate criteria cannot all hold. Do not prove it; Lab 3.2 shows it on the data in eight minutes. Source: Kleinberg, Mullainathan and Raghavan, Inherent Trade-Offs in the Fair Determination of Risk Scores.</p></aside>
 </section>
 
@@ -289,11 +289,11 @@
   <h2>Which rule would you run for the fund?</h2>
   <table class="t small">
     <tr><th>Rule</th><th class="num">Fired</th><th class="num">False alarms</th><th>First true alarm</th></tr>
-    <tr><td>A: one month more than 5 points below the baseline (the first months)</td><td class="num frag" data-frag="a">10</td><td class="num frag" data-frag="a">5</td><td class="frag" data-frag="a">February 2026</td></tr>
+    <tr><td>A: one month more than 5 points below the baseline (its first six months)</td><td class="num frag" data-frag="a">10</td><td class="num frag" data-frag="a">5</td><td class="frag" data-frag="a">February 2026</td></tr>
     <tr><td>B: two months pooled, interval below the baseline's</td><td class="num frag" data-frag="b">4</td><td class="num frag" data-frag="b">0</td><td class="frag" data-frag="b">March 2026</td></tr>
   </table>
   <div class="callout warn mt frag" data-frag="c"><b>Rule B.</b> It is a month slower and never fires at noise. A trigger that fires at noise is soon ignored, and then it misses the real change.</div>
-  <aside class="notes"><p>The baseline is the rate over the first months. Vote: A or B? Press 1: rule A's year. Press 2: rule B's year. Vote again. Press 3: the choice and its reason.</p><p>From Lab 3.3, task 3. The change: from February 2026 a new upload form lost the income document of many non-Saudi women applicants. Rule A's five false alarms fell on non-Saudi men and women before the change. Choose the rule before the year starts and write it into the schedule; a rule chosen after seeing the data is fitted to it.</p></aside>
+  <aside class="notes"><p>Vote: A or B? Press 1: rule A's year. Press 2: rule B's year. Vote again. Press 3: the choice and its reason.</p><p>From Lab 3.3, task 3. The change: from February 2026 a new upload form lost the income document of many non-Saudi women applicants. Rule A's five false alarms fell on non-Saudi men and women before the change. Choose the rule before the year starts and write it into the schedule; a rule chosen after seeing the data is fitted to it.</p></aside>
 </section>
 
 <section class="slide" id="inputs-beside-outputs" data-lo="LO5" data-label="Inputs">

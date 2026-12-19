@@ -272,11 +272,11 @@ ask(district == "DG-05", women, non-Saudi, born before 1966)
     <tr><td>District DH-06, without men born on 10 July 1966</td><td class="num">1,343</td><td class="num">612</td></tr>
     <tr class="frag" data-frag="a"><td>Difference: the neighbour</td><td class="num">1</td><td class="num">0: declined</td></tr>
   </table>
-  <ul class="bullets mt-s">
+  <div class="mt"><ul class="bullets">
     <li class="frag" data-frag="b">Subtracting two allowed answers is a <dfn data-term="differencing attack|differencing">differencing attack</dfn></li>
     <li class="frag" data-frag="c">Needed: the neighbour's district, gender and birth date, and that he applied</li>
     <li class="frag" data-frag="d">On the fund's service it recovers <b>20 of 20</b> decisions; no query is refused</li>
-  </ul>
+  </ul></div>
   <aside class="notes"><p>Ask the heading and give the room a minute with the two rows. Press 1: one person, no approval. Press 2: the name. Press 3: what the attacker had to know. Press 4: the result of Lab 2.3.</p><p>Both queries describe more than a thousand people, so the rule answers both. "Everyone except" is a common filter. The 20 targets are applicants unique on district, gender and birth date, which most applicants are. The same holds for any sensitive value the service reports, such as a mean income: the difference of two sums is one person's income.</p></aside>
 </section>
 
@@ -289,10 +289,10 @@ ask(district == "DG-05", women, non-Saudi, born before 1966)
     <tr><td>Applications</td><td class="num">246</td><td class="num">247</td><td class="num frag" data-frag="b">1</td></tr>
     <tr><td>Approved</td><td class="num">108</td><td class="num">109</td><td class="num frag" data-frag="b">1</td></tr>
   </table>
-  <ul class="bullets mt-s">
+  <div class="mt"><ul class="bullets">
     <li class="frag" data-frag="c">A neighbour knows one family in DG-05 applied that week. The pair tells her it was <b>approved</b></li>
     <li class="frag" data-frag="d">The risk is in the difference, which nobody published and nobody checked</li>
-  </ul>
+  </ul></div>
   <aside class="notes"><p>Nobody queried anything here. Ask: which cell would a rule of "suppress below 5" remove? Press 1: none. Press 2: the difference. Press 3: what it tells a neighbour. Press 4: where the risk sits.</p><p>Computed by labs/_tools/differencing_numbers.py from applicants.csv.gz. In DI-01 the same week shows one more application and no more approvals, which discloses a decline. Overlapping cuts do the same as overlapping dates: approved applicants per district minus those aged 60 or under is a table of older applicants that nobody approved for release.</p></aside>
 </section>
 
@@ -300,10 +300,10 @@ ask(district == "DG-05", women, non-Saudi, born before 1966)
   <div class="kicker">Padding the query</div>
   <h2>Add the first two answers and subtract the third. What is left?</h2>
   <div class="card c-navy"><p class="mb0">approved(target <b>or</b> all men) + approved(target <b>or</b> no men) − approved(everyone) <span class="frag" data-frag="a">= approved(target)</span></p></div>
-  <ul class="bullets mt">
+  <div class="mt"><ul class="bullets">
     <li class="frag" data-frag="b">Each of the three queries covers more than 20,000 applicants, and no two of them differ by fewer</li>
     <li class="frag" data-frag="c">Such a padded set of queries is a <dfn data-term="tracker|trackers">tracker</dfn>. Almost any database with a minimum-group rule has one (Denning, Denning and Schwartz, 1979)</li>
-  </ul>
+  </ul></div>
   <aside class="notes"><p>Work it on the board with the target as a woman: the first query is all men plus her, the second is all women, the third is everyone. Ask the heading. Press 1: the target, and nobody else. Press 2: how large the three groups are. Press 3: the name.</p><p>The identity holds because "target or men" and "target or not men" together count every applicant once and the target twice. The stretch of Lab 2.3 runs it and recovers all 20 decisions. Source: Denning, Denning and Schwartz, The tracker: a threat to statistical database security (1979).</p></aside>
 </section>
 
@@ -389,10 +389,10 @@ ask(district == "DG-05", women, non-Saudi, born before 1966)
     <tr><td>Case reference</td><td><code>YC-2024-016392-1</code></td><td class="frag" data-frag="b"><code>YC-2024-910767-1</code>, check digit recomputed</td></tr>
     <tr><td>National identifier</td><td><code>SYN2362178</code></td><td class="frag" data-frag="c"><code>SYN2060389</code></td></tr>
   </table>
-  <ul class="bullets mt-s">
+  <div class="mt"><ul class="bullets">
     <li class="frag" data-frag="d">Same input, same output, never two alike: the joins survive</li>
     <li class="frag" data-frag="e">The key stays with the data protection officer, never in the test system</li>
-  </ul>
+  </ul></div>
   <aside class="notes"><p>Press 1: the applicant number. Ask: the case reference holds the same six digits; what must its masked form hold for the join to work? Press 2: the same masked digits. Press 3: the national identifier. Press 4: the property that makes it work, a keyed permutation of the digits. Press 5: where the key lives.</p><p>Lab 2.4 uses a ten-round Feistel network with a keyed hash in each round: the construction behind FF1 in NIST SP 800-38G. It is written out for teaching; production masking uses a vetted library and a key from a key store. The Luhn check digit of the case reference is recomputed after masking, so the validator passes. Source: NIST SP 800-38G Rev. 1 (draft), Methods for Format-Preserving Encryption.</p></aside>
 </section>
 

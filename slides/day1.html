@@ -321,10 +321,10 @@ uv run jupyter lab</code></pre>
     <div class="row"><span>On social security</span><div class="bar c-amber frag" data-frag="b" style="--w:14%"></div><span class="val frag" data-frag="b">420</span></div>
     <div class="row"><span>Disability in household</span><div class="bar c-purple frag" data-frag="b" style="--w:9%"></div><span class="val frag" data-frag="b">267</span></div>
   </div>
-  <ul class="bullets mt">
+  <div class="mt"><ul class="bullets">
     <li class="frag" data-frag="c">Finding a person's row is <dfn>identity disclosure</dfn></li>
     <li class="frag" data-frag="d">Learning a sensitive value about them is <dfn>attribute disclosure</dfn></li>
-  </ul>
+  </ul></div>
   <aside class="notes"><p>Ask: of the 3,042 named people, how many does the attacker now know were declined? Press 1: more than half. Press 2: the two other facts, plus the exact monthly income of every named person. Press 3: the first kind of disclosure (this row is Fulana). Press 4: the second (Fulana is on social security).</p><p>Counts from task 4 of Lab 1.3. The second kind can happen without the first: Session 4 comes back to it.</p></aside>
 </section>
 
@@ -383,10 +383,10 @@ uv run jupyter lab</code></pre>
     <tr><td>41-50</td><td>M</td><td>Region R13</td><td>Saudi</td><td class="num frag" data-frag="a">409</td></tr>
     <tr><td>51-60</td><td>F</td><td>Region R02</td><td>Non-Saudi</td><td class="num frag" data-frag="b">1</td></tr>
   </table>
-  <ul class="bullets mt-s">
+  <div class="mt"><ul class="bullets">
     <li class="frag" data-frag="c">Everyone who looks the same on the quasi-identifiers forms an <dfn data-term="equivalence class|equivalence classes">equivalence class</dfn>; a class of 1 is a <b>unique</b> record</li>
     <li class="frag" data-frag="d">The size of the smallest class is the release's <b>k</b>. Setting a minimum for it is <dfn>k-anonymity</dfn></li>
-  </ul>
+  </ul></div>
   <aside class="notes"><p>Ask of each row: how many of the 60,000 applicants look like this? Press 1: the two large groups. Ask again for the woman in Region R02. Press 2: nobody else. Press 3: the name for such a group. Press 4: the name for the minimum.</p><p>The last row is one of the seven unique records of release C in Lab 1.4; the other sizes are real too. A class is defined only by the fields you declared quasi-identifiers: choose them by the outsider test of Session 1.</p></aside>
 </section>
 
@@ -419,12 +419,12 @@ uv run jupyter lab</code></pre>
 
 <section class="slide" id="attribute-disclosure" data-lo="LO2" data-label="One class">
   <div class="kicker">A neighbour in a class of five</div>
-  <h2>Five people look alike, and all five are on social security</h2>
+  <h2>k is met. What can still go wrong for him?</h2>
   <div class="cols cols-2">
-    <div class="card c-coral frag"><h4><dfn>Homogeneity</dfn></h4><p class="small mb0">The whole class shares one value, so k is met and the value is disclosed anyway. In release B: 661 of 3,241 classes of five or more.</p></div>
+    <div class="card c-coral frag"><h4><dfn>Homogeneity</dfn></h4><p class="small mb0">All five are on social security: the class shares one value, so k is met and the value is disclosed anyway. In release B: 661 of 3,241 classes of five or more.</p></div>
     <div class="card c-purple frag"><h4><dfn>l-diversity</dfn></h4><p class="small mb0">Ask every class to hold at least l different values of the sensitive attribute. A partial fix: two values can still be "yes" and "almost yes".</p></div>
   </div>
-  <aside class="notes"><p>Ask: you know your neighbour is one of these five, but not which row is his. What have you learnt about him? Press 1: that he is on social security, without finding his row. Press 2: the usual repair and its limit.</p><p>The count is from the stretch of Lab 1.4. The stronger notion, t-closeness, asks each class's distribution of the sensitive value to be close to the whole table's; mention it by name only. Differential privacy (Day 2) is the answer that does not depend on which fields you thought of.</p></aside>
+  <aside class="notes"><p>Ask: five rows look alike, and you know your neighbour is one of them, but not which. How could you still learn something about him? Press 1: if all five are on social security, so is he; nobody had to find his row. Press 2: the usual repair and its limit.</p><p>The count is from the stretch of Lab 1.4. The stronger notion, t-closeness, asks each class's distribution of the sensitive value to be close to the whole table's; mention it by name only. Differential privacy (Day 2) is the answer that does not depend on which fields you thought of.</p></aside>
 </section>
 
 <section class="slide" id="tools-for-risk" data-lo="LO2" data-label="Tools">
