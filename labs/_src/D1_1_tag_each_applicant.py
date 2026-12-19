@@ -141,7 +141,7 @@ U.check(n_hits == U.json("reference/generator_facts.json")["notes_with_identifie
         "every planted identifier in the notes is found, and nothing else")
 
 # %% [markdown]
-# **Recall from DS-207.** Which of these fields may leave, and in what form, is a minimisation decision
+# **Recap.** Which of these fields may leave, and in what form, is a minimisation decision
 # taken against the purpose; a pseudonymised extract is still personal data. This lab does the step
 # before: finding everything that identifies.
 

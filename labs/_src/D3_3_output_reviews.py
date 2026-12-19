@@ -220,7 +220,7 @@ fnr.to_csv(U.out("lab33") / "audited_fnr.csv")
 
 # %% [markdown]
 # **Edit** the training note: it is yours, and it is what the officers read. Keep it to what changes their
-# decisions; the automation-bias design of the officers' review (DS-207) is assumed, not repeated here.
+# decisions; the design of the officers' review itself is outside this lab (depth: DS-207).
 
 # %% [markdown]
 # ## ✱ Stretch · The smallest audit sample that still detects the change

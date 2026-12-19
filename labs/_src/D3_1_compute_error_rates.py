@@ -9,8 +9,8 @@
 #
 # Internal audit at a public housing support fund (the case organisation) asks whether its eligibility
 # screening model treats some groups worse. You have 12,000 applications that the screening model
-# scored and that a full review then settled. AE-201 read a model's errors by slice; here every
-# slice gets the four metrics behind the fairness criteria (selection rate, false negative rate, false
+# scored and that a full review then settled. Every
+# group gets the four metrics behind the fairness criteria (selection rate, false negative rate, false
 # positive rate and precision), each with a 95% interval. You slice one intersection, mark the cells
 # too small to read, and report each criterion's gap with its own interval.
 #

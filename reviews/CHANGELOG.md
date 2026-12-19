@@ -1,5 +1,17 @@
 # Changes
 
+## 2027.4.0 (2026-12-20)
+
+Paced for a room: each term is explained on the slide where it first appears, and points appear one press at a time in the order the notes speak them. Every slide id, answer key and measured number is kept.
+
+- Added: day 1 slide `course-map`; `pdpl-recap` is now the opening recap "What this course assumes".
+- Added: `terms` in `course.json`, the 59 terms the slides define, so that the check finds a term used before its definition.
+- Changed: slides that ask the room for an answer have neutral headings and labels, and the answer appears on a press.
+- Changed: `match-control` (day 1) matches two uses, not five; the other three are left to the checkpoint and to lab 1.2. `measured-cost` no longer lists the labs.
+- Changed: `choose-by-harm` (day 3) teaches how to choose and leaves the fund's own choice to the checkpoint that follows; `check-mitigation` now comes before `recommendation`, and `check-likelihood` (day 4) right after `argue-from-evidence`.
+- Changed: the opening text of labs 3.1, 4.2 and 4.3, one line each in labs 1.1 and 3.3, and the pre-work line in the README say what is needed in plain words instead of naming other courses. No lab code changed.
+- Fixed: one answer in lab 4.3 and several trainer notes now give the framework or the law as the reason for a rule.
+
 ## 2027.3.0 (2026-12-14)
 
 Aligned with the Data Science badge track: synthetic data and privacy budgets across releases now belong to DS-405, bias types and the officer's review to DS-207, and classical model evaluation to AE-201. This course keeps what it uniquely owns and adds the topics the track gives it.

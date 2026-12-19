@@ -7,7 +7,7 @@
 #
 # Day 4 · Session 2 (Intended use and per-group performance) · 25 min.
 #
-# AE-201 wrote a model card. The card of the fund's eligibility screening model is missing the two
+# A model card says what a model is for, how it was tested and where it fails. The card of the fund's eligibility screening model is missing the two
 # sections an audit leans on: the intended use, stated as a decision, a population and a threshold,
 # and the performance by group and intersection, with counts and intervals, against the reviewed
 # outcome. You write both, with the fairness criterion and its cost and the limits a user must know,

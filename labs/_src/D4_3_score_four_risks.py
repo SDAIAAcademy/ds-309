@@ -7,8 +7,8 @@
 #
 # Day 4 · Session 3 (Risk scores argued from evidence) · 25 min.
 #
-# FN-106 taught the National AI Risk Management Framework's scales and DS-207 the privacy impact
-# assessment. Both need scores, and a score is only as good as its reason. Four risks came out of the
+# The National AI Risk Management Framework gives the scales, and a
+# privacy impact assessment uses them. Both need scores, and a score is only as good as its reason. Four risks came out of the
 # week's work, each with a measured number: k, epsilon, an attacker's success, a disparity. You score
 # each (likelihood 1 to 4, impact 1 to 4, level = likelihood × impact), argue every score from its
 # number, choose a treatment, score the residual risk from what the treatment measurably changes, and
@@ -173,7 +173,7 @@ register.to_csv(U.out("lab43") / "risk_register.csv", index=False)
 # <details><summary>Answers</summary>
 #
 # 1. The harm is happening now and was measured: it is almost certain without effective controls.
-# 2. R1, R2 and R4, whose levels (9, 12 and 9) are in the high band; the course entry and the framework's escalation both call for a human decision there.
+# 2. R1, R2 and R4, whose levels (9, 12 and 9) are in the high band; the framework's escalation calls for a human decision there.
 # 3. Review lowers the chance that a wrong score becomes a wrong decision (likelihood); for the applicant who is still wrongly declined, the harm is unchanged.
 # </details>
 #
