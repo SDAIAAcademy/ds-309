@@ -1,7 +1,7 @@
 ---
 course: "Responsible Data Science: Privacy, Fairness and Documentation"
 code: "DS-309"
-version: "2027.3.0"
+version: "2027.4.0"
 deck: "day4"
 day: 4
 language: "en"
@@ -28,8 +28,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 *Today*
 
 - **Session 1 · Datasheets**: What a datasheet of a de-identified release must answer, filled from the release log
-- **Session 2 · Intended use and per-group performance**: Starting from AE-201's model card: the intended and out-of-scope uses, performance by group and intersection with counts and intervals, and the fairness criterion with its cost
-- **Session 3 · Risk scores argued from evidence**: Applying the national framework's scales from FN-106 and the impact assessment from DS-207: each likelihood, impact, treatment and residual risk argued from a measured number
+- **Session 2 · Intended use and per-group performance**: The intended and out-of-scope uses, performance by group and intersection with counts and intervals, and the fairness criterion with its cost
+- **Session 3 · Risk scores argued from evidence**: Each likelihood, impact, treatment and residual risk argued from a measured number, on the national framework's scales
 - **Session 4 · Evidence behind a fairness claim**: A colleague's fairness claim rerun from their notebook and data: what evidence the claim needs, and the undocumented choices that changed it
 
 #### [day4#review-day3] Gender alone shows no gap. Is the model fair?
@@ -57,13 +57,15 @@ Course map: Day 4 of 4, session 1 of 4
 
 #### [day4#why-document] A file without its documentation invites the wrong use
 
-*What a recipient cannot see*
+*The researcher opens the file: 59,707 rows*
 
-- The researcher receives 59,707 rows: she cannot see the **293 suppressed** records
-- She cannot see that income is **as recorded**, overstated for the self-employed
-- She cannot see that the officer decision is **historical**, not a reviewed outcome
+What she cannot see in it:
 
-- **The datasheet answers.** Why the data exist, what is in them, how they were made and treated, what risk remains, and what they must not be used for.
+- **293 records** were suppressed
+- Income is **as recorded**, overstated for the self-employed
+- The officer decision is **historical**, not a reviewed outcome
+
+- **The datasheet answers.** A document that travels with the data: why it exists, what is in it, how it was made, and what it must not be used for.
 
 #### [day4#datasheet-sections] Seven sections, two of them for de-identified data
 
@@ -73,7 +75,7 @@ Course map: Day 4 of 4, session 1 of 4
 - **Composition.** Records, fields released and removed.
 - **Collection.** The source and what its fields really record.
 - **De-identification.** Risk before, treatment, risk after, utility.
-- **Residual risk.** What the treatment does not cover.
+- **Residual risk.** The risk left after the treatment.
 - **Uses · Maintenance.** Two sections: allowed and forbidden uses; contact and code.
 
 #### [day4#from-the-log] Fill the datasheet from the release log, never from memory
@@ -88,7 +90,9 @@ Course map: Day 4 of 4, session 1 of 4
 | k after treatment · links claimed | 5 · 0 |
 | Largest change: mean income, Region R10 | -1.01% |
 
-#### [day4#k-needs-context] "k = 5" means little without what it was measured on
+> The log records the run that was approved and released. A later rerun may give other numbers.
+
+#### [day4#k-needs-context] The datasheet says "k = 5". What else must it say?
 
 *One number is not a guarantee*
 
@@ -146,57 +150,61 @@ Write the datasheet for the de-identified release.
 
 Course map: Day 4 of 4, session 2 of 4
 
-#### [day4#card-recall] AE-201 wrote a model card; an audit leans on two of its sections
+#### [day4#card-recall] An audit leans on three parts of a model's documentation
 
-*Recap from AE-201*
+*The model's own document*
 
-- Model details, metrics, caveats: as in AE-201
+> **Recap.** A model card is a short document that says what a model is for, how it was tested and where it fails.
+
 - **Intended use**: the decision, the population, the threshold
 - **Per-group performance**: groups and intersections, with counts and intervals
-- Plus a **fairness** section: the criterion, the gap, the cost
+- **Fairness**: the criterion, the gap, the cost
 
-- **The model today.** No card: only a validation report the audit could not reproduce.
+- **The screening model today.** No card, only a validation report.
 
-#### [day4#intended-use] State the decision, the population and the threshold, not a purpose
+#### [day4#intended-use] "Supports eligibility decisions." Which use does that rule out?
 
-*Intended use*
+*A first draft of the card*
 
-| Part | The screening model |
+> **None.** Every later use fits that sentence, including the ones the audit warns against.
+
+| A testable intended use states | The screening model |
 | --- | --- |
-| **Decision supported** | the order in which officers review applications; every decision is an officer's |
-| **Population** | applicants to this housing support programme, all regions, applications of 2023 to 2026 |
-| **Threshold** | 0.5 marks "likely eligible"; a lower score never declines without review |
+| Decision supported | the order in which officers review applications; every decision must be an officer's |
+| Population | applicants to this housing support programme, all regions, applications of 2023 to 2026 |
+| Threshold | 0.5 marks "likely eligible"; a lower score must never decline without review |
 
-> **What goes wrong.** "Supports eligibility decisions." Every later use fits that sentence, including the ones the audit warns against.
+#### [day4#which-accuracy] Which accuracy belongs in the card?
 
-#### [day4#which-accuracy] Report accuracy against what really happened, not against officers
-
-*Metrics against the right outcome*
+*One model, two figures*
 
 - **88.1%** validation report: agreement with officers in Regions R12 and R08
-- **84.8%** the card: against the reviewed outcome of 12,000 applications
+- **84.8%** audit: against the reviewed outcome of 12,000 applications
 
-> **What goes wrong.** Copying the vendor's number into the card. It measured agreement with biased labels, in two regions.
+> **84.8%.** Report accuracy against what really happened. The other figure measured agreement with biased labels, in two regions.
 
 #### [day4#results-table] Per-group performance includes the intersection, with counts and intervals
 
-*Quantitative analyses*
+*The card's results table*
 
 | Group | Eligible | FNR | 95% interval |
 | --- | --- | --- | --- |
 | Women · Men | 2,413 · 3,928 | 22.7% · 22.8% | overlap |
 | Women, non-Saudi | 295 | 29.8% | 24.9 to 35.3 |
-| Region R11 | 282 | 31.6% | 26.4 to 37.2 |
 | Men, non-Saudi | 216 | 26.9% | 21.4 to 33.1 |
+| Region R11 | 282 | 31.6% | 26.4 to 37.2 |
 
-#### [day4#per-group-limits] Turn the table into limits a user can act on
+#### [day4#per-group-limits] Turn the table into limits an officer can act on
 
 *Per-group performance, for the user*
 
-- **61% · 21%** eligible applicants scored below 0.5 when income is missing · when it is recorded (332 · 6,009 eligible)
-- **65%** of eligible self-employed applicants scored below 0.5 (774 eligible)
+Eligible applicants scored below 0.5:
 
-> The card says when not to rely on the score, in the terms an officer sees on the screen: missing income, self-employment.
+- **21%** income recorded (6,009 eligible)
+- **61%** income missing (332 eligible)
+- **65%** self-employed (774 eligible)
+
+> The card says when not to rely on the score, in the terms an officer sees on the screen.
 
 #### [day4#card-fairness] State the criterion, the gap, the mitigation, and what it costs
 
@@ -212,7 +220,7 @@ Held to equal opportunity: equal false negative rates, because the harmful error
 
 *Limits*
 
-- Declining an application **without an officer's review**
+- Declining an application **without an officer's review**, as happens to 37.4% in production
 - Scoring applications for **another programme**
 - Ranking applicants against each other for a **fixed budget**
 
@@ -258,7 +266,7 @@ Course map: Day 4 of 4, session 3 of 4
 
 #### [day4#risk-recall] The national framework scores likelihood and impact from 1 to 4
 
-*Recap from FN-106*
+*One scale for every risk*
 
 | Score | Likelihood | Impact |
 | --- | --- | --- |
@@ -267,23 +275,37 @@ Course map: Day 4 of 4, session 3 of 4
 
 Level = likelihood × impact. Bands: 1 to 2 low · 3 to 6 medium · 8 to 12 high · 16 catastrophic.
 
-#### [day4#pia-recall] The privacy impact assessment needs the numbers this course measured
+A risk register lists each risk with its scores, treatment and owner.
 
-*Recap from DS-207*
+#### [day4#pia-recall] The law asks for an assessment; this course measured the numbers it needs
 
-- **DS-207 set up.** When the Implementing Regulation requires an assessment, and what it contains.
-- **This session supplies.** k and links after treatment, epsilon and its error, an attacker's success, a measured disparity.
+*Where the scores go*
+
+> **Recap.** A privacy impact assessment states, before processing starts, what it could do to people and how that is reduced.
+
+> **This week's evidence.** k and links after treatment, epsilon and its error, an attacker's success, a measured disparity.
 
 #### [day4#argue-from-evidence] Argue every score from a measured number
 
 *A score needs a reason*
 
-- **R2 · wrongful declines.** Likelihood 4: it is happening now, 30% of eligible non-Saudi women declined. Impact 3: support delayed or lost. **Level 12, high.**
-- **R4 · the statistics service.** Likelihood 3: two allowed queries recovered 20 of 20 decisions. Impact 3: a decision on support disclosed. **Level 9, high.**
+- **R4 · the statistics service.** Two allowed queries recovered 20 of 20 decisions. Likelihood 3. Impact 3: a decision on support disclosed. **Level 9, high.**
+- **R2 · wrongful declines.** 30% of eligible non-Saudi women declined. Impact 3: support delayed or lost. Likelihood: your turn.
 
-> **What goes wrong.** Scores by feeling, then adjusted until the table looks balanced. The register check in Lab 4.3 rejects a reason with no number in it.
+> **What goes wrong.** Scores by feeling, then adjusted until the table looks balanced.
 
-#### [day4#treat-residual] A treatment usually lowers the likelihood, not the impact
+#### [day4#check-likelihood] Which likelihood does R2 deserve?
+
+*Checkpoint*
+
+**Question:** R2's likelihood is scored 2, "unlikely", because officers can overturn the model. In production, the 37.4% of applications scored below 0.2 are declined with no officer review. In the audit, the model declined 1,444 of 6,341 eligible applicants.
+
+- A. 2 is right, since officers review every decision
+- B. 4: the harm is measured now, without an effective control
+- C. 3, so that the level does not reach the catastrophic band
+- D. 1, because the gender gap is only 0.1 points
+
+#### [day4#treat-residual] What does a treatment change: the likelihood, or the impact?
 
 *Treat and score again*
 
@@ -294,6 +316,8 @@ Level = likelihood × impact. Bands: 1 to 2 low · 3 to 6 medium · 8 to 12 high
 | R3 dashboard misread | 6 | expected error printed beside each count | 4 |
 | R4 statistics service | 9 high | noise on every answer, repeats answered the same | 3 |
 
+Usually the likelihood only: an applicant still harmed is harmed as much as before.
+
 #### [day4#human-reviewer] Every risk has an owner; every high risk also has a human reviewer
 
 *Who signs*
@@ -302,18 +326,7 @@ Level = likelihood × impact. Bands: 1 to 2 low · 3 to 6 medium · 8 to 12 high
 - **Reviewer**: independent of the owner, signs the residual risk
 - At the fund: R1, R2 and R4 go to **the internal auditor**
 
-- **Accepting a high risk.** Not a data scientist's decision. The register check rejects "accept" on a high band.
-
-#### [day4#check-likelihood] How likely is a harm that is already happening?
-
-*Checkpoint*
-
-**Question:** The data scientist scores R2's likelihood as 2, "unlikely", because officers can overturn the model. The audit measured 1,444 of 6,341 eligible applicants declined by the screen.
-
-- A. 2 is right, since officers review every decision
-- B. 4: the harm is measured now, without an effective control
-- C. 3, so that the level does not reach the catastrophic band
-- D. 1, because the gender gap is only 0.1 points
+- **Accepting a high risk.** Not a data scientist's decision. The lab's register check rejects "accept" on a high band.
 
 #### [day4#lab-4-3] Score four risks
 
@@ -351,13 +364,13 @@ Course map: Day 4 of 4, session 4 of 4
 | Metric and groups | FNR, women against men |
 | Threshold | 0.5, the deployed one |
 | Rows and labels | all 12,000 reviewed applications; the reviewed outcome |
-| Interval and seed | bootstrap of 1,000 resamples, seed 309 |
+| Interval and seed | bootstrap: redraw the rows at random 1,000 times; seed 309 makes the draws repeatable |
 
 > A claim that leaves one of these out can be rerun exactly and still be wrong.
 
 #### [day4#peer-claim] "The screening model misses eligible men more often than eligible women"
 
-*Lab 4.4, the peer's result*
+*A peer's result*
 
 **15.7% · 18.6%** claimed FNR, women · men; gap -2.9 points
 
@@ -365,26 +378,28 @@ Course map: Day 4 of 4, session 4 of 4
 
 The code reproduces the claim exactly. Day 3 found 22.7% and 22.8%.
 
-#### [day4#choices-move] Two undocumented choices; one of them flips the sign
+#### [day4#choices-move] Two choices differ from what the README lets you assume. Which one moves the gap?
 
-*What the README does not say*
+*What the README does not make clear*
 
 | Threshold | Missing income | Rows | Gap, women minus men |
 | --- | --- | --- | --- |
 | 0.45 (peer) | dropped (peer) | 11,367 | -2.9 pts |
-| 0.45 | kept | 12,000 | +0.6 pts |
 | 0.5 | dropped | 11,367 | -3.7 pts |
+| 0.45 | kept | 12,000 | +0.6 pts |
 | 0.5 (deployed) | kept | 12,000 | -0.2 pts |
 
-#### [day4#useful-gap] A useful gap says where, by how much, and what to write
+Keeping the dropped rows flips the sign.
 
-*Recording a gap*
+#### [day4#useful-gap] "Results not reproducible." What can the author do with that?
+
+*The reviewer writes back*
 
 - **Where.** load(), the notna() filter.
 - **Effect.** Gap -2.9 with the filter, +0.6 without it.
 - **Fix.** Keep the rows, or state the filter and who it removes.
 
-> **What goes wrong.** "Results not reproducible." True, and of no use to the author.
+> A useful gap says where, by how much, and what to write.
 
 #### [day4#corrected] On all rows at 0.5, no gender gap: the claim does not hold
 

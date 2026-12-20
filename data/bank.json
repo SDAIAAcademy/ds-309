@@ -6,7 +6,7 @@
     "code": "DS-309",
     "title": "Responsible Data Science: Privacy, Fairness and Documentation",
     "lang": "en",
-    "version": "2027.3.0"
+    "version": "2027.4.0"
   },
   "questions": [
     {
@@ -52,11 +52,11 @@
       "correct": [
         1
       ],
-      "explanation": "Differential privacy bounds what any one applicant changes in every release, whatever the reader already knows, and its error can be measured before launch.",
+      "explanation": "Differential privacy limits what any one applicant changes in every release, whatever the reader already knows, and its error can be measured before launch.",
       "misconceptions": [
         "Thinks a code protects published numbers: pseudonymisation applies to rows, not to counts",
         "",
-        "Assumes suppression holds when repeated: monthly tables with suppressed cells can be differenced against each other",
+        "Assumes suppression holds when repeated: monthly tables with suppressed cells can be compared with each other",
         "Uses a test-data control for a public statistic: masked rows are still personal data"
       ],
       "lo": [
@@ -251,7 +251,7 @@
     {
       "id": "check-masking-q1",
       "type": "single",
-      "prompt": "The masked copy passes every validator, keeps all 8,000 payment joins and holds no real applicant number. The project manager wants to call it anonymised and give a contractor access. What do you answer?",
+      "prompt": "The masked copy passes every format check, keeps all 8,000 payment joins and holds no real applicant number. The project manager wants to call it anonymised and give a contractor access. What do you answer?",
       "options": [
         "Yes: no real identifier remains in it",
         "Yes, once the masking key is deleted",
@@ -344,7 +344,7 @@
       "options": [
         "Equal false negative rates: miss eligible applicants equally in each group",
         "Equal selection rates: pass the same share of women and men",
-        "All three criteria at once, to be safe",
+        "All the criteria at once, to be safe",
         "None: the model does not use gender, so it is fair"
       ],
       "correct": [
@@ -412,7 +412,7 @@
       ],
       "explanation": "The cause is in the income feature, so the lasting fix is at the source; the threshold change helps meanwhile but needs approval because it uses gender and nationality.",
       "misconceptions": [
-        "Reads an unchanged accuracy as a free fix: the rule uses protected attributes and the gap remains",
+        "Reads an unchanged accuracy as a free fix: the rule uses gender and nationality, and the gap remains",
         "",
         "Ignores what the evidence showed: the weights cannot repair a wrong feature",
         "Treats an unfinished fix as no fix: a narrowed gap with monitoring is better than the baseline"
@@ -519,7 +519,7 @@
     {
       "id": "check-likelihood-q1",
       "type": "single",
-      "prompt": "The data scientist scores R2's likelihood as 2, \"unlikely\", because officers can overturn the model. The audit measured 1,444 of 6,341 eligible applicants declined by the screen.",
+      "prompt": "R2's likelihood is scored 2, \"unlikely\", because officers can overturn the model. In production, the 37.4% of applications scored below 0.2 are declined with no officer review. In the audit, the model declined 1,444 of 6,341 eligible applicants.",
       "options": [
         "2 is right, since officers review every decision",
         "4: the harm is measured now, without an effective control",
@@ -531,7 +531,7 @@
       ],
       "explanation": "Likelihood is argued from exposure and the controls in place; the harm is already measured and auto-declines bypass review.",
       "misconceptions": [
-        "Counts a control that is not in place: 37.4% of applications are auto-declined and never seen by an officer",
+        "Counts a control that is not in place: auto-declines skip the officer",
         "",
         "Lowers the likelihood because the impact is high: the two scores are argued separately",
         "Scores on fairness instead of harm: likelihood asks how probable the harm is, not whether groups differ"
@@ -1118,9 +1118,9 @@
       "correct": [
         1
       ],
-      "explanation": "Group thresholds cut the gap by 12.9 - 10.0 = 2.9 points; reweighting by only 0.3. Using protected attributes at decision time needs an explicit, documented approval. Neither mitigation removes the cause: 24% of non-Saudi women applicants lack an income value, which the model reads as a decline, so the lasting fix is at the data source.",
+      "explanation": "Group thresholds cut the gap by 12.9 - 10.0 = 2.9 points; reweighting by only 0.3. Using gender and nationality at decision time needs an explicit, documented approval. Neither mitigation removes the cause: 24% of non-Saudi women applicants lack an income value, which the model reads as a decline, so the lasting fix is at the data source.",
       "misconceptions": [
-        "Deploys a group rule without the approval that its use of protected attributes needs, and leaves the cause",
+        "Deploys a group rule without the approval that its use of gender and nationality needs, and leaves the cause",
         "",
         "Chooses the mitigation that barely works: it narrows the gap by 0.3 points",
         "Relies on leaving the attributes out; missing income still carries the gap"

@@ -1,7 +1,7 @@
 ---
 course: "Responsible Data Science: Privacy, Fairness and Documentation"
 code: "DS-309"
-version: "2027.3.0"
+version: "2027.4.0"
 deck: "day1"
 day: 1
 language: "en"
@@ -27,19 +27,19 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 *The course at a glance*
 
-- **Day 1 · Find.** Identifiers and the fund's own formats, release controls, linkage, measured risk.
-- **Day 2 · Reduce.** Generalisation, differential privacy, differencing attacks, masking and output filters.
-- **Day 3 · Audit.** Fairness metrics, criteria that conflict, two mitigations, reviews after release.
-- **Day 4 · Document.** Datasheet, intended use by group, risk scores from evidence, a claim rerun.
+- **Day 1 · Find.** What points at a person, and how easily a file without names gives someone away.
+- **Day 2 · Reduce.** Coarser records, noisy counts, masked test copies, each with its cost.
+- **Day 3 · Audit.** Whether a model fails some groups more often, and how to keep checking.
+- **Day 4 · Document.** What others need to use, judge and rerun the work.
 
-> **Day 5 · Capstone.** A release pack for a second case, a scholarship allocation model, in a public repository, reviewed for ten minutes with one disparity recomputed live.
+> **Day 5 · Capstone.** A release pack for a second case, a scholarship model, reviewed for ten minutes with one result recomputed live.
 
 #### [day1#how-this-course-works] Every claim about risk or fairness ends in a measured number
 
 *How this course works*
 
-- **Measure, then decide.** Unique records, linkage success, error against budget, error rates with intervals. A control without a measurement is a hope.
-- **Reference states.** Every lab starts from supplied files. Nothing depends on an earlier lab, and every exercise has a safety net.
+- **Measure, then decide.** A control without a measurement is a hope.
+- **Reference states.** Every lab starts from supplied files, and every exercise has a safety net.
 - **Synthetic data only.** 60,000 invented applicants. Identifiers carry the marker `SYN`. No lab calls or downloads a model.
 
 > **AI policy.** AI off for the supervised check and for Lab 1.1. In the other labs an assistant may explain a method or an error, but it does not produce the audit. In the capstone anything goes, and you defend it live.
@@ -51,8 +51,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 A fictional public fund that screens applications for housing support (the case organisation). Its **eligibility screening model** (نموذج فرز الاستحقاق) scores each application before an officer decides.
 
 - **A researcher's request.** A university researcher asks for row-level data on household size, income and approval.
-- **Publications and a test copy.** District counts for a public dashboard, and a masked copy for the developers of a new case system.
-- **An audit.** Internal audit asks whether the model misses eligible applicants more often in some groups, and how to keep checking.
+- **Publications and a test copy.** District counts for a public dashboard, and a test copy for the developers of a new case system.
+- **An audit.** Internal audit asks whether the model misses eligible applicants more often in some groups.
 
 #### [day1#setup-check] Open the labs in Colab, or run them locally with uv
 
@@ -75,9 +75,13 @@ uv run jupyter lab
 *Today*
 
 - **Session 1 · Finding personal data, including the fund's own formats**: Direct identifiers, quasi-identifiers and sensitive attributes, and detection rules for the identifier formats only the fund uses, measured for recall and precision
-- **Session 2 · Release controls: guarantee and cost**: Five release controls compared by what each guarantees, what it costs the analysis and what it needs around it; the classification level is recalled, not taught
+- **Session 2 · Release controls: guarantee and cost**: Five release controls compared by what each guarantees, what it costs the analysis and what it needs around it
 - **Session 3 · Linkage attacks**: How a release with no names is joined to an outside file, and what a link discloses
 - **Session 4 · Measuring disclosure risk**: Equivalence classes, uniqueness and k, and why k alone misses what a group reveals
+
+#### [day1#course-map] The course at a glance
+
+*Responsible Data Science: Privacy, Fairness and Documentation*
 
 ### Session 1: Finding personal data, including the fund's own formats
 
@@ -91,24 +95,27 @@ uv run jupyter lab
 
 Course map: Day 1 of 4, session 1 of 4
 
-#### [day1#pdpl-recap] The law decides what may leave; this course measures what still identifies
+#### [day1#pdpl-recap] What this course assumes
 
-*Recap from DS-207*
+*Before we start*
 
-- **Purpose.** Data collected to decide support is used for that; another purpose only in the cases the law lists (PDPL Art. 10).
-- **Minimum necessary.** Each field that leaves has a reason tied to the purpose.
-- **Still personal.** DS-207: a pseudonymised extract is still personal data.
+- Personal data is any data that could lead to identifying a person, directly or indirectly.
+- It is used for the purpose it was collected for. Another use is allowed only in cases the law lists. Either way, use only the fields needed.
+- Pseudonymised data carries a code in place of names. It is still personal data.
+- A rule's recall is the share of the true cases it finds; its precision is the share of its hits that are right.
 
-#### [day1#three-kinds-of-field] Direct identifiers, quasi-identifiers and sensitive attributes
+More depth: DS-207 and AE-201.
+
+#### [day1#three-kinds-of-field] What could a stranger do with each group of columns?
 
 *Not every field identifies the same way*
 
-| Kind | What it does | In the fund's table |
+| In the fund's table | What it does | Kind |
 | --- | --- | --- |
-| **Direct identifier** | Points at one person by itself | national identifier, name, mobile, e-mail, the fund's applicant number |
-| **Quasi-identifier** | Points at one person in combination, and someone outside could know it | birth date, gender, postcode, district, nationality, household size |
-| **Sensitive attribute** | What an attacker wants to learn | income, social security, disability in the household, the fund's decision |
-| **Free text** | Can hold any of the above | the officers' case notes |
+| national identifier, name, mobile, e-mail, applicant number | points at one person by itself | Direct identifier |
+| birth date, gender, postcode, district, nationality, household size | points at one person in combination, and someone outside could know it | Quasi-identifier |
+| income, social security, disability in the household, the fund's decision | what an attacker wants to learn | Sensitive attribute |
+| the officers' case notes | can hold any of the above | Free text |
 
 #### [day1#quasi-test] Ask who outside the fund could already know the value
 
@@ -143,7 +150,7 @@ Prompt for case_note:
 Duplicate file found under SYN5520147.
 ```
 
-**2,470** of 60,000 notes hold a mobile, a national identifier or a first name (Lab 1.1)
+**2,470** of 60,000 notes hold a mobile, a national identifier or a first name
 
 > **What goes wrong.** A pipeline drops the identifier columns and keeps the note "for context". The extract now carries names and numbers in free text.
 
@@ -153,17 +160,17 @@ Duplicate file found under SYN5520147.
 
 | Format | Example | Personal data? |
 | --- | --- | --- |
-| **Applicant number** | `YH-029234`, also typed `YH029234` | yes: it opens one person's file |
-| **Case reference** | `YC-2025-057777-0`, last digit a check digit | yes: one person's case |
+| Applicant number | `YH-029234`, also typed `YH029234` | yes: it opens one person's file |
+| Case reference | `YC-2025-057777-0`; the last is a check digit, computed from the others to catch typing errors | yes: one person's case |
 | Payment batch | `YC-2024-688386` | no: one number for hundreds of applicants |
 | Voucher | `YC-2024-123456-7` | no, though it has the shape of a case reference |
 | Form code | `YH-F12` | no: a form, not a person |
 
 > **Start from the fund's own register of formats**, not from a library's defaults.
 
-#### [day1#rule-shape-and-check] Shape, validation and context, each one measured
+#### [day1#rule-shape-and-check] A detection rule has three parts, and each one can be measured
 
-*A detection rule has three parts*
+*Detection rules*
 
 - **Shape.** A pattern, `\bYH-?\d{6}\b`, that tolerates the variants officers type.
 - **Validation.** A test the value must pass, such as the case reference's check digit.
@@ -181,8 +188,6 @@ Duplicate file found under SYN5520147.
 | Applicant number, hyphen optional | 100% | 100% |
 | Case reference, shape only | 100% | 71.5% |
 | Case reference, shape and check digit | 94.5% | 95.1% |
-
-Recall: notes found ÷ notes that hold it. Precision: right hits ÷ all hits.
 
 #### [day1#check-detector] Which case-reference rule do you run before notes leave?
 
@@ -222,12 +227,14 @@ Tag each applicant field by identifiability, then write and measure detection ru
 
 Course map: Day 1 of 4, session 2 of 4
 
-#### [day1#release-recall] Classification and secondary use set the conditions; this session chooses the control
+#### [day1#release-recall] The rules say whether data may leave, not in what form
 
-*Recap from FN-106 and DS-207*
+*Before a release*
 
-- **Classification (FN-106).** The level follows the impact of disclosure. Removing names does not lower it while people can still be singled out.
-- **Secondary use (DS-207).** A legitimate purpose, the minimum necessary, and a request approved by the researcher's institution.
+- **How sensitive is it?** The level follows the impact of disclosure: the fund's table is Restricted. Removing names does not lower it while people can still be singled out.
+- **What is it for?** A legitimate purpose, the minimum necessary, and a request approved by the researcher's institution.
+
+> **In what form** is the job of a release control: a treatment applied before data leaves, with a guarantee and a cost.
 
 #### [day1#five-controls] Five controls, each with a different guarantee
 
@@ -235,56 +242,57 @@ Course map: Day 1 of 4, session 2 of 4
 
 | Control | What it guarantees | What defeats it |
 | --- | --- | --- |
-| **Pseudonymisation** | a code in place of direct identifiers; still personal data | the key, or the quasi-identifiers left beside the code |
-| **De-identification** | each record hides among at least k on the chosen fields | uniform classes; fields nobody chose |
-| **Aggregation** | no row-level data; no cell below a threshold | two tables that differ by a few people |
-| **Differential privacy** | a bound on what any one person changes | more releases, each spending more |
-| **Format-preserving masking** | look-alike identifiers that keep format and joins | the key; rare combinations of other fields |
+| Pseudonymisation | a code in place of direct identifiers | the key, or the quasi-identifiers left beside the code |
+| De-identification | each record looks like several others on the chosen fields | look-alikes that share a secret; fields nobody chose |
+| Aggregation | counts, not rows; counts under a minimum are left out (suppression) | two tables that differ by a few people |
+| Differential privacy | noise on each answer limits what any one person changes | more releases, each spending more |
+| Format-preserving masking | look-alike identifiers that keep format and joins | the key; rare combinations of other fields |
 
 #### [day1#measured-cost] Each control costs the analysis something you can measure
 
 *Price a control on your own data*
 
-| Control | Measured cost on the fund's data | Lab |
-| --- | --- | --- |
-| De-identification to k = 5 | birth date in five-year bands, 293 records suppressed | 2.1 |
-| Aggregation at 10, district by gender by nationality | 43 of 235 cells, 184 approved applicants | 1.2 |
-| Differential privacy at epsilon 0.5 | a mean error of 1.92 applicants per district | 2.2 |
-| Format-preserving masking | none to the test system; a key to guard | 2.4 |
+| Control | Measured cost on the fund's data |
+| --- | --- |
+| De-identification | coarser birth dates and places, 0.49% of records suppressed |
+| Aggregation with a minimum of 10, district by gender by nationality | 43 of 235 cells, 184 approved applicants |
+| Differential privacy at epsilon 0.5 (the noise setting: smaller means more noise) | a mean error of 1.92 applicants per district |
+| Format-preserving masking | none to the test system; a key to guard |
 
-#### [day1#cost-lands-on-small-groups] A threshold's cost lands on the smallest groups
+#### [day1#cost-lands-on-small-groups] Who disappears when small counts are suppressed?
 
-*Who pays the cost*
+*A minimum of 10 per count*
 
-- **0%** of approved Saudi applicants lost at a threshold of 10
+Approved applicants by district, gender and nationality: under 1% of them disappear.
+
+- **0%** of approved Saudi applicants lost
 - **6.7%** of approved non-Saudi women lost
 - **12.5%** of approved non-Saudi men lost
 
-> Overall, under 1% of approved applicants disappear. The groups a fairness audit most needs (Day 3) lose the most.
+> The cost lands on the smallest groups: the ones a fairness audit most needs.
 
-#### [day1#five-safes] Data is one safe; projects, people, settings and outputs are the others
+#### [day1#five-safes] Beyond the treated data, what else must hold for the university study?
 
-*The control is one of five safeguards*
+*Safeguards around a release*
 
-| Safe | For the university study (R2) |
+| Safe | For the university study |
 | --- | --- |
-| **Projects** | a stated research purpose, approved by the institution |
-| **People** | named researchers bound by an agreement that forbids linking |
-| **Settings** | where the data is used: the university's server, or the fund's own |
-| **Data** | de-identified to k = 5, measured |
-| **Outputs** | tables checked for small cells before publication |
+| Data | de-identified, with the risk left measured |
+| Projects | a stated research purpose, approved by the institution |
+| People | named researchers bound by an agreement that forbids linking |
+| Settings | where the data is used: the university's server, or the fund's own |
+| Outputs | tables checked for small cells before publication |
 
-#### [day1#match-control] The use decides the control, and the control decides the risk left
+Together they are the Five Safes: a strong one can offset a weak one.
+
+#### [day1#match-control] The use decides the control, and every control leaves some risk
 
 *Fit the control to the release*
 
-- Follow one applicant over years inside the fund: **pseudonymisation**
-- Row-level records for an approved study: **de-identification**
-- Once-a-year regional counts: **aggregation**
-- Monthly district counts on a public dashboard: **differential privacy**
-- A test copy for the new case system: **format-preserving masking**
-
-- **Residual risk is part of the answer.** The yearly table can be differenced against last year's. The test copy is only as safe as its key.
+| Use | Control | Risk that remains |
+| --- | --- | --- |
+| Follow one applicant over years inside the fund | pseudonymisation | whoever holds the key can undo it |
+| Regional counts, published once a year | aggregation | this year's table minus last year's |
 
 #### [day1#check-control] Which control fits the monthly dashboard?
 
@@ -333,11 +341,11 @@ Course map: Day 1 of 4, session 3 of 4
 3. **3 · Join** on the shared fields
 4. **4 · Unique match** a name attached to an income and a decision
 
-> **In the lab.** A synthetic volunteers register published online: 9,000 people, 3,000 of whom applied to the fund.
+> **In our case.** A synthetic volunteers register published online: 9,000 people, 3,000 of whom applied to the fund.
 
-#### [day1#linkage-result] Three ordinary fields re-identify 99% of the register's applicants
+#### [day1#linkage-result] How many of the register's 3,000 applicants can be named?
 
-*Lab 1.3, the reference run*
+*Birth date, gender and postcode*
 
 - **3,042** register rows with exactly one match
 - **99.2%** of the 3,000 applicants correctly named
@@ -355,25 +363,26 @@ Course map: Day 1 of 4, session 3 of 4
 | On social security | 420 |
 | Disability in household | 267 |
 
-Plus the exact monthly income of every named person.
+- Finding a person's row is identity disclosure
+- Learning a sensitive value about them is attribute disclosure
 
-#### [day1#coarser-join] Coarsening one field cuts the links from 99% to 17%
+#### [day1#coarser-join] What if the release held the birth year instead of the birth date?
 
-*The lever that matters most*
+*The same attack, one field changed*
 
 | Join on | Claimed | Correct | Success | Precision |
 | --- | --- | --- | --- | --- |
 | birth date, gender, postcode | 3,042 | 2,976 | 99.2% | 97.8% |
 | birth year, gender, postcode | 1,595 | 506 | 16.9% | 31.7% |
 
-> **Takeaway.** Not zero, and two in three claimed links are now wrong: the attacker can no longer tell which ones to trust. Day 2 finishes the job with a hierarchy and a k.
+> **Takeaway.** Not zero, but two in three claimed links are now wrong: the attacker can no longer tell which ones to trust.
 
 #### [day1#background-knowledge] Assume the attacker knows someone who applied
 
 *Who the attacker is*
 
-- **Prosecutor.** Knows a specific person is in the release and looks for their row.
 - **Journalist.** Has an outside file and links whoever links; does not know who applied.
+- **Prosecutor.** Knows a specific person is in the release and looks for their row.
 - **Insider.** A relative or colleague who knows exact values: birth date, household size, sector.
 
 #### [day1#check-which-field] Which change stops most of the links?
@@ -414,25 +423,26 @@ Re-identify applicants by linking a release to a synthetic public register.
 
 Course map: Day 1 of 4, session 4 of 4
 
-#### [day1#equivalence-class] An equivalence class is everyone who looks the same on the quasi-identifiers
+#### [day1#equivalence-class] How many people does a record hide among?
 
 *Risk without an outside file*
 
-| age band | gender | region | nationality | class size |
+| age band | gender | region | nationality | people like this |
 | --- | --- | --- | --- | --- |
 | 31-40 | F | Region R12 | Saudi | 1,410 |
 | 41-50 | M | Region R13 | Saudi | 409 |
 | 51-60 | F | Region R02 | Non-Saudi | 1 |
 
-- The **class size** is how many people a record hides among
-- A class of 1 is a **unique** record
-- The release's **k** is its smallest class
+- Everyone who looks the same on the quasi-identifiers forms an equivalence class; a class of 1 is a **unique** record
+- The size of the smallest class is the release's **k**. Setting a minimum for it is k-anonymity
 
-#### [day1#three-releases-risk] The same 60,000 people, three very different risks
+#### [day1#three-releases-risk] How exposed are the same 60,000 people in each release?
 
-*Lab 1.4, the reference run*
+*Three candidates for the study*
 
-| Release | Quasi-identifiers | Unique | Below 5 | Average risk |
+Average risk: the mean chance of picking the right record.
+
+| Release | Quasi-identifiers | Unique | In classes below 5 | Average risk |
 | --- | --- | --- | --- | --- |
 | A | birth date, gender, postcode | 59,458 | 100% | 0.996 |
 | B | birth year, gender, district, nationality | 2,152 | 14.3% | 0.129 |
@@ -444,18 +454,17 @@ All three have k = 1.
 
 *What k tells you*
 
-- **k = 5**: every record hides among at least five
-- One unique record makes k = 1 for the whole release
+- **k = 5**: every record hides among at least five; one unique record makes k = 1 for the whole release
+- The fund's target: **k of at least 5**
 - Report k with the **share below the target** and the **average risk**
-- The fund's target in this course: **k of at least 5**
 
-- **Average risk.** The mean of one over the class size: the chance that a prosecutor picks the right record. Release C: 0.004. Its maximum is still 1.
+- **Average risk.** Each record's risk is one over its class size. Release C averages 0.004; its highest is still 1.
 
-#### [day1#attribute-disclosure] A class of five that all share one value discloses it to anyone who finds the class
+#### [day1#attribute-disclosure] k is met. What can still go wrong for him?
 
-*When k is met and the harm happens anyway*
+*A neighbour in a class of five*
 
-- **Homogeneity.** In release B, 661 of 3,241 classes of five or more have a single social security value (Lab 1.4 stretch).
+- **Homogeneity.** All five are on social security: the class shares one value, so k is met and the value is disclosed anyway. In release B: 661 of 3,241 classes of five or more.
 - **l-diversity.** Ask every class to hold at least l different values of the sensitive attribute. A partial fix: two values can still be "yes" and "almost yes".
 
 #### [day1#tools-for-risk] Write it in pandas to see the mechanism, then use a tool for the release
@@ -471,8 +480,8 @@ below_5  = (sizes < 5).mean()
 avg_risk = (1 / sizes).mean()
 ```
 
-- **ARX.** A desktop and Java tool: hierarchies, k, l, t, risk models and utility.
-- **sdcMicro.** An R package for statistical disclosure control with risk and utility measures.
+- **ARX.** A desktop and Java tool that searches for treatments and measures risk.
+- **sdcMicro.** An R package for statistical disclosure control.
 
 #### [day1#check-k] Which release is safer?
 
@@ -512,8 +521,8 @@ Compute unique quasi-identifier combinations and k for three candidate releases.
 
 *Tomorrow · Day 2*
 
-- Treat release A to k of at least five and measure what the analysis loses
-- Publish district counts with differential privacy, at three budgets
-- Beat a minimum-group rule by differencing, then defend it
-- Mask a test copy that keeps formats and joins, and measure an output filter
-- Before tomorrow: rerun Lab 1.4 if it did not finish; Lab 2.1 starts from the supplied release
+- Treat release A to k of at least five and measure the loss
+- Publish district counts with differential privacy
+- Attack the fund's statistics service, then defend it
+- Mask a test copy and check what leaves the fund
+- Before tomorrow: rerun Lab 1.4 if it did not finish

@@ -1,21 +1,21 @@
 # Responsible Data Science: Privacy, Fairness and Documentation
 
-> Find the personal data, including the fund's own formats, measure and reduce re-identification risk, release counts that resist differencing, mask test data and filter outputs, audit a screening model with fairness metrics, keep the audit running after release, and document a release so that someone else can rerun it. SDAIA Academy course DS-309, version 2027.3.0, in English.
+> Find the personal data, including the fund's own formats, measure and reduce re-identification risk, release counts that resist differencing, mask test data and filter outputs, audit a screening model with fairness metrics, keep the audit running after release, and document a release so that someone else can rerun it. SDAIA Academy course DS-309, version 2027.4.0, in English.
 
 Each slide is a heading such as "#### [day1#slide-id] Title": cite slides by that id, and each citation is a link (slides/day1.html#slide-id). These files are what a trainee sees: no speaker notes and no answer keys.
 
 ## Course
 
 - [Course page](https://sdaiaacademy.github.io/ds-309/index.md): overview, outcomes, schedule and labs; the page itself is https://sdaiaacademy.github.io/ds-309/index.html
-- [The whole course](https://sdaiaacademy.github.io/ds-309/llms-full.txt): every unit, session and slide in one file, about 22,654 tokens
+- [The whole course](https://sdaiaacademy.github.io/ds-309/llms-full.txt): every unit, session and slide in one file, about 22,878 tokens
 - [Practice questions](https://sdaiaacademy.github.io/ds-309/practice.html): questions to check yourself, with feedback after each answer
 
 ## Slides
 
-- [Day 1: Find the personal data](https://sdaiaacademy.github.io/ds-309/slides/day1.md): Identifiers and the fund's own formats, release controls, linkage and disclosure risk; sessions: Finding personal data, including the fund's own formats, Release controls: guarantee and cost, Linkage attacks, Measuring disclosure risk; page: https://sdaiaacademy.github.io/ds-309/slides/day1.html; about 5,740 tokens
-- [Day 2: Release with less risk](https://sdaiaacademy.github.io/ds-309/slides/day2.md): Generalisation, differential privacy, differencing attacks, masked test data and output filters; sessions: Generalisation and suppression, Differential privacy for counts, Differencing attacks on minimum-group rules, Format-preserving masking and output filters; page: https://sdaiaacademy.github.io/ds-309/slides/day2.html; about 5,510 tokens
-- [Day 3: Audit for fairness](https://sdaiaacademy.github.io/ds-309/slides/day3.md): Fairness metrics, conflicting criteria, mitigation and oversight after release; sessions: Fairness metrics by group and intersection, Criteria that conflict, Oversight after release: scheduled output reviews and user training, Mitigation and its cost; page: https://sdaiaacademy.github.io/ds-309/slides/day3.html; about 5,231 tokens
-- [Day 4: Document and assess](https://sdaiaacademy.github.io/ds-309/slides/day4.md): Datasheets, intended use and per-group performance, risk scores from evidence, and a fairness claim rerun; sessions: Datasheets, Intended use and per-group performance, Risk scores argued from evidence, Evidence behind a fairness claim; page: https://sdaiaacademy.github.io/ds-309/slides/day4.html; about 4,614 tokens
+- [Day 1: Find the personal data](https://sdaiaacademy.github.io/ds-309/slides/day1.md): Identifiers and the fund's own formats, release controls, linkage and disclosure risk; sessions: Finding personal data, including the fund's own formats, Release controls: guarantee and cost, Linkage attacks, Measuring disclosure risk; page: https://sdaiaacademy.github.io/ds-309/slides/day1.html; about 5,699 tokens
+- [Day 2: Release with less risk](https://sdaiaacademy.github.io/ds-309/slides/day2.md): Generalisation, differential privacy, differencing attacks, masked test data and output filters; sessions: Generalisation and suppression, Differential privacy for counts, Differencing attacks on minimum-group rules, Format-preserving masking and output filters; page: https://sdaiaacademy.github.io/ds-309/slides/day2.html; about 5,598 tokens
+- [Day 3: Audit for fairness](https://sdaiaacademy.github.io/ds-309/slides/day3.md): Fairness metrics, conflicting criteria, mitigation and oversight after release; sessions: Fairness metrics by group and intersection, Criteria that conflict, Oversight after release: scheduled output reviews and user training, Mitigation and its cost; page: https://sdaiaacademy.github.io/ds-309/slides/day3.html; about 5,367 tokens
+- [Day 4: Document and assess](https://sdaiaacademy.github.io/ds-309/slides/day4.md): Datasheets, intended use and per-group performance, risk scores from evidence, and a fairness claim rerun; sessions: Datasheets, Intended use and per-group performance, Risk scores argued from evidence, Evidence behind a fairness claim; page: https://sdaiaacademy.github.io/ds-309/slides/day4.html; about 4,655 tokens
 - [Capstone: Capstone: the release pack](https://sdaiaacademy.github.io/ds-309/slides/capstone.md): Ten-minute reviews of the scholarship fund's release pack, with one disparity recomputed live; page: https://sdaiaacademy.github.io/ds-309/slides/capstone.html; about 876 tokens
 
 ## Labs
@@ -39,9 +39,9 @@ Each slide is a heading such as "#### [day1#slide-id] Title": cite slides by tha
 
 ## Context files
 
-- [context/course.md](https://sdaiaacademy.github.io/ds-309/context/course.md): the whole course, for an assistant that takes a file, about 22,654 tokens
-- [context/day1.md](https://sdaiaacademy.github.io/ds-309/context/day1.md): Day 1, about 5,740 tokens
-- [context/day2.md](https://sdaiaacademy.github.io/ds-309/context/day2.md): Day 2, about 5,510 tokens
-- [context/day3.md](https://sdaiaacademy.github.io/ds-309/context/day3.md): Day 3, about 5,231 tokens
-- [context/day4.md](https://sdaiaacademy.github.io/ds-309/context/day4.md): Day 4, about 4,614 tokens
+- [context/course.md](https://sdaiaacademy.github.io/ds-309/context/course.md): the whole course, for an assistant that takes a file, about 22,878 tokens
+- [context/day1.md](https://sdaiaacademy.github.io/ds-309/context/day1.md): Day 1, about 5,699 tokens
+- [context/day2.md](https://sdaiaacademy.github.io/ds-309/context/day2.md): Day 2, about 5,598 tokens
+- [context/day3.md](https://sdaiaacademy.github.io/ds-309/context/day3.md): Day 3, about 5,367 tokens
+- [context/day4.md](https://sdaiaacademy.github.io/ds-309/context/day4.md): Day 4, about 4,655 tokens
 - [context/capstone.md](https://sdaiaacademy.github.io/ds-309/context/capstone.md): Capstone, about 876 tokens

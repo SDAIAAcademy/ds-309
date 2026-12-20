@@ -1,7 +1,7 @@
 ---
 course: "Responsible Data Science: Privacy, Fairness and Documentation"
 code: "DS-309"
-version: "2027.3.0"
+version: "2027.4.0"
 deck: "day2"
 day: 2
 language: "en"
@@ -55,9 +55,9 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 Course map: Day 2 of 4, session 1 of 4
 
-#### [day2#hierarchies] Each quasi-identifier climbs its own hierarchy, one level at a time
+#### [day2#hierarchies] A birth date and a postcode can be told at several levels of detail
 
-*Generalisation*
+*Saying less without saying nothing*
 
 | Level | birth | place |
 | --- | --- | --- |
@@ -66,22 +66,22 @@ Course map: Day 2 of 4, session 1 of 4
 | 2 | five-year band 1985-1989 | region R12 |
 | 3 | ten-year band 1980-1989 |  |
 
-Every level up merges classes. The anonymisation guideline names this technique: specific values replaced by more general ones, such as ages in bands.
+Replacing a value with a more general one is generalisation; the ladder is the field's hierarchy. Every level up merges classes.
 
-#### [day2#lattice-search] Search the lattice for the least general node that meets the target
+#### [day2#lattice-search] Which combination keeps the most detail with at most 1% exposed?
 
-*Lab 2.1, the reference run*
+*Records in classes below five on birth, gender, nationality and place*
 
-| Records below five | postcode | district | region |
+| Of 60,000 records | postcode | district | region |
 | --- | --- | --- | --- |
 | birth date | 60,000 | 60,000 | 59,870 |
 | birth year | 41,404 | 8,576 | 1,744 |
 | five-year band | 13,488 | 1,728 | 293 |
 | ten-year band | 7,669 | 738 | 84 |
 
-- Rule: suppress at most **1%** of records
-- Least general node that meets it: **five-year band and region**
-- 293 records left to suppress
+- **Five-year band and region**: 293 records below five
+- Ten-year band and district misses narrowly: 738 is 1.2%
+- Each combination is a node of a lattice; tools search it for the least general node that meets the target
 
 #### [day2#suppression] Suppress the records still below five, and log how many
 
@@ -91,9 +91,9 @@ Every level up merges classes. The anonymisation guideline names this technique:
 - **293** suppressed (0.49%)
 - **k = 5** every record hides among five
 
-> **What goes wrong.** The suppressed records are not random. They are the rare combinations: mostly non-Saudi applicants in small regions. The cost of the control lands on the smallest groups.
+> **They are not random.** They are the rare combinations: mostly non-Saudi applicants in small regions. The cost of the control lands on the smallest groups.
 
-#### [day2#utility-cost] The three key statistics moved by at most 1%
+#### [day2#utility-cost] How far did the researcher's figures move?
 
 *What the analysis lost*
 
@@ -105,14 +105,16 @@ Every level up merges classes. The anonymisation guideline names this technique:
 | Mean income, Region R12 | 8,313 | 8,313 | 0.00% |
 | Mean household size, non-Saudi | 4.526 | 4.517 | -0.20% |
 
-#### [day2#linkage-after] The same register now links nobody to a single record
+What the data can still answer after treatment is its utility: here nothing moved by more than about 1%.
+
+#### [day2#linkage-after] The same register now meets the treated release
 
 *The attack, rerun*
 
 **99.2% → 0** register applicants linked to exactly one record, before and after treatment
 
 - **Identity disclosure.** Blocked for this outside file: every match now has at least five candidates.
-- **Attribute disclosure.** Not blocked: a class of five that all declined still tells the attacker the decision.
+- **Attribute disclosure.** Not blocked: if all five candidates are on social security, the attacker learns that about the neighbour.
 
 #### [day2#k-limits] k protects the fields you chose against the attacks you imagined
 
@@ -122,7 +124,7 @@ Every level up merges classes. The anonymisation guideline names this technique:
 - **Background knowledge.** The attacker knows a field you did not treat as a quasi-identifier.
 - **Repeated releases.** Two treated versions of the same table, intersected, shrink the classes.
 
-> **Takeaway.** Treat row-level releases as personal data under an agreement, even at k of five. For published numbers, use a control with a guarantee: Session 2.
+> **Takeaway.** Treat row-level releases as personal data under an agreement, even at k of five. For published numbers, use a control whose guarantee does not rest on the fields you chose.
 
 #### [day2#check-suppress] Suppress more, or generalise more?
 
@@ -162,24 +164,24 @@ Reach k of at least five and measure the change in three key statistics.
 
 Course map: Day 2 of 4, session 2 of 4
 
-#### [day2#dp-promise] The output barely depends on whether any one person is in the data
+#### [day2#dp-promise] What can a publisher promise each applicant?
 
 *Differential privacy*
 
-- Two datasets that differ by **one applicant**
+- Compare two datasets that differ by **one applicant**
 - A randomised release gives almost the same **distribution of outputs** on both
 - **Epsilon** bounds "almost": smaller epsilon, closer distributions, more privacy
 - It holds whatever the attacker knows, including every other record
 
 - **What it does not promise.** That nothing about the population is learnt. A count shows that a district has many approvals; that is the point of publishing it.
 
-#### [day2#sensitivity] Noise is scaled to the most one person can change the answer
+#### [day2#sensitivity] How much noise hides one applicant in a district count?
 
-*How much noise*
+*Calibrating the noise*
 
-1. **1 · Sensitivity** adding one applicant changes one district count by 1
+1. **1 · Sensitivity** the most one person can change the answer: 1 for a district count
 2. **2 · Scale** sensitivity divided by epsilon
-3. **3 · Noise** drawn from a Laplace distribution with that scale
+3. **3 · Noise** drawn from a Laplace distribution with that scale: mostly small, rarely large
 
 - **epsilon 1.** scale 1: typical error about one applicant
 - **epsilon 0.5.** scale 2
@@ -187,7 +189,7 @@ Course map: Day 2 of 4, session 2 of 4
 
 #### [day2#opendp-code] The library builds the measurement and tells you what it spends
 
-*Lab 2.2 in five lines*
+*A library does the arithmetic*
 
 ```python
 # file: python
@@ -199,40 +201,44 @@ released = meas(counts)          # 59 noisy counts
 meas.map(d_in=1)                 # the epsilon spent when one person changes
 ```
 
-> **Check the claim with the library.** `map` computes the privacy loss from the domain, the distance and the scale. Never trust an epsilon typed in a report.
+> **Epsilon is the release's privacy budget.** `map` computes what was spent. Never trust an epsilon typed in a report.
 
-#### [day2#error-by-budget] Ten times less budget costs about ten times more error
+#### [day2#error-by-budget] How wrong is a small district's count at each epsilon?
 
-*Lab 2.2, the reference run*
+*300 repeated releases per setting*
 
-| epsilon | Mean absolute error | 95th percentile | Relative error, ten smallest districts |
+| epsilon | Mean absolute error | 95% of errors within | Relative error, ten smallest districts |
 | --- | --- | --- | --- |
 | 0.1 | 9.98 | 30 | 16.0% |
 | 0.5 | 1.92 | 6 | 3.1% |
 | 1.0 | 0.85 | 3 | 1.5% |
 
-59 districts, 27,189 approved applicants, smallest district 36. 300 repeated releases per budget.
+59 districts, 27,189 approved applicants, smallest district 36.
 
-#### [day2#recommend-budget] Choose the smallest budget that meets the accuracy the use needs
+Ten times less budget costs about ten times more error.
 
-*From a curve to a decision*
+#### [day2#recommend-budget] Which epsilon would you recommend to the director?
+
+*From errors to a decision*
 
 - The use: a dashboard that compares districts
 - The rule agreed with the director: typical error under **5%** in the smallest districts
-- 0.1 fails (16%), **0.5 meets it (3.1%)**, 1.0 meets it with margin
-- Recommendation: **epsilon 0.5 per release**
+- 0.1 fails (16%); 0.5 meets it (3.1%); 1.0 meets it with margin
+- **Epsilon 0.5 per release**: the smallest of the three tested that meets the rule
 
-- **The budget is per release.** Each refresh spends it again: accounting for many releases is DS-405. Session 3 shows what exact releases leak.
+- **The budget is per release.** Each refresh of the dashboard spends it again.
 
-#### [day2#post-processing] Anything computed from a released value spends no more budget
+#### [day2#post-processing] A noisy count comes out below zero. May you change it?
 
-*After the noise*
+*Publishing a noisy count*
 
-- **Clamp.** Negative counts set to zero.
+- **Clamp.** Yes: negative counts set to zero.
 - **Round.** Whole numbers for a dashboard.
 - **Aggregate.** Regional totals summed from district counts.
 
-> **What goes wrong.** Recomputing from the true data "to fix" a strange noisy value is not post-processing. It spends budget, usually without anyone noticing.
+> **Post-processing.** Anything computed from a released value spends no more budget.
+
+> **What goes wrong.** Recomputing from the true data "to fix" a strange value spends budget, usually without anyone noticing.
 
 #### [day2#check-epsilon] What does a smaller epsilon buy?
 
@@ -288,14 +294,15 @@ ask(district == "DG-05", women, non-Saudi, born before 1966)
 
 #### [day2#small-cell-recall] Small-cell rules protect one table; an attacker combines several answers
 
-*Recap from DS-207*
+*One table, or many answers*
 
-- **What DS-207 set up.** Suppress cells below a threshold, then suppress complementary cells so totals cannot give them back.
-- **What this session adds.** Answers that each pass the rule, and differ from each other by one person.
+> **Recap.** A small-cell rule suppresses counts below a minimum. Complementary suppression then hides a few more, so that totals cannot give them back.
 
-#### [day2#pair-differs-by-one] Two allowed answers that differ by one person reveal that person
+> **New today.** Answers that each pass the rule, and differ from each other by one person.
 
-*The attack*
+#### [day2#pair-differs-by-one] He is the only man in DH-06 born on that day. Was he approved?
+
+*One neighbour, two allowed queries*
 
 | Query | Applicants | Approved |
 | --- | --- | --- |
@@ -303,35 +310,36 @@ ask(district == "DG-05", women, non-Saudi, born before 1966)
 | District DH-06, without men born on 10 July 1966 | 1,343 | 612 |
 | Difference: the neighbour | 1 | 0: declined |
 
-- The attacker knows the neighbour's district, gender and birth date, and that he applied
-- Lab 2.3 recovers the decision of **20 of 20** targets; no query is refused
+- Subtracting two allowed answers is a differencing attack
+- Needed: the neighbour's district, gender and birth date, and that he applied
+- On the fund's service it recovers **20 of 20** decisions; no query is refused
 
-#### [day2#differencing] Two exact counts can each pass the small-cell rule and still differ by one family
+#### [day2#differencing] Two refreshes of the dashboard, eight days apart
 
-*Two dashboard refreshes, one week apart*
+*Two ordinary publications*
+
+The smallest approved cell in either refresh is 36: "suppress below 5" removes nothing.
 
 | District DG-05 | Refresh of 21 June | Refresh of 29 June | Difference |
 | --- | --- | --- | --- |
 | Applications | 246 | 247 | 1 |
 | Approved | 108 | 109 | 1 |
 
-- The smallest approved cell in either refresh is 36: "suppress below 5" removes nothing
-- A neighbour knows one family in DG-05 applied that week. The pair tells her it was **approved**
+- A neighbour knows one family in DG-05 applied in those days. The pair tells her it was **approved**
 - The risk is in the difference, which nobody published and nobody checked
 
-#### [day2#tracker] A tracker isolates anyone using answers about thousands
+#### [day2#tracker] Add the first two answers and subtract the third. What is left?
 
 *Padding the query*
 
 - approved(target **or** all men) + approved(target **or** no men) − approved(everyone) = approved(target)
 
-- Each of the three queries covers more than 20,000 applicants
-- No two of them differ by fewer than 20,000 people
-- Denning, Denning and Schwartz showed in 1979 that almost any database with a minimum-group rule has such a tracker
+- Each of the three queries covers more than 20,000 applicants, and no two of them differ by fewer
+- Such a padded set of queries is a tracker. Almost any database with a minimum-group rule has one (Denning, Denning and Schwartz, 1979)
 
-#### [day2#overlap-audit] Audit each new query against every answer already given
+#### [day2#overlap-audit] An overlap audit checks each new query against every answer already given
 
-*Defence 1*
+*Defence 1 · the overlap audit*
 
 - Refuse a query whose difference from any earlier answer is 1 to 9 people
 - Stops all 20 pair attacks: the second query is refused
@@ -339,14 +347,14 @@ ask(district == "DG-05", women, non-Saudi, born before 1966)
 
 - **What it cannot see.** The tracker: no pair is close. Answers given to other users, or released elsewhere, unless the audit holds them all.
 
-#### [day2#noise-against-differencing] Noise turns the difference into close to a coin toss
+#### [day2#noise-against-differencing] With noise, how often is the attacker right?
 
-*Defence 2*
+*Defence 2 · noise on every answer*
 
 - **100%** attacker right on exact answers (20 of 20)
-- **56.4%** right when each answer carries noise at epsilon 0.5 (4,000 guesses)
+- **56.4%** right when each answer carries noise at epsilon 0.5 (4,000 guesses): close to a coin toss
 
-> **Same question, same answer.** Otherwise the attacker asks a hundred times and averages the noise away. Accounting for many noisy releases under one budget is DS-405.
+> **Same question, same answer.** Otherwise the attacker asks a hundred times and averages the noise away.
 
 #### [day2#differencing-defence] Each defence stops part of the attack and costs something
 
@@ -354,10 +362,10 @@ ask(district == "DG-05", women, non-Saudi, born before 1966)
 
 | Defence | Stops | Costs |
 | --- | --- | --- |
-| **Fixed tables** | new cuts on request | an audit of each new table against everything published |
-| **Rounding to 5** | most differences of one | some differences still cross a boundary and show exactly |
-| **Overlap audit** | pairs of close queries | refused honest queries; trackers pass; every answer kept |
-| **Noise** | pairs and trackers alike | a few applicants of error in every answer |
+| Fixed tables | new cuts on request | an audit of each new table against everything published |
+| Rounding to 5 | most differences of one | some differences still cross a boundary and show exactly |
+| Overlap audit | pairs of close queries | refused honest queries; trackers pass; every answer kept |
+| Noise | pairs and trackers alike | a few applicants of error in every answer |
 
 > **The choice.** A fixed set of tables: exact counts, audited against everything already out. Free queries or frequent refreshes: noise.
 
@@ -399,17 +407,17 @@ Recover applicants' decisions from the fund's statistics service through pairs o
 
 Course map: Day 2 of 4, session 4 of 4
 
-#### [day2#test-copy-request] A test copy must pass the validators and keep the joins, with no real identifier
+#### [day2#test-copy-request] A test copy must pass the format checks and keep the joins, with no real identifier
 
 *The developers' request*
 
-- **Random strings.** Fail the validators and break every join to payments.
-- **A keyed hash.** Keeps joins, loses the format, and two values can collide.
+- **Random strings.** Fail the format checks and break every join to payments.
+- **A keyed hash.** A fixed code made with a secret key. Keeps joins, loses the format, and two values can end up the same.
 - **Format-preserving masking.** Keeps format, check digit and joins; reversible only with the key.
 
-#### [day2#fpe-how] A keyed permutation of the digits: same input, same output, never two alike
+#### [day2#fpe-how] A secret key turns each number into another of the same format
 
-*Format-preserving masking*
+*One applicant, three identifiers*
 
 | Identifier | Real | Masked |
 | --- | --- | --- |
@@ -417,25 +425,25 @@ Course map: Day 2 of 4, session 4 of 4
 | Case reference | `YC-2024-016392-1` | `YC-2024-910767-1`, check digit recomputed |
 | National identifier | `SYN2362178` | `SYN2060389` |
 
-- The case serial is the applicant's, so it is masked the same way: the relation survives
+- Same input, same output, never two alike: the joins survive
 - The key stays with the data protection officer, never in the test system
 
-#### [day2#reserved-range] Move masked values into a range no real record uses
+#### [day2#reserved-range] How many masked numbers belong to some other real applicant?
 
-*Avoid look-alikes of real records*
+*60,000 masked values of each kind*
 
-- **0** masked applicant numbers equal a real one: real numbers start with 0, masked ones with 9
-- **324** masked national identifiers equal another applicant's real one: the range is shared
+- **0** applicant numbers: real ones start with 0, masked ones with 9
+- **324** national identifiers: real and masked values share one range
 
-> Reserve a test range wherever the format allows, and check for look-alikes where it does not.
+> Move masked values into a test range no real record uses wherever the format allows, and check for look-alikes where it does not.
 
-#### [day2#verify-masked-copy] Three tests a masked copy must pass, and one fact it cannot change
+#### [day2#verify-masked-copy] Three tests a masked copy must pass
 
 *Verify before handing over*
 
-| Test | Result in Lab 2.4 |
+| Test | Result |
 | --- | --- |
-| The case system's validators pass | 100% of three identifiers |
+| The case system's format checks pass | 100% of three identifiers |
 | Joins hold | 8,000 of 8,000 payments join their applicant |
 | No original value remains | 0 real applicant numbers; notes dropped |
 
@@ -446,38 +454,40 @@ Course map: Day 2 of 4, session 4 of 4
 *The last check before anything leaves*
 
 1. **Draft** a report, an export, a label, a reply
-2. **Filter** Lab 1.1's rules, a name list, small cells
-3. **Decide** pass, redact or block
+2. **Filter** yesterday's detection rules, a name list, small cells
+3. **Decide** pass, redact (remove the identifier) or block
 
-> The filter catches what the release controls did not: an analyst's slip, a free-text field, a draft written with an assistant.
+> It catches what the release controls did not: an analyst's slip, a free-text field, a draft written with an assistant.
 
 #### [day2#filter-measured] Seeded outputs show what the filter misses before real ones do
 
 *Measure the filter like a detector*
+
+300 drafts: 138 seeded with personal data, 49 with look-alikes such as payment batches and office codes.
 
 | Filter | Recall | Precision | Missed |
 | --- | --- | --- | --- |
 | Official formats only | 92% | 100% | 8 mobiles with spaces, 3 numbers without a hyphen |
 | Tolerant of typed variants | 100% | 100% | none |
 
-300 drafts: 138 seeded with personal data, 49 with look-alikes such as payment batches and office codes.
+#### [day2#block-or-redact] Block the output, or redact it and let it go?
 
-#### [day2#block-or-redact] Redact only when the identifier is the only personal part
-
-*Block or redact*
+*The filter found an identifier*
 
 | Output | Action | Because |
 | --- | --- | --- |
-| Export row | **block** | the rest of the row still describes the person |
-| Report | **block** | a person in a report means the analysis went wrong |
+| Export row | block | the rest of the row still describes the person |
+| Report | block | a person in a report means the analysis went wrong |
 | Label | redact | the count stays useful without the identifier |
 | Reply | redact | the reference is the only personal part |
+
+Redact only when the identifier is the only personal part.
 
 #### [day2#check-masking] Is the masked test copy anonymised?
 
 *Checkpoint*
 
-**Question:** The masked copy passes every validator, keeps all 8,000 payment joins and holds no real applicant number. The project manager wants to call it anonymised and give a contractor access. What do you answer?
+**Question:** The masked copy passes every format check, keeps all 8,000 payment joins and holds no real applicant number. The project manager wants to call it anonymised and give a contractor access. What do you answer?
 
 - A. Yes: no real identifier remains in it
 - B. Yes, once the masking key is deleted
@@ -511,7 +521,7 @@ Mask the applicant table for the developers' test system, verify it, then measur
 
 *Tomorrow · Day 3*
 
-- Fairness metrics for the screening model by gender, region and nationality, with intervals, and one intersection
-- Two fairness criteria that cannot both hold, and how to choose
-- Two mitigations and their cost, then a year of output reviews after release
-- Before tomorrow: recall how AE-201 read a model's errors by slice, with counts and intervals
+- Error rates of the screening model by gender, region and nationality, and for two attributes at once
+- Two meanings of "fair" that cannot both hold, and how to choose
+- Two fixes and their cost, then a year of checks after release
+- Before tomorrow: make sure you can compute an error rate and its interval

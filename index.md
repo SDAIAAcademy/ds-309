@@ -1,7 +1,7 @@
 ---
 course: "Responsible Data Science: Privacy, Fairness and Documentation"
 code: "DS-309"
-version: "2027.3.0"
+version: "2027.4.0"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ds-309/index.html"
@@ -212,4 +212,4 @@ A release pack for a second synthetic case (a scholarship allocation model): tre
 
 SDAIA Academy · Data Science Track · Responsible Data Science: Privacy, Fairness and Documentation
 
-Course version 2027.3.0 · engine 1.1.1 · built 2026-12-15 · commit 74fdc0b
+Course version 2027.4.0 · engine 1.1.1 · built 2026-12-20 · commit 7aa2147

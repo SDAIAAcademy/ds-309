@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.1.1",
   "build": {
-    "at": "2026-12-15T10:35:03Z",
-    "version": "2027.3.0",
-    "commit": "74fdc0b"
+    "at": "2026-12-20T01:35:13Z",
+    "version": "2027.4.0",
+    "commit": "7aa2147"
   },
   "lang": "en",
   "dir": "ltr",
@@ -15,7 +15,7 @@
   "course": {
     "id": "ds-309",
     "code": "DS-309",
-    "version": "2027.3.0",
+    "version": "2027.4.0",
     "title": "Responsible Data Science: Privacy, Fairness and Documentation",
     "tagline": "Find the personal data, including the fund's own formats, measure and reduce re-identification risk, release counts that resist differencing, mask test data and filter outputs, audit a screening model with fairness metrics, keep the audit running after release, and document a release so that someone else can rerun it",
     "description": "Participants take the synthetic applicant data and eligibility-screening model of a fictional public housing support fund through the checks a release needs: they detect personal data in fields and free text, including the fund's own identifier formats, choose release controls by guarantee and cost, measure re-identification risk and de-identify the table, publish differentially private counts, attack a minimum-group rule by differencing and defend it, mask a test copy that keeps formats and joins, and measure an output filter. They audit the model with fairness metrics by group and intersection, choose a criterion by the harm of each error, weigh two mitigations, set the scheduled output reviews and user training that keep the audit running, and write the datasheet, the intended-use and per-group performance statement, evidence-based risk scores and a rerun of a fairness claim. Synthetic data and multi-release privacy budgets are DS-405; calibration and explanation are DS-305.",
@@ -154,7 +154,7 @@
             "n": 2,
             "label": "Session 2",
             "title": "Release controls: guarantee and cost",
-            "summary": "Five release controls compared by what each guarantees, what it costs the analysis and what it needs around it; the classification level is recalled, not taught",
+            "summary": "Five release controls compared by what each guarantees, what it costs the analysis and what it needs around it",
             "outcomes": [
               "Match a release to the control whose guarantee fits its use",
               "Measure what a control costs the analysis before choosing it",
@@ -499,7 +499,7 @@
             "n": 1,
             "label": "Session 1",
             "title": "Fairness metrics by group and intersection",
-            "summary": "From AE-201's errors by slice to selection rate, false negative rate and precision by group and intersection, with intervals and counts",
+            "summary": "Selection rate, error rates and precision by group and intersection, with intervals and counts",
             "outcomes": [
               "Compute selection rate, false negative rate, false positive rate and precision by group with intervals",
               "Slice by an intersection of two attributes and mark the cells too small to read",
@@ -731,7 +731,7 @@
             "n": 2,
             "label": "Session 2",
             "title": "Intended use and per-group performance",
-            "summary": "Starting from AE-201's model card: the intended and out-of-scope uses, performance by group and intersection with counts and intervals, and the fairness criterion with its cost",
+            "summary": "The intended and out-of-scope uses, performance by group and intersection with counts and intervals, and the fairness criterion with its cost",
             "outcomes": [
               "Write the intended use as a decision, a population and a threshold, and the out-of-scope uses someone will try",
               "Report performance by group and intersection with counts and intervals, against the outcome that matters",
@@ -776,7 +776,7 @@
             "n": 3,
             "label": "Session 3",
             "title": "Risk scores argued from evidence",
-            "summary": "Applying the national framework's scales from FN-106 and the impact assessment from DS-207: each likelihood, impact, treatment and residual risk argued from a measured number",
+            "summary": "Each likelihood, impact, treatment and residual risk argued from a measured number, on the national framework's scales",
             "outcomes": [
               "Argue a risk's likelihood and impact from a measured number: k, epsilon, a measured disparity",
               "Choose a treatment and score the residual risk from a new measurement",
