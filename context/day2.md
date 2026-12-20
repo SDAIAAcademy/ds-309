@@ -1,7 +1,7 @@
 ---
 course: "Responsible Data Science: Privacy, Fairness and Documentation"
 code: "DS-309"
-version: "2027.4.0"
+version: "2027.5.0"
 deck: "day2"
 day: 2
 language: "en"
@@ -423,7 +423,7 @@ Course map: Day 2 of 4, session 4 of 4
 | --- | --- | --- |
 | Applicant number | `YH-016392` | `YH-910767` |
 | Case reference | `YC-2024-016392-1` | `YC-2024-910767-1`, check digit recomputed |
-| National identifier | `SYN2362178` | `SYN2060389` |
+| National identifier | `SYN6370897` | `SYN3974597` |
 
 - Same input, same output, never two alike: the joins survive
 - The key stays with the data protection officer, never in the test system

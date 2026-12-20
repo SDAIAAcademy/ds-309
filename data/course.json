@@ -1,10 +1,10 @@
 {
   "v": 1,
-  "engine": "1.1.1",
+  "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T01:35:13Z",
-    "version": "2027.4.0",
-    "commit": "7aa2147"
+    "at": "2026-12-20T06:45:33Z",
+    "version": "2027.5.0",
+    "commit": "6bca093"
   },
   "lang": "en",
   "dir": "ltr",
@@ -15,7 +15,7 @@
   "course": {
     "id": "ds-309",
     "code": "DS-309",
-    "version": "2027.4.0",
+    "version": "2027.5.0",
     "title": "Responsible Data Science: Privacy, Fairness and Documentation",
     "tagline": "Find the personal data, including the fund's own formats, measure and reduce re-identification risk, release counts that resist differencing, mask test data and filter outputs, audit a screening model with fairness metrics, keep the audit running after release, and document a release so that someone else can rerun it",
     "description": "Participants take the synthetic applicant data and eligibility-screening model of a fictional public housing support fund through the checks a release needs: they detect personal data in fields and free text, including the fund's own identifier formats, choose release controls by guarantee and cost, measure re-identification risk and de-identify the table, publish differentially private counts, attack a minimum-group rule by differencing and defend it, mask a test copy that keeps formats and joins, and measure an output filter. They audit the model with fairness metrics by group and intersection, choose a criterion by the harm of each error, weigh two mitigations, set the scheduled output reviews and user training that keep the audit running, and write the datasheet, the intended-use and per-group performance statement, evidence-based risk scores and a rerun of a fairness claim. Synthetic data and multi-release privacy budgets are DS-405; calibration and explanation are DS-305.",

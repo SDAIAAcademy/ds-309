@@ -1,7 +1,7 @@
 ---
 course: "Responsible Data Science: Privacy, Fairness and Documentation"
 code: "DS-309"
-version: "2027.4.0"
+version: "2027.5.0"
 deck: "day3"
 day: 3
 language: "en"
@@ -318,7 +318,7 @@ Course map: Day 3 of 4, session 3 of 4
 *Six months in which nothing changed*
 
 - **49% to 55%** Saudi women, about 750 a month
-- **36% to 59%** non-Saudi women, about 90 a month
+- **36% to 59%** non-Saudi women, about 110 a month
 
 > In a small group, the rate swings this much by chance alone.
 

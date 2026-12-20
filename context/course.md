@@ -1,7 +1,7 @@
 ---
 course: "Responsible Data Science: Privacy, Fairness and Documentation"
 code: "DS-309"
-version: "2027.4.0"
+version: "2027.5.0"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -480,7 +480,7 @@ All three have k = 1.
 
 *A neighbour in a class of five*
 
-- **Homogeneity.** All five are on social security: the class shares one value, so k is met and the value is disclosed anyway. In release B: 661 of 3,241 classes of five or more.
+- **Homogeneity.** All five are on social security: the class shares one value, so k is met and the value is disclosed anyway. In release B, 661 of 3,241 classes of five or more share one value: "no".
 - **l-diversity.** Ask every class to hold at least l different values of the sensitive attribute. A partial fix: two values can still be "yes" and "almost yes".
 
 #### [day1#tools-for-risk] Write it in pandas to see the mechanism, then use a tool for the release
@@ -955,7 +955,7 @@ Course map: Day 2 of 4, session 4 of 4
 | --- | --- | --- |
 | Applicant number | `YH-016392` | `YH-910767` |
 | Case reference | `YC-2024-016392-1` | `YC-2024-910767-1`, check digit recomputed |
-| National identifier | `SYN2362178` | `SYN2060389` |
+| National identifier | `SYN6370897` | `SYN3974597` |
 
 - Same input, same output, never two alike: the joins survive
 - The key stays with the data protection officer, never in the test system
@@ -1365,7 +1365,7 @@ Course map: Day 3 of 4, session 3 of 4
 *Six months in which nothing changed*
 
 - **49% to 55%** Saudi women, about 750 a month
-- **36% to 59%** non-Saudi women, about 90 a month
+- **36% to 59%** non-Saudi women, about 110 a month
 
 > In a small group, the rate swings this much by chance alone.
 
@@ -1759,7 +1759,7 @@ Eligible applicants scored below 0.5:
 Prompt for Model card, Fairness:
 
 ```text
-Held to equal opportunity: equal false negative rates, because the harmful error is declining an eligible applicant. Largest group gap 12.9 points; group thresholds reduce it to 10.0 at the same accuracy, using gender and nationality, which needs approval. The lasting fix is verified income.
+Held to equal opportunity: equal false negative rates, because the harmful error is declining an eligible applicant. Largest gap between gender and nationality groups: 12.9 points; group thresholds reduce it to 10.0 at the same accuracy, using gender and nationality, which needs approval. The lasting fix is verified income.
 ```
 
 #### [day4#out-of-scope] Out-of-scope uses are the ones someone will try
@@ -1780,7 +1780,7 @@ Held to equal opportunity: equal false negative rates, because the harmful error
 
 - A. The card omits the validation report's 88.1%
 - B. It does not estimate every region by gender cell
-- C. It hides the largest gap, which is in gender by nationality
+- C. It hides the gap in gender by nationality
 - D. The gap is not closed, so the card cannot be filed
 
 #### [day4#lab-4-2] The screening model's intended use and per-group results
@@ -1910,7 +1910,7 @@ Course map: Day 4 of 4, session 4 of 4
 | Metric and groups | FNR, women against men |
 | Threshold | 0.5, the deployed one |
 | Rows and labels | all 12,000 reviewed applications; the reviewed outcome |
-| Interval and seed | bootstrap: redraw the rows at random 1,000 times; seed 309 makes the draws repeatable |
+| Interval and seed | bootstrap: redraw the rows at random 200 times; seed 309 makes the draws repeatable |
 
 > A claim that leaves one of these out can be rerun exactly and still be wrong.
 

@@ -1,10 +1,10 @@
 {
   "v": 1,
-  "engine": "1.1.1",
+  "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T01:35:13Z",
-    "version": "2027.4.0",
-    "commit": "7aa2147"
+    "at": "2026-12-20T06:45:33Z",
+    "version": "2027.5.0",
+    "commit": "6bca093"
   },
   "lang": "en",
   "dir": "ltr",
@@ -357,7 +357,7 @@
       "n": 39,
       "session": 4,
       "title": "k is met. What can still go wrong for him?",
-      "text": "A neighbour in a class of five k is met. What can still go wrong for him? Homogeneity All five are on social security: the class shares one value, so k is met and the value is disclosed anyway. In release B: 661 of 3,241 classes of five or more. l-diversity Ask every class to hold at least l different values of the sensitive attribute. A partial fix: two values can still be \"yes\" and \"almost yes\".",
+      "text": "A neighbour in a class of five k is met. What can still go wrong for him? Homogeneity All five are on social security: the class shares one value, so k is met and the value is disclosed anyway. In release B, 661 of 3,241 classes of five or more share one value: \"no\". l-diversity Ask every class to hold at least l different values of the sensitive attribute. A partial fix: two values can still be \"yes\" and \"almost yes\".",
       "href": "../slides/day1.html#attribute-disclosure"
     },
     {
@@ -717,7 +717,7 @@
       "n": 35,
       "session": 4,
       "title": "A secret key turns each number into another of the same format",
-      "text": "One applicant, three identifiers A secret key turns each number into another of the same format Identifier Real Masked Applicant number YH-016392 YH-910767 Case reference YC-2024-016392-1 YC-2024-910767-1, check digit recomputed National identifier SYN2362178 SYN2060389 Same input, same output, never two alike: the joins survive The key stays with the data protection officer, never in the test system",
+      "text": "One applicant, three identifiers A secret key turns each number into another of the same format Identifier Real Masked Applicant number YH-016392 YH-910767 Case reference YC-2024-016392-1 YC-2024-910767-1, check digit recomputed National identifier SYN6370897 SYN3974597 Same input, same output, never two alike: the joins survive The key stays with the data protection officer, never in the test system",
       "href": "../slides/day2.html#fpe-how"
     },
     {
@@ -1032,7 +1032,7 @@
       "n": 26,
       "session": 3,
       "title": "How much does a month's selection rate swing?",
-      "text": "Six months in which nothing changed How much does a month's selection rate swing? Saudi women, about 750 a month 49% to 55% non-Saudi women, about 90 a month 36% to 59% In a small group, the rate swings this much by chance alone.",
+      "text": "Six months in which nothing changed How much does a month's selection rate swing? Saudi women, about 750 a month 49% to 55% non-Saudi women, about 110 a month 36% to 59% In a small group, the rate swings this much by chance alone.",
       "href": "../slides/day3.html#noise-in-small-groups"
     },
     {
@@ -1338,7 +1338,7 @@
       "n": 18,
       "session": 2,
       "title": "State the criterion, the gap, the mitigation, and what it costs",
-      "text": "The fairness section State the criterion, the gap, the mitigation, and what it costs Held to equal opportunity: equal false negative rates, because the harmful error is declining an eligible applicant. Largest group gap 12.9 points; group thresholds reduce it to 10.0 at the same accuracy, using gender and nationality, which needs approval. The lasting fix is verified income.",
+      "text": "The fairness section State the criterion, the gap, the mitigation, and what it costs Held to equal opportunity: equal false negative rates, because the harmful error is declining an eligible applicant. Largest gap between gender and nationality groups: 12.9 points; group thresholds reduce it to 10.0 at the same accuracy, using gender and nationality, which needs approval. The lasting fix is verified income.",
       "href": "../slides/day4.html#card-fairness"
     },
     {
@@ -1356,7 +1356,7 @@
       "n": 20,
       "session": 2,
       "title": "A card that passes every section check",
-      "text": "Checkpoint A card that passes every section check The modelling lead's card has all seven sections. Its results table shows gender and region, each with intervals. The internal auditor rejects it. The card omits the validation report's 88.1% It does not estimate every region by gender cell It hides the largest gap, which is in gender by nationality The gap is not closed, so the card cannot be filed",
+      "text": "Checkpoint A card that passes every section check The modelling lead's card has all seven sections. Its results table shows gender and region, each with intervals. The internal auditor rejects it. The card omits the validation report's 88.1% It does not estimate every region by gender cell It hides the gap in gender by nationality The gap is not closed, so the card cannot be filed",
       "href": "../slides/day4.html#check-card"
     },
     {
@@ -1455,7 +1455,7 @@
       "n": 31,
       "session": 4,
       "title": "A fairness claim is a number, and seven choices behind it",
-      "text": "What a fairness claim must carry A fairness claim is a number, and seven choices behind it Evidence Example for the screening model Metric and groups FNR, women against men Threshold 0.5, the deployed one Rows and labels all 12,000 reviewed applications; the reviewed outcome Interval and seed bootstrap: redraw the rows at random 1,000 times; seed 309 makes the draws repeatable A claim that leaves one of these out can be rerun exactly and still be wrong.",
+      "text": "What a fairness claim must carry A fairness claim is a number, and seven choices behind it Evidence Example for the screening model Metric and groups FNR, women against men Threshold 0.5, the deployed one Rows and labels all 12,000 reviewed applications; the reviewed outcome Interval and seed bootstrap: redraw the rows at random 200 times; seed 309 makes the draws repeatable A claim that leaves one of these out can be rerun exactly and still be wrong.",
       "href": "../slides/day4.html#claim-evidence"
     },
     {

@@ -384,7 +384,7 @@ def main():
     pred = (test["score"] >= 0.5).astype(int)
     report = {
         "model": "Eligibility screening model", "version": "1.3", "author": "the modelling lead",
-        "validation_set": "applications of 2025 and 2026 from Regions R12 and R08, labelled by officers' decisions",
+        "validation_set": "applications of 2023 to 2026 from Regions R12 and R08, labelled by officers' decisions",
         "rows": int(urban.sum()),
         "accuracy": round(float((pred[urban] == y_off[urban]).mean()), 3),
         "auc": round(float(roc_auc_score(y_off[urban], test.loc[urban, "score"])), 3),

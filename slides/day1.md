@@ -1,7 +1,7 @@
 ---
 course: "Responsible Data Science: Privacy, Fairness and Documentation"
 code: "DS-309"
-version: "2027.4.0"
+version: "2027.5.0"
 deck: "day1"
 day: 1
 language: "en"
@@ -464,7 +464,7 @@ All three have k = 1.
 
 *A neighbour in a class of five*
 
-- **Homogeneity.** All five are on social security: the class shares one value, so k is met and the value is disclosed anyway. In release B: 661 of 3,241 classes of five or more.
+- **Homogeneity.** All five are on social security: the class shares one value, so k is met and the value is disclosed anyway. In release B, 661 of 3,241 classes of five or more share one value: "no".
 - **l-diversity.** Ask every class to hold at least l different values of the sensitive attribute. A partial fix: two values can still be "yes" and "almost yes".
 
 #### [day1#tools-for-risk] Write it in pandas to see the mechanism, then use a tool for the release
