@@ -68,7 +68,7 @@ gives nearby values for Labs 2.2 and 2.3.
   minus men +9.1 points (+7.2 to +11.0); FNR non-Saudi women minus the rest +7.4 (+2.4 to +13.0;
   295 and 6,046 eligible); precision women minus men -0.7 (-2.2 to +0.7).
 - 3.2: forcing equal selection rates opens an FNR gap of 12.4 points between women and men.
-- 3.3: rule A (a monthly rate outside its baseline interval) fires 10 times, 5 false alarms, first
+- 3.3: rule A (one month more than 5 points below the baseline) fires 10 times, 5 false alarms, first
   true alarm 2026-02; rule B (two months pooled, upper bound below the baseline's lower bound) fires
   4 times, no false alarm, first 2026-03. Missing income for non-Saudi women 0.17 to 0.33 before,
   0.514 in 2026-02, 0.59 to 0.67 after. Audited FNR for non-Saudi women by quarter 0.220 (0.150 to

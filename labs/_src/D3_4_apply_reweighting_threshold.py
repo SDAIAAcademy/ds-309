@@ -7,7 +7,8 @@
 #
 # Day 3 · Session 4 (Mitigation and its cost) · 25 min.
 #
-# The audit's largest gap is the false negative rate of non-Saudi women. You try two mitigations
+# The audit found that the model misses eligible non-Saudi women more often than the other gender and
+# nationality groups. You try two mitigations
 # against the criterion chosen in Session 2 (equal false negative rates): reweighting the training
 # data before the model is fitted, and a separate threshold per group after it. You measure each on
 # reviewed applications it was not tuned on, then recommend one, with its cost.

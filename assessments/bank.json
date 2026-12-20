@@ -95,17 +95,17 @@
     {
       "id": "q-privacy-06",
       "type": "single",
-      "prompt": "A data scientist measures disclosure risk for candidate Release B before treatment.\nQuasi-identifiers: birth year, gender, region.\nRecords: 60,000.\nRecords unique on the quasi-identifiers: 2,152.\nRecords in classes of 2 to 4: 5,300.\nRecords in classes of 5 or more: 52,548.\nThe data owner asks for k now, and how many records must change to reach k = 5. What is the correct answer?",
+      "prompt": "A data scientist measures disclosure risk for candidate Release B before treatment.\nQuasi-identifiers: birth year, gender, district, nationality.\nRecords: 60,000.\nRecords unique on the quasi-identifiers: 2,152.\nRecords in classes of 2 to 4: 6,424.\nRecords in classes of 5 or more: 51,424.\nThe data owner asks for k now, and how many records must change to reach k = 5. What is the correct answer?",
       "options": [
         "k is 2,152, the number of unique records, and those 2,152 records must change to reach k = 5",
         "k is 1, which means all 60,000 records are unique, so the whole release must change to reach k = 5",
         "k cannot be stated yet, because it needs a linkage test against a public list before it is known",
-        "k is 1, and the 7,452 records in classes smaller than five must change to reach k = 5"
+        "k is 1, and the 8,576 records in classes smaller than five must change to reach k = 5"
       ],
       "correct": [
         3
       ],
-      "explanation": "k is the size of the smallest class: 1, because 2,152 records are unique. Reaching k = 5 means generalising or suppressing every record in a class below five: 2,152 + 5,300 = 7,452 records, 12.4% of 60,000.",
+      "explanation": "k is the size of the smallest class: 1, because 2,152 records are unique. Reaching k = 5 means generalising or suppressing every record in a class below five: 2,152 + 6,424 = 8,576 records, 14.3% of 60,000.",
       "misconceptions": [
         "Confuses k, the smallest class size, with the count of unique records, and forgets the classes of 2 to 4",
         "Reads k = 1 as every record unique; one unique record is enough to make k = 1",
@@ -275,7 +275,7 @@
     {
       "id": "q-privacy-29",
       "type": "single",
-      "prompt": "A housing support fund's statistics service answers count queries over applicant records and refuses any answer below 10. An analyst asks for men in one district: 1,344 applied, 612 approved. The analyst then asks the same, leaving out men born on one date: 1,343 applied, 612 approved. Only a neighbour was born on that date. The team tests defences. An overlap audit blocked 20 of 20 such pairs, refused 12 of 177 honest queries, and missed a tracker that recovered 20 of 20. Noise at epsilon 0.5 per answer left the attacker right 56% of the time. Which defence should the team adopt?",
+      "prompt": "A housing support fund's statistics service answers count queries over applicant records and refuses any answer below 10. An analyst asks for applicants in one district: 1,344 applied, 612 approved. The analyst then asks the same, leaving out men born on one date: 1,343 applied, 612 approved. Only a neighbour was born on that date. The team tests defences. An overlap audit blocked 20 of 20 such pairs, refused 12 of 177 honest queries, and missed a tracker that recovered 20 of 20. Noise at epsilon 0.5 per answer left the attacker right 56% of the time. Which defence should the team adopt?",
       "options": [
         "Add noise at epsilon 0.5 to every answer, and give a repeated query the same answer",
         "Raise the minimum answer from 10 to 20, because small answers are what reveal one person",
@@ -517,7 +517,7 @@
     {
       "id": "q-fairness-20",
       "type": "single",
-      "prompt": "On the reporting half of the data, a screening model's false negative gap between non-Saudi women and the rest is 12.9 points. Reweighting the training data narrows it to 12.6. Group thresholds narrow it to 10.0, at the same accuracy of 0.845. Group thresholds use gender and nationality when each decision is made. Income is missing for 24% of non-Saudi women applicants, and the model learnt that missing income means decline. The director of eligibility asks what to deploy. What should the data scientist recommend?",
+      "prompt": "On the reporting half of the data, a screening model's largest false negative gap among the four gender and nationality groups is 12.9 points, with non-Saudi women missed most. Reweighting the training data narrows it to 12.6. Group thresholds narrow it to 10.0, at the same accuracy of 0.845. Group thresholds use gender and nationality when each decision is made. Income is missing for 24% of non-Saudi women applicants, and the model learnt that missing income means decline. The director of eligibility asks what to deploy. What should the data scientist recommend?",
       "options": [
         "Group thresholds now, since the gap falls by 2.9 points and accuracy stays at 0.845",
         "Group thresholds only with approval to use gender and nationality, plus a fix for missing income",
@@ -707,7 +707,7 @@
       "correct": [
         0
       ],
-      "explanation": "The claim reproduces, so reproduction is not the issue; its conclusion rests on two unstated choices. Dropping 633 rows, about 411 of them women (65%), removes the applicants the model misses most, and the 0.45 threshold moves the rates again. With all rows at 0.5, the gap's interval, -1.8 to +2.0, includes zero, so no difference is shown. The review records each choice, its effect and the fix.",
+      "explanation": "The claim reproduces, so reproduction is not the issue; its conclusion rests on two unstated choices. Dropping 633 rows, about 411 of them women (65%), removes many eligible applicants the model misses, and the 0.45 threshold moves the rates again. With all rows at 0.5, the gap's interval, -1.8 to +2.0, includes zero, so no difference is shown. The review records each choice, its effect and the fix.",
       "misconceptions": [
         "",
         "Equates a result that reproduces with a result that is right",

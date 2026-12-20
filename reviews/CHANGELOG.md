@@ -1,5 +1,17 @@
 # Changes
 
+## 2027.5.0 (2026-12-20)
+
+Corrections after every figure was checked against the labs. No answer key, lab computation or measured result changed.
+
+- Fixed: the false negative rate of non-Saudi women is the largest gap between gender and nationality groups, not the largest gap of all, which is by region: `card-fairness` and `check-card` (day 4), and one line each in labs 3.4 and 4.2 and in `risks.json`.
+- Fixed: the validation report's 88.1% can be recomputed (notes of `card-recall` and `which-accuracy`, day 4), and its file now says that it covers applications of 2023 to 2026, not only 2025 and 2026.
+- Fixed: `fpe-how` (day 2) shows the national identifier of the applicant in the other two rows.
+- Fixed: `attribute-disclosure` (day 1) says that the 661 uniform classes of release B all share "no"; the notes of `what-links-reveal` count the 2,879 named people with a recorded income; two notes say that most, not all, of release C's seven unique records are in small regions.
+- Fixed: non-Saudi women are about 110 applications a month on `noise-in-small-groups` (day 3), and lab 3.3 gives about 80 men and 105 women; one of rule A's five false alarms came after the change (`two-trigger-rules`); the answer key now words rule A as the lab does.
+- Fixed: the bootstrap on `claim-evidence` (day 4) draws 200 times, as lab 4.4 does; the explanation of `check-review` gives the share of eligible women that the model misses among the dropped rows.
+- Fixed: the wording or figures of four practice questions, `q-privacy-06`, `q-privacy-29`, `q-fairness-20` and `q-documentation-24`. The keys are the same.
+
 ## 2027.4.0 (2026-12-20)
 
 Paced for a room: each term is explained on the slide where it first appears, and points appear one press at a time in the order the notes speak them. Every slide id, answer key and measured number is kept.

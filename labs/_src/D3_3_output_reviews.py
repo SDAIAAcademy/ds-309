@@ -89,7 +89,7 @@ print(sel["rate"].unstack("group").to_string())
 U.check(int(sel["n"].sum()) == len(log), "every application is counted once")
 
 # %% [markdown]
-# **Look at** non-Saudi applicants: about 90 a month in each group, so a month's rate moves by several
+# **Look at** non-Saudi applicants: about 80 men and 105 women a month, so a month's rate moves by several
 # points by chance alone. Women, Saudi, about 750 a month, barely move.
 
 # %% [markdown]
@@ -246,7 +246,7 @@ except NotImplementedError:
 #
 # <details><summary>Answers</summary>
 #
-# 1. About 90 applications a month move a rate by several points by chance; Rule B pools two months and compares intervals, so chance alone rarely crosses it.
+# 1. With only about 80 or 105 applications in a group, chance moves a month's rate by several points; Rule B pools two months and compares intervals, so chance alone rarely crosses it.
 # 2. Only a random sample estimates the error rate of everyone the model scored; a chosen sample tells you about the chosen.
 # 3. The monthly review, which reads inputs beside outputs; the modelling lead investigates and the director decides whether the score keeps its use while the form is fixed.
 # </details>

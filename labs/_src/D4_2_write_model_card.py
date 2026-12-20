@@ -189,7 +189,7 @@ print(text[:1200])
 # <details><summary>Answers</summary>
 #
 # 1. The report measured agreement with officers in two regions; the reviewed outcome measures being right.
-# 2. The largest gap is in that intersection and would be hidden by the margins.
+# 2. Non-Saudi women are missed most in that intersection, and the gender margin would hide it.
 # 3. Declining without review: it turns every miss of the score into a wrong decision that no officer sees.
 # </details>
 #
