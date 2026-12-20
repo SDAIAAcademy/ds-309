@@ -2,16 +2,16 @@
   "v": 1,
   "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T06:45:33Z",
-    "version": "2027.5.0",
-    "commit": "6bca093"
+    "at": "2026-12-20T13:48:05Z",
+    "version": "2027.6.0",
+    "commit": "08c9da1"
   },
   "lang": "en",
   "dir": "ltr",
   "totals": {
     "decks": 5,
     "slides": 179,
-    "words": 12485,
+    "words": 12475,
     "notes": 157,
     "notes_ratio": 0.88,
     "activities": 19,
@@ -53,7 +53,7 @@
       "label": "Day 1",
       "title": "Find the personal data",
       "slides": 44,
-      "words": 3259,
+      "words": 3254,
       "notes": 39,
       "notes_ratio": 0.89,
       "activities": 4,
@@ -881,7 +881,7 @@
       "label": "Capstone",
       "title": "Capstone: the release pack",
       "slides": 10,
-      "words": 405,
+      "words": 400,
       "notes": 8,
       "notes_ratio": 0.8,
       "activities": 0,

@@ -1,7 +1,7 @@
 ---
 course: "Responsible Data Science: Privacy, Fairness and Documentation"
 code: "DS-309"
-version: "2027.5.0"
+version: "2027.6.0"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ds-309/index.html"
@@ -19,7 +19,7 @@ Participants take the synthetic applicant data and eligibility-screening model o
 
 **Who it is for:** Practitioners. Data scientists and analysts who have completed the level 200 set or can show equivalent work: an analysis they framed, carried out and explained to a stakeholder.
 
-**Format:** Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task
+**Format:** Intensive: 4 teaching days of four sessions and a capstone day, with a short revision list before Day 1 and a tracked follow-up task
 
 ## The case study
 
@@ -212,4 +212,4 @@ A release pack for a second synthetic case (a scholarship allocation model): tre
 
 SDAIA Academy · Data Science Track · Responsible Data Science: Privacy, Fairness and Documentation
 
-Course version 2027.5.0 · engine 1.1.2 · built 2026-12-20 · commit 6bca093
+Course version 2027.6.0 · engine 1.1.2 · built 2026-12-20 · commit 08c9da1

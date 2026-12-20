@@ -1,7 +1,7 @@
 ---
 course: "Responsible Data Science: Privacy, Fairness and Documentation"
 code: "DS-309"
-version: "2027.5.0"
+version: "2027.6.0"
 deck: "capstone"
 day: 5
 language: "en"
@@ -43,7 +43,7 @@ Data Science Track · 4 teaching days + capstone day · 10 min talk and demo · 
 | Impact assessment | 20% |
 | Reproducibility | 10% |
 
-> **How the course is assessed.** This rubric is 60% of the mark, the live recomputation 20% and the supervised AI-off check 20%. To pass: 70% overall and at least 60% on the rubric.
+> **How the course is assessed.** This rubric is 75% of the mark and the live recomputation 25%. To pass: 70% overall and at least 60% on the rubric.
 
 #### [capstone#format] Ten minutes each, questions and the live recomputation included
 

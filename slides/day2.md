@@ -1,7 +1,7 @@
 ---
 course: "Responsible Data Science: Privacy, Fairness and Documentation"
 code: "DS-309"
-version: "2027.5.0"
+version: "2027.6.0"
 deck: "day2"
 day: 2
 language: "en"
