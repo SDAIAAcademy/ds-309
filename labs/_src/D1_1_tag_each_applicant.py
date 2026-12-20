@@ -13,7 +13,7 @@
 # fund's own applicant numbers and case references. You tag every field, find the generic identifiers
 # in the case notes, then write detection rules for the fund's own formats and measure them on notes
 # an officer labelled.
-# **AI off**: this lab is done without an assistant, as the supervised check will be.
+# **AI off**: this lab is done without an assistant.
 #
 # **Reference state.** `data/applicants.csv.gz` and `data/case_notes_labelled.csv`. Nothing from another lab.
 #

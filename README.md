@@ -50,7 +50,7 @@ The roles (the case names no people): the director of eligibility and support, w
 - **One release, followed from request to review.** Day 1 finds the personal data, including the fund's own formats, chooses controls by guarantee and cost, and measures the risk; Day 2 treats it (k-anonymity, differential privacy, defences against differencing, masking and output filters) and measures what each costs; Day 3 audits the screening model by group and sets the reviews that keep the audit running; Day 4 writes the datasheet, the intended use and per-group performance and the risk scores, and reruns a peer's fairness claim.
 - **Every lab starts from a supplied reference state**: the data files and, in `labs/data/reference/`, the results earlier labs would have produced. No lab depends on a participant's earlier run, and every exercise has a safety net.
 - **Pre-work and follow-up.** Before Day 1: run `labs/00_setup_check.ipynb` and revise how to compute an error rate and a confidence interval for a proportion. After the course: take one release or model at your workplace through the impact assessment and send the scored register, never the data.
-- **AI policy.** AI off for the supervised check and for Lab 1.1. In the other labs an assistant may explain methods and errors without producing the audit. In the capstone any use of AI is allowed and defended live.
+- **AI policy.** AI off in Lab 1.1. In the other labs an assistant may explain methods and errors without producing the audit. In the capstone any use of AI is allowed and defended live.
 - **Responsible use.** All data is synthetic. Privacy, release controls, fairness, oversight after release, transparency and accountability each have their own lab, and the risk register names a human reviewer for every risk scored high.
 - **No model is called over an API and none is downloaded.** Every lab runs on a laptop CPU or in Google Colab.
 
@@ -99,9 +99,10 @@ The case brief and its synthetic data are in [`labs/capstone/`](labs/capstone/RE
 
 | Part | Share of the mark |
 |---|---|
-| Supervised AI-off check on privacy controls, disclosure risk and fairness metrics | 20% |
-| Capstone release pack, scored on the rubric above | 60% |
-| Live review: recomputing a disparity on a slice the assessor selects | 20% |
+| Capstone release pack, scored on the rubric above | 75% |
+| Live review: recomputing a disparity on a slice the assessor selects | 25% |
+
+The practice questions on the course page are a self-check on privacy controls, disclosure risk and fairness metrics. They carry no marks.
 
 To pass: 70% overall and at least 60% on the capstone rubric. Authenticity rests on the release log and the commit history, and on the live rerun of one privacy or fairness result on a slice the assessor chooses. The certificate is a completion certificate with assessed work.
 
