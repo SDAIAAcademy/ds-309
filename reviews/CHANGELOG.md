@@ -6,6 +6,7 @@ The course now promises only what it holds.
 
 - Assessment: the supervised check is no longer promised, because the course holds no items for it. Its 20% is shared between the other two parts: the capstone release pack counts for 75% and the live recomputation for 25%. Passing stays at 70% overall and at least 60% on the capstone rubric. Changed in the README and on `rubric` (capstone day).
 - AI policy: AI stays off in Lab 1.1. Changed in the README, on `how-this-course-works` (day 1) and in the lab's opening text.
+- Pre-work: what the README asks for before Day 1 is the setup check and two topics to revise, so the format line now says "a short revision list before Day 1" in place of "guided pre-work".
 - No slide id, checkpoint key, outcome, practice question, data file or lab code changed.
 
 ## 2027.5.0 (2026-12-20)

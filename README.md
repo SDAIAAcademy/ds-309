@@ -9,7 +9,7 @@ Find the personal data, including the fund's own formats, measure and reduce re-
 
 Participants take the synthetic applicant data and eligibility-screening model of a fictional public housing support fund through the checks a release needs: they detect personal data in fields and free text, including the fund's own identifier formats, choose release controls by guarantee and cost, measure re-identification risk and de-identify the table, publish differentially private counts, attack a minimum-group rule by differencing and defend it, mask a test copy that keeps formats and joins, and measure an output filter. They audit the model with fairness metrics by group and intersection, choose a criterion by the harm of each error, weigh two mitigations, set the scheduled output reviews and user training that keep the audit running, and write the datasheet, the intended-use and per-group performance statement, evidence-based risk scores and a rerun of a fairness claim. Synthetic data and multi-release privacy budgets are DS-405; calibration and explanation are DS-305.
 
-**Format:** Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task
+**Format:** Intensive: 4 teaching days of four sessions and a capstone day, with a short revision list before Day 1 and a tracked follow-up task
 
 **Course page:** https://sdaiaacademy.github.io/ds-309/
 <!-- /academy:title -->
@@ -49,7 +49,8 @@ The roles (the case names no people): the director of eligibility and support, w
 
 - **One release, followed from request to review.** Day 1 finds the personal data, including the fund's own formats, chooses controls by guarantee and cost, and measures the risk; Day 2 treats it (k-anonymity, differential privacy, defences against differencing, masking and output filters) and measures what each costs; Day 3 audits the screening model by group and sets the reviews that keep the audit running; Day 4 writes the datasheet, the intended use and per-group performance and the risk scores, and reruns a peer's fairness claim.
 - **Every lab starts from a supplied reference state**: the data files and, in `labs/data/reference/`, the results earlier labs would have produced. No lab depends on a participant's earlier run, and every exercise has a safety net.
-- **Pre-work and follow-up.** Before Day 1: run `labs/00_setup_check.ipynb` and revise how to compute an error rate and a confidence interval for a proportion. After the course: take one release or model at your workplace through the impact assessment and send the scored register, never the data.
+- **Before Day 1.** Revise how to compute an error rate and a confidence interval for a proportion, and run `labs/00_setup_check.ipynb` once. The practice questions on the course page are a self-check, without marks.
+- **Follow-up.** After the course: take one release or model at your workplace through the impact assessment and send the scored register, never the data.
 - **AI policy.** AI off in Lab 1.1. In the other labs an assistant may explain methods and errors without producing the audit. In the capstone any use of AI is allowed and defended live.
 - **Responsible use.** All data is synthetic. Privacy, release controls, fairness, oversight after release, transparency and accountability each have their own lab, and the risk register names a human reviewer for every risk scored high.
 - **No model is called over an API and none is downloaded.** Every lab runs on a laptop CPU or in Google Colab.
