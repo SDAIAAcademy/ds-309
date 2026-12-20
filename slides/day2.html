@@ -39,7 +39,7 @@
 </section>
 
 <section class="slide" id="lattice-search" data-lo="LO2" data-label="Twelve combinations">
-  <div class="kicker">Records in classes below five, for each combination</div>
+  <div class="kicker">Records in classes below five on birth, gender, nationality and place</div>
   <h2>Which combination keeps the most detail with at most 1% exposed?</h2>
   <div class="cols cols-2">
     <table class="t small">
@@ -92,10 +92,10 @@
     <div class="stat center frag"><div class="big">99.2% → 0</div><div class="lbl">register applicants linked to exactly one record, before and after treatment</div></div>
     <div class="stack">
       <div class="card c-teal flat frag"><h4>Identity disclosure</h4><p class="small mb0">Blocked for this outside file: every match now has at least five candidates.</p></div>
-      <div class="card c-coral flat frag"><h4>Attribute disclosure</h4><p class="small mb0">Not blocked: a class of five that all declined still tells the attacker the decision.</p></div>
+      <div class="card c-coral flat frag"><h4>Attribute disclosure</h4><p class="small mb0">Not blocked: if all five candidates are on social security, the attacker learns that about the neighbour.</p></div>
     </div>
   </div>
-  <aside class="notes"><p>Press 1: the attack's success before and after. Press 2: why, and for which file. Ask: what could the attacker still learn about a neighbour without finding the row? Press 3: the answer from yesterday's class of five.</p><p>Zero claimed links in the reference run. Stress the qualifier "for this outside file": k-anonymity's guarantee is relative to the fields you declared quasi-identifiers. A file that holds the employment sector or household size could split the classes again.</p></aside>
+  <aside class="notes"><p>Press 1: the attack's success before and after. Press 2: why, and for which file. Ask: what could the attacker still learn about a neighbour without finding the row? Press 3: yesterday's class of five, all on social security.</p><p>Zero claimed links in the reference run. Four of the 3,000 register applicants now match no record at all, because theirs were suppressed; every other one has at least five candidates. In this release, 38 of the 447 classes share one social security value, and in all 38 it is "no". Stress the qualifier "for this outside file": k-anonymity's guarantee is relative to the fields you declared quasi-identifiers. A file that holds the employment sector or household size could split the classes again.</p></aside>
 </section>
 
 <section class="slide" id="k-limits" data-lo="LO2" data-label="Limits">

@@ -13,6 +13,8 @@ Paced for a room: each term is explained on the slide where it first appears, an
 - Changed: the question of `check-likelihood` (day 4) now gives the fact it turns on, that 37.4% of applications are declined with no officer review; `user-training` (day 3) and `intended-use` (day 4) word the officer's decision as the rule, not the present practice. The key is the same.
 - Changed: the session summaries of days 1, 3 and 4 say what each session does and name no other course; average risk and the keyed hash are explained where they first appear, and "protected attributes" is now "gender and nationality" on day 3 and in the explanation of one practice item.
 - Fixed: `recommend-budget` (day 2) recommends the smallest of the three budgets tested; the two refreshes on `differencing` (day 2) are eight days apart.
+- Fixed: `reweighting` (day 3) said that approved non-Saudi women gain weight; they lose it (0.92). Declined women and approved men gain weight, as lab 3.4 prints.
+- Changed: `inputs-beside-outputs` (day 3) says how the income of the self-employed is mis-recorded, before session 4 relies on it; `linkage-after` (day 2) uses the same example as day 1.
 - Fixed: one answer in lab 4.3 and several trainer notes now give the framework or the law as the reason for a rule.
 
 ## 2027.3.0 (2026-12-14)
